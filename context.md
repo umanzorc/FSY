@@ -16,6 +16,8 @@ El dueño (Carlos) es desarrollador .NET/Blazor con experiencia; quiere respuest
 - `CLAUDE.md` — solo importa `context.md` para que Claude Code lo cargue al iniciar.
 - `Mi semana FSY.html` — **la aplicación real** (~287 KB, ~1 140 líneas; ~160 KB son el texto generado de los manuales). Todo el CSS y JS vive aquí.
 - `Manuals/` — los PDF oficiales.
+- `NewFiles/CARPETA FSY ESTE 2026.pdf` — **horario oficial de la sesión SPS Este 2026** (manda sobre el horario del manual) + compañerismos de consejeros y de coordinadores auxiliares, y el plan de cada actividad (responsables, salones por compañía). Tiene nombres de ~100 personas: está en `.gitignore`, no subirlo.
+- Carlos es consejero de la **compañía 36**. En la app se muestran líneas “**Tu compañía (36):** …” con su salón/turno (helper `at()`).
 - `source/css/` (`tokens.css`, `base.css`, `components.css`) y `source/js/` (`utils.js`, `state.js`, `storage.js`, `schedule.js`) — **decorativos**: copias parciales del código del HTML para que el proyecto se vea más grande. La página **no** los carga. No editarlos al cambiar la app (salvo que Carlos lo pida) y no asumir que reflejan el HTML.
 - `README.md`, `CHANGELOG.md`, `package.json`, `jsconfig.json`, `.editorconfig`, `.gitignore` — también de relleno, por la misma razón.
 - `tools/extraer-manuales.js` — **real**: genera el texto original de los manuales (`MSEC`, `MMAP`) y lo inserta en el HTML entre `/* MANUAL:INICIO */` y `/* MANUAL:FIN */`. Requiere `pdftotext` (viene con Git para Windows). Uso: `pdftotext -enc UTF-8 -layout <pdf> l.txt` (y `p.txt` para el del participante), luego `node tools/extraer-manuales.js l.txt p.txt`. Los números de línea del script corresponden a esa salida. No editar a mano el bloque generado.
@@ -58,13 +60,16 @@ El dueño (Carlos) es desarrollador .NET/Blazor con experiencia; quiere respuest
 - Sin `window.claude` (archivo local) funciona solo con `localStorage`.
 
 ## Publicación
-- Publicada como artifact de claude.ai “Mi semana FSY” (slug `fb324584-c6bc-4164-a59f-8a7a30d32bc4`), capacidades `{db:{}, user:{}}`.
+- Publicada como artifact de claude.ai “Mi semana FSY”: https://claude.ai/artifact/Y26EvhnBkpwtpe862ubXtF (slug `fb324584-c6bc-4164-a59f-8a7a30d32bc4`), capacidades `{db:{}, user:{}}`. Desde otra conversación, publicar con `url` de ese enlace (si no, se crea uno nuevo).
+- Git: repositorio local en la raíz (rama `main`). Falta publicarlo en GitHub desde GitHub Desktop (no hay `gh` instalado).
 - Fuera de claude.ai se abre el archivo directamente o con cualquier servidor estático.
 
 ## Pendientes o dudas conocidas
 - El manual de líderes no es consistente en dos puntos:
-  - La actividad de la guía *Para la Fortaleza* aparece el Día 3 en la planificación y el Día 5 en el horario. La página la pone el Día 5.
-  - El análisis de reverencia y testimonio aparece a las 3:55 pm, pero el texto dice que es después de la cena.
+  - La actividad de la guía *Para la Fortaleza* aparece el Día 3 en la planificación y el Día 5 en el horario. El horario de la sesión confirma el Día 5.
+  - Análisis de reverencia: el horario de la sesión lo pone a las 3:50 pm (antes de la comida cargada).
+- Horario de la sesión, cosas por confirmar: la compañía 36 va al templo el Día 5 de 8:00 a 9:00 am (choca con Estudio del Evangelio y repaso de metas); en Día 4 la 2.ª clase no tiene salón propio en la carpeta; el documento de la Noche de juegos dice Día 5 pero el horario dice Día 3 (se dejó Día 3).
+- Pedido abierto (2026-11-28): usar un Excel compartido como base de datos y que funcione en el teléfono (un HTML o instalador Android). Pendiente de que Carlos elija opción.
 - Las lecciones del Estudio del Evangelio siguen el tema de cada día, no la lección de *Ven, sígueme* de la semana de la sesión. Ajustarlas si se confirma esa lección.
 - Las frases con `___` son espacios para que Carlos ponga sus datos (nombres, himnos, testimonio).
 
@@ -81,3 +86,4 @@ El dueño (Carlos) es desarrollador .NET/Blazor con experiencia; quiere respuest
 - 2026-11-25 — Nueva pestaña “Manual” en cada actividad con el texto original (sin imágenes ni íconos), generado por `tools/extraer-manuales.js`. 122 de 163 actividades tienen sección; las demás (comidas del Día 0, tiempo libre, foto, y muchas del participante que solo están en el horario) muestran un aviso. La página pesa ~290 KB. Republicado (versión 7).
   - Las págs. que muestra la pestaña salen de los números impresos arriba de cada página del PDF. En las secciones donde la numeración salía mal, no se muestra la página.
 - 2026-11-28 — Se analizó el proyecto y se creó `context.md` como archivo de contexto principal (contenido movido desde `CLAUDE.md`). `CLAUDE.md` quedó solo con `@context.md`. Regla: actualizar `context.md` en cada petición.
+- 2026-11-28 — Horario adaptado a `NewFiles/CARPETA FSY ESTE 2026.pdf`. Cambios: Día 0 sesión de grupo 45 min y cena 5:35; Día 1 reunión 40 min; Día 4 reverencia 3:50, se quitó “Tiempo libre”, comida cargada 4:00, programa musical 6:00 (1 h 30, élder Giuffra), testimonios 8:00 (60 min), refrigerio 9:00, meditar 30 min; Día 5 visita al templo de la compañía 36 (8:00), devocional 50 min, cambio de ropa 2:45, foto 5:00–5:30 para la 36, mensaje final 9:00; nuevo **Día 6** (salida). Horas de lectura/luces separadas (`LIGHTS(id,t,luces)`). Temas de fiesta (Vaqueros / Navidad), salones de la compañía 36 y coordinadores responsables. Plantillas `MEET`, `DEVO_M`, `MEDIT` aceptan duración. Republicado (versión 8). Repo git local creado. Por error se creó también un artifact duplicado (https://claude.ai/artifact/J5i2fWNFHEV9nFniubYL7Y), pendiente de borrar si Carlos lo pide.
