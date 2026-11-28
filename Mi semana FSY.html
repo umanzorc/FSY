@@ -1061,12 +1061,11 @@ function syncStart(){
   window.addEventListener("online",pull);
 }
 function syncPanel(){
-  panel("Sincronizar con tu compañera",`<p>Los datos se guardan en una hoja de Google compartida. Cualquier teléfono con este enlace ve y edita lo mismo, sin iniciar sesión.</p>
-  <label class="fld">URL de la hoja (Apps Script)<input id="syU" value="${esc(SY.url||"")}" placeholder="https://script.google.com/macros/s/…/exec"></label>
+  panel("Sincronizar con tu compañera",`<label class="fld">URL de la hoja (Apps Script)<input id="syU" value="${esc(SY.url||"")}" placeholder="https://script.google.com/macros/s/…/exec"></label>
   <label class="fld">Clave<input id="syK" value="${esc(SY.k||"")}" placeholder="la misma que pusiste en el script"></label>
   <label class="fld">Tu nombre (para saber quién cambió qué)<input id="syB" value="${esc(SY.by||"")}" placeholder="Carlos"></label>
   <button class="sbtn" id="sySave">Guardar y sincronizar</button>
-  ${syncOn()?`<button class="lnk" id="syCopy">Copiar enlace para tu compañera</button>`:""}
+  ${syncOn()?`<button class="lnk" id="syCopy">Copiar enlace</button>`:""}
   <p class="sub" id="syMsg"></p>`);
 }
 
@@ -1242,7 +1241,7 @@ if(/github\.io$/.test(location.hostname)){
   if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
 $("#bGen").addEventListener("click",()=>panel("Notas generales",`<p class="sub">Contactos, números de habitación, nombres de tus jóvenes, dudas para el coordinador auxiliar…</p><textarea id="gen" style="min-height:260px">${esc(S.general||"")}</textarea>`));
-$("#bData").addEventListener("click",()=>panel("Exportar / importar datos",`<p>Tus elecciones y notas se guardan en tu base de datos privada. Aquí tienes una copia en JSON para respaldarla o pasarla a otro dispositivo.</p><textarea id="json" style="min-height:220px;font-family:monospace;font-size:14px">${esc(JSON.stringify(S,null,2))}</textarea><p id="jerr" class="sub" style="color:var(--coral)"></p><div class="tools" style="margin-top:8px"><button class="btn pri" id="copyJ">Copiar JSON</button><button class="btn" id="loadJ">Importar lo pegado</button></div>`));
+$("#bData").addEventListener("click",()=>panel("Exportar / importar datos",`<textarea id="json" style="min-height:220px;font-family:monospace;font-size:14px">${esc(JSON.stringify(S,null,2))}</textarea><p id="jerr" class="sub" style="color:var(--coral)"></p><div class="tools" style="margin-top:8px"><button class="btn pri" id="copyJ">Copiar JSON</button><button class="btn" id="loadJ">Importar lo pegado</button></div>`));
 
 connect().finally(syncStart);
 }
