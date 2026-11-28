@@ -69,7 +69,7 @@ El dueño (Carlos) es desarrollador .NET/Blazor con experiencia; quiere respuest
   - La actividad de la guía *Para la Fortaleza* aparece el Día 3 en la planificación y el Día 5 en el horario. El horario de la sesión confirma el Día 5.
   - Análisis de reverencia: el horario de la sesión lo pone a las 3:50 pm (antes de la comida cargada).
 - Horario de la sesión, cosas por confirmar: la compañía 36 va al templo el Día 5 de 8:00 a 9:00 am (choca con Estudio del Evangelio y repaso de metas); en Día 4 la 2.ª clase no tiene salón propio en la carpeta; el documento de la Noche de juegos dice Día 5 pero el horario dice Día 3 (se dejó Día 3).
-- Pedido abierto (2026-11-28): usar un Excel compartido como base de datos y que funcione en el teléfono (un HTML o instalador Android). Pendiente de que Carlos elija opción.
+- Pedido abierto (2026-11-28): Excel compartido + uso en teléfono. Carlos eligió **seguir con la base de datos de claude.ai** y una **página instalable** (GitHub Pages). Conflicto: fuera de claude.ai no existe `window.claude`, así que la copia en Pages guardaría solo en el teléfono (localStorage) y no se sincronizaría. Se le propuso usar el enlace de claude.ai con “Agregar a pantalla principal”. Esperando su respuesta.
 - Las lecciones del Estudio del Evangelio siguen el tema de cada día, no la lección de *Ven, sígueme* de la semana de la sesión. Ajustarlas si se confirma esa lección.
 - Las frases con `___` son espacios para que Carlos ponga sus datos (nombres, himnos, testimonio).
 
