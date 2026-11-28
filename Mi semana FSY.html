@@ -1240,7 +1240,7 @@ if(/github\.io$/.test(location.hostname)){
   const m=document.createElement("link"); m.rel="manifest"; m.href="manifest.webmanifest"; document.head.appendChild(m);
   if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
-$("#bGen").addEventListener("click",()=>panel("Notas generales",`<p class="sub">Contactos, números de habitación, nombres de tus jóvenes, dudas para el coordinador auxiliar…</p><textarea id="gen" style="min-height:260px">${esc(S.general||"")}</textarea>`));
+$("#bGen").addEventListener("click",()=>panel("Notas generales",`<textarea id="gen" style="min-height:260px">${esc(S.general||"")}</textarea>`));
 $("#bData").addEventListener("click",()=>panel("Exportar / importar datos",`<textarea id="json" style="min-height:220px;font-family:monospace;font-size:14px">${esc(JSON.stringify(S,null,2))}</textarea><p id="jerr" class="sub" style="color:var(--coral)"></p><div class="tools" style="margin-top:8px"><button class="btn pri" id="copyJ">Copiar JSON</button><button class="btn" id="loadJ">Importar lo pegado</button></div>`));
 
 connect().finally(syncStart);
