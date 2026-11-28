@@ -110,6 +110,7 @@ main{max-width:1000px;margin:0 auto;padding:22px max(4vw,14px) 60px}
 .opt .det p{margin:4px 0}
 .add{display:flex;gap:8px;margin-top:6px}
 .fld{display:block;margin:6px 0 0}
+.fld input{display:block;width:100%;margin-top:4px}
 .fld input,.add input{flex:1;border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px;background:var(--bg);font-size:16px}
 textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);font-size:16px;resize:vertical}
 .chk{display:flex;gap:10px;align-items:center;margin-top:14px;font-weight:600}
@@ -137,6 +138,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
     <button class="btn pri" id="bSum">Ver mi plan completo</button>
     <button class="btn" id="bGen">Notas generales</button>
     <button class="btn" id="bData">Exportar / importar datos</button>
+    <button class="btn" id="bSync">Sincronizar</button>
   </div>
   <p class="status" id="status">Cargando tus datos…</p>
 </main>
@@ -970,6 +972,7 @@ const find = id => allActs().find(a=>a.id===id);
 function local(){ try{ const v = localStorage.getItem(KEY); if(v) S = {...S,...JSON.parse(v)}; }catch(e){} }
 function save(){
   try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){}
+  syncMark();
   clearTimeout(timer);
   timer = setTimeout(async()=>{
     if(!dbRef){ status("Guardado en este navegador."); return; }
@@ -991,6 +994,80 @@ async function connect(){
     if(d && typeof d==="object" && (d.choices||d.notes)){ S = {...S,...d}; render(); status("Datos cargados de tu base de datos."); }
     else { save(); status("Base de datos lista: tus elecciones y notas se guardan ahí."); }
   }catch(e){ clearTimeout(kill); status("Guardado en este navegador (no se pudo abrir la base de datos)."); }
+}
+
+/* ---------- Sincronización con Google Sheets (Apps Script, ver tools/sincronizacion.gs) ----------
+   Cada dato es una fila {key, value, updated, by}. Gana el cambio más reciente por clave,
+   así dos personas pueden editar a la vez sin pisarse lo que no tocaron. */
+const SK = "fsy-sync", SEC = ["choices","custom","notes","done","fields"];
+let SY = (()=>{ try{ return JSON.parse(localStorage.getItem(SK))||{}; }catch(e){ return {}; } })(); // {url,k,by,ts:{},dirty:{}}
+SY.ts = SY.ts||{}; SY.dirty = SY.dirty||{};
+let lastFlat = null, pushT = null, pulling = false;
+const syncOn = () => !!(SY.url && SY.k);
+const sySave = () => { try{ localStorage.setItem(SK,JSON.stringify(SY)); }catch(e){} };
+function flat(){ const f={"general":JSON.stringify(S.general||"")};
+  SEC.forEach(s=>Object.entries(S[s]||{}).forEach(([id,v])=>{ f[s+"/"+id]=JSON.stringify(v); })); return f; }
+function syncMark(){
+  const f=flat(), now=Date.now();
+  if(lastFlat){ new Set([...Object.keys(f),...Object.keys(lastFlat)]).forEach(k=>{
+    if(f[k]!==lastFlat[k]){ SY.ts[k]=now; SY.dirty[k]=1; } }); }
+  lastFlat=f; sySave();
+  if(syncOn()){ clearTimeout(pushT); pushT=setTimeout(push,1500); }
+}
+async function push(){
+  const keys=Object.keys(SY.dirty); if(!syncOn()||!keys.length) return;
+  const f=flat(), rows=keys.map(k=>({key:k,value:k in f?f[k]:"null",updated:SY.ts[k]||Date.now(),by:SY.by||""}));
+  try{
+    const r=await fetch(SY.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({k:SY.k,rows})});
+    const j=await r.json(); if(j.error) throw new Error(j.error);
+    keys.forEach(k=>delete SY.dirty[k]); sySave(); status("Sincronizado · "+new Date().toLocaleTimeString());
+  }catch(e){ status("Sin conexión con la hoja compartida: se guardó en este teléfono y se enviará después."); }
+}
+async function pull(){
+  if(!syncOn()||pulling) return; pulling=true;
+  try{
+    const r=await fetch(SY.url+"?k="+encodeURIComponent(SY.k)+"&t="+Date.now()); const j=await r.json();
+    if(j.error) throw new Error(j.error);
+    let changed=false;
+    (j.rows||[]).forEach(row=>{
+      const k=String(row.key), up=Number(row.updated)||0;
+      if(!k || up<=(SY.ts[k]||0) || SY.dirty[k]) return;
+      let v; try{ v=JSON.parse(row.value); }catch(e){ return; }
+      if(k==="general") S.general=v||"";
+      else { const i=k.indexOf("/"), s=k.slice(0,i), id=k.slice(i+1); if(!SEC.includes(s)) return;
+        S[s]=S[s]||{}; if(v===null) delete S[s][id]; else S[s][id]=v; }
+      SY.ts[k]=up; changed=true;
+    });
+    if(changed){ lastFlat=flat(); sySave(); try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){}
+      if(!$("#shade").classList.contains("on")) render(); }
+    status("Sincronizado · "+new Date().toLocaleTimeString());
+    push();
+  }catch(e){ status(e.message==="clave"? "La clave de sincronización no es correcta." : "Sin conexión con la hoja compartida: se guarda en este teléfono."); }
+  finally{ pulling=false; }
+}
+function syncFromHash(){
+  const m=location.hash.match(/sync=([^&]+)/); if(!m) return;
+  try{ const c=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1])))));
+    if(c.url&&c.k){ SY.url=c.url; SY.k=c.k; sySave(); } }catch(e){}
+  history.replaceState(null,"",location.pathname+location.search);
+}
+function syncLink(){ const c=btoa(unescape(encodeURIComponent(JSON.stringify({url:SY.url,k:SY.k}))));
+  return location.origin+location.pathname+"#sync="+encodeURIComponent(c); }
+function syncStart(){
+  syncFromHash(); lastFlat=flat();
+  if(!syncOn()) return;
+  pull(); setInterval(()=>{ if(document.visibilityState==="visible") pull(); },20000);
+  document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") pull(); else push(); });
+  window.addEventListener("online",pull);
+}
+function syncPanel(){
+  panel("Sincronizar con tu compañera",`<p>Los datos se guardan en una hoja de Google compartida. Cualquier teléfono con este enlace ve y edita lo mismo, sin iniciar sesión.</p>
+  <label class="fld">URL de la hoja (Apps Script)<input id="syU" value="${esc(SY.url||"")}" placeholder="https://script.google.com/macros/s/…/exec"></label>
+  <label class="fld">Clave<input id="syK" value="${esc(SY.k||"")}" placeholder="la misma que pusiste en el script"></label>
+  <label class="fld">Tu nombre (para saber quién cambió qué)<input id="syB" value="${esc(SY.by||"")}" placeholder="Carlos"></label>
+  <button class="sbtn" id="sySave">Guardar y sincronizar</button>
+  ${syncOn()?`<button class="lnk" id="syCopy">Copiar enlace para tu compañera</button>`:""}
+  <p class="sub" id="syMsg"></p>`);
 }
 
 /* ---------- Render ---------- */
@@ -1146,10 +1223,28 @@ $("#modal").addEventListener("click",e=>{
   }
 });
 $("#bSum").addEventListener("click",summary);
+$("#bSync").addEventListener("click",syncPanel);
+$("#modal").addEventListener("click",async e=>{
+  if(e.target.id==="sySave"){
+    SY.url=$("#syU").value.trim(); SY.k=$("#syK").value.trim(); SY.by=$("#syB").value.trim();
+    if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(SY.url)){ $("#syMsg").textContent="La URL debe empezar con https://script.google.com/"; return; }
+    /* Sube lo que ya tienes en este teléfono (sin vaciar lo que la otra persona escribió). */
+    Object.entries(flat()).forEach(([k,v])=>{ if(v!=='""'&&v!=="false"&&v!=="[]"){ SY.dirty[k]=1; SY.ts[k]=SY.ts[k]||Date.now(); } }); sySave();
+    $("#syMsg").textContent="Conectando…"; await pull(); $("#syMsg").textContent=$("#status").textContent; syncPanel();
+  }
+  if(e.target.id==="syCopy"){ const l=syncLink();
+    try{ await navigator.clipboard.writeText(l); $("#syMsg").textContent="Enlace copiado. Envíaselo por WhatsApp: al abrirlo, su teléfono queda conectado."; }
+    catch(_){ $("#syMsg").textContent=l; } }
+});
+/* Fuera de claude.ai (GitHub Pages): manifiesto y modo sin conexión para instalarla en el teléfono. */
+if(/github\.io$/.test(location.hostname)){
+  const m=document.createElement("link"); m.rel="manifest"; m.href="manifest.webmanifest"; document.head.appendChild(m);
+  if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
 $("#bGen").addEventListener("click",()=>panel("Notas generales",`<p class="sub">Contactos, números de habitación, nombres de tus jóvenes, dudas para el coordinador auxiliar…</p><textarea id="gen" style="min-height:260px">${esc(S.general||"")}</textarea>`));
 $("#bData").addEventListener("click",()=>panel("Exportar / importar datos",`<p>Tus elecciones y notas se guardan en tu base de datos privada. Aquí tienes una copia en JSON para respaldarla o pasarla a otro dispositivo.</p><textarea id="json" style="min-height:220px;font-family:monospace;font-size:14px">${esc(JSON.stringify(S,null,2))}</textarea><p id="jerr" class="sub" style="color:var(--coral)"></p><div class="tools" style="margin-top:8px"><button class="btn pri" id="copyJ">Copiar JSON</button><button class="btn" id="loadJ">Importar lo pegado</button></div>`));
 
-connect();
+connect().finally(syncStart);
 }
 </script>
 </body>

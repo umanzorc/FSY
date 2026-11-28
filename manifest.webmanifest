@@ -1,0 +1,13 @@
+{
+  "name": "Mi semana FSY",
+  "short_name": "FSY",
+  "lang": "es",
+  "start_url": "Mi%20semana%20FSY.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1d3a6b",
+  "theme_color": "#1d3a6b",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
