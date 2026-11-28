@@ -1,0 +1,21 @@
+/* Tokens de diseño · Mi semana FSY
+   Azul profundo dominante, arena de apoyo, acento coral para "tú diriges". */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0f1a2b);
+  --ink:light-dark(#142033,#e8edf5);
+  --mute:light-dark(#5a6678,#9aa7ba);
+  --deep:light-dark(#1d3a6b,#16294a);
+  --sand:light-dark(#f3ead9,#1b2a42);
+  --line:light-dark(#dfe4ec,#2a3a55);
+  --coral:light-dark(#d9553f,#ff8a73);
+  --card:light-dark(#fff,#13213a);
+  --ok:light-dark(#1f7a55,#5fd3a2);
+
+  --font-display:Archivo,system-ui,sans-serif;
+  --font-body:"Source Sans 3",system-ui,sans-serif;
+  --gutter:max(5vw,16px);
+  --radius:12px;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}

@@ -1,0 +1,11 @@
+{
+  "name": "mi-semana-fsy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Agenda interactiva del consejero para FSY 2026 Centroamérica · Anda conmigo",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "author": "Carlos Umanzor",
+  "license": "UNLICENSED"
+}
