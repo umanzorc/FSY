@@ -41,7 +41,8 @@ function eventos(n) {
   for (const day of DAYS) {
     const m = /^d(\d)$/.exec(day.key); if (!m) continue; // sin el Día -1 de prueba
     const dia = +m[1];
-    const acts = day.acts.map(a => ({ a, ini: toMin(a.t) })).filter(x => x.ini !== null);
+    // Solo actividades oficiales (manual y horario de la sesión): sin las sugerencias de la IA.
+    const acts = day.acts.filter(a => !a.ia).map(a => ({ a, ini: toMin(a.t) })).filter(x => x.ini !== null);
     acts.forEach((x, i) => {
       const sig = acts.find(y => y.ini > x.ini);
       const luces = /luces (\d{1,2}:\d{2}\s*[ap]m)/.exec(x.a.d || "");
