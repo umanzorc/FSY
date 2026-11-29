@@ -147,20 +147,33 @@ function clean(lines){
 const sec = {};
 for(const [k, v] of Object.entries(SEC)){
   const spec = Array.isArray(v) ? {c:true, r:v.map(a => [a, null])} : {c:!v.p, ...v};
-  const src = v.p ? P : L, all = [], pages = [];
+  const src = v.p ? P : L, all = [], spans = [];
   for(const r of spec.r){
-    // El número de página va arriba de cada página: la página inicial es el último número antes del rango
+    // El número de página va arriba de cada página: la página inicial es el último número antes del rango.
+    // Dentro del rango solo cuentan los números que siguen la secuencia (ignora números sueltos como "107").
     let i = r[0] - 1; while(i > 0 && !PAGE.test(src[i-1])) i--;
-    if(i > 0) pages.push(+src[i-1].trim());
-    const c = clean(rangeLines(src, r, spec.c)); all.push(...c.out); pages.push(...c.pages);
+    const c = clean(rangeLines(src, r, spec.c)); all.push(...c.out);
+    const seq = i > 0 ? [+src[i-1].trim()] : [];
+    for(const p of c.pages) if(!seq.length || (p >= seq[seq.length-1] && p - seq[seq.length-1] <= 3)) seq.push(p);
+    if(seq.length) spans.push([seq[0], seq[seq.length-1]]);
   }
-  const ok = pages.length && pages.every((p, i) => !i || (p >= pages[i-1] && p - pages[i-1] <= 3));
-  const pg = !ok ? "" : pages[0] === pages[pages.length-1] ? "pág. " + pages[0] : "págs. " + pages[0] + "–" + pages[pages.length-1];
+  // Une rangos contiguos y arma "pág. 30", "págs. 30–31" o "págs. 80, 142–143".
+  spans.sort((a, b) => a[0] - b[0]);
+  const merged = [];
+  for(const s of spans){ const m = merged[merged.length-1]; if(m && s[0] <= m[1] + 1) m[1] = Math.max(m[1], s[1]); else merged.push([...s]); }
+  const one = merged.length === 1 && merged[0][0] === merged[0][1];
+  const pg = !merged.length ? "" : (one ? "pág. " : "págs. ") + merged.map(([a, b]) => a === b ? a : a + "–" + b).join(", ");
   sec[k] = {b: v.p ? "p" : "l", pg, t: all};
 }
 
+/* Página del horario de cada día, para las actividades sin sección propia.
+   Solo donde el número de página impreso es claro en el PDF (en el del participante faltan los
+   números de varias páginas de horario, por eso los días 1 y 2 no llevan página). */
+const HOR = {l:{d0:"pág. 29",d1:"págs. 41–42",d2:"págs. 83–84",d3:"págs. 104–105",d4:"págs. 121–122",d5:"págs. 129–130"},
+             p:{d3:"pág. 48",d4:"pág. 65",d5:"pág. 99"}};
+
 const js = "/* MANUAL:INICIO */\n/* Generado por tools/extraer-manuales.js: texto original de los manuales, sin imágenes ni íconos. */\n"
- + "const MSEC = " + JSON.stringify(sec) + ";\nconst MMAP = " + JSON.stringify(MAP) + ";\n/* MANUAL:FIN */";
+ + "const MSEC = " + JSON.stringify(sec) + ";\nconst MMAP = " + JSON.stringify(MAP) + ";\nconst MHOR = " + JSON.stringify(HOR) + ";\n/* MANUAL:FIN */";
 const html = path.join(__dirname, "..", "Mi semana FSY.html");
 const page = fs.readFileSync(html, "utf8");
 if(!/\/\* MANUAL:INICIO \*\/[\s\S]*?\/\* MANUAL:FIN \*\//.test(page)) throw new Error("Faltan los marcadores MANUAL en el HTML");

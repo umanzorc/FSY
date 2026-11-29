@@ -49,8 +49,11 @@ add('BREAK("d4-bf","6:00 am"),', T("d4-temple", "6:00 am", "compañías 14 y 32 
 add('BREAK("d5-bf","6:00 am"),', T("d5-temple", "6:00 am", "compañías 17 y 34 de 6:00 a 7:00 am · 18 y 35 de 7:00 a 8:00 am · 36 de 8:00 a 9:00 am", AM));
 
 /* 3. Almacenamiento y manifiesto propios. */
-R('const KEY = "fsy-consejero-v1";', 'const KEY = "fsy-general-v1";');
-R('const SK = "fsy-sync",', 'const SK = "fsy-general-sync",');
+R('const KEY = "fsy-consejero-v1";', 'const KEY = "fsy-general-v1-c"+COMP;');
+/* Misma hoja que la versión personal: la conexión viene del enlace "Copiar enlace de la versión general".
+   Cada compañía guarda sus datos con el prefijo "c<N>/"; la 36 comparte los de Carlos (sin prefijo). */
+R('const SK = "fsy-sync", CONNK = "fsy-sync-conn", PFX = "",', 'const SK = "fsy-general-sync-c"+COMP, CONNK = "fsy-general-conn", PFX = COMP===36 ? "" : "c"+COMP+"/",');
+R('const syncOn = () => !!(SY.url && SY.k);', 'const syncOn = () => !!(SY.url && SY.k && COMP);');
 R('m.href="manifest.webmanifest"', 'm.href="manifest-general.webmanifest"');
 R('/* Antepone líneas (p. ej. el lugar de la compañía 36) al "what" de una actividad. */', '/* Antepone líneas (p. ej. lugares por compañía) al "what" de una actividad. */');
 R("<!DOCTYPE html>", "<!DOCTYPE html>\n<!-- GENERADO por tools/generar-general.js a partir de \"Mi semana FSY.html\". No editar a mano. -->");
@@ -58,6 +61,43 @@ R("<!DOCTYPE html>", "<!DOCTYPE html>\n<!-- GENERADO por tools/generar-general.j
 /* 3b. En la versión general no se usan "Ver mi plan completo" ni "Exportar / importar". */
 R('<button class="btn pri" id="bSum">Ver mi plan completo</button>', '<button class="btn pri" id="bSum" hidden>Ver mi plan completo</button>');
 R('<button class="btn" id="bData">Exportar / importar datos</button>', '<button class="btn" id="bData" hidden>Exportar / importar datos</button>');
+
+/* 3c. Sincronizar oculto: la conexión llega por el enlace. */
+R('<button class="btn" id="bSync">Sincronizar</button>', '<button class="btn" id="bSync" hidden>Sincronizar</button>');
+
+/* 3d. Selector de compañía (se guarda en el teléfono) y horario según la compañía. */
+R('<div class="mode" role="group" aria-label="Vista">', '<label class="comp">Compañía <select id="comp" aria-label="Tu compañía"><option value="">Elige</option>'+Array.from({length:36},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+'</option>').join("")+'</select></label>\n  <div class="mode" role="group" aria-label="Vista">');
+R('.bar .mode{margin-bottom:10px}', '.bar .mode{margin-bottom:10px}\n.comp{display:flex;gap:8px;align-items:center;margin-bottom:10px;color:#dfe8f7;font-weight:700}\n.comp select{min-height:44px;border:0;border-radius:10px;padding:6px 10px;font:700 16px "Source Sans 3",sans-serif;background:#fff;color:#1d3a6b}');
+const AU = '[[1,4,"Salón General"],[5,8,"Cafetería"],[9,12,"Auditorio"],[13,16,"Sala de Conferencia"],[17,20,"Cancha de Juegos"],[21,24,"Aula 1, Edificio 5"],[25,28,"Aula 2, Edificio 5"],[29,32,"Aula 3, Edificio 5"],[33,36,"Aula 4, Edificio 5"]]';
+R('/* ---------- Día y hora actuales ----------', `/* ---------- Compañía elegida (versión general) ---------- */
+const COMP = (()=>{ try{ const n=+localStorage.getItem("fsy-general-company"); return n>=1&&n<=36? n : 0; }catch(e){ return 0; } })();
+const TEMPLO = {"d1-temple":[["7:30 pm","8:30 pm",[1,19]],["8:30 pm","9:30 pm",[2,20]],["9:30 pm","10:30 pm",[3,21]]],
+ "d2-temple":[["6:00 am","7:00 am",[4,22]],["7:00 am","8:00 am",[5,23]],["8:00 am","9:00 am",[6,24]]],
+ "d2-temple2":[["8:30 pm","9:30 pm",[7,25]],["9:30 pm","10:30 pm",[8,26]]],
+ "d3-temple":[["6:00 am","7:00 am",[9,27]],["7:00 am","8:00 am",[10,28]],["8:00 am","9:00 am",[11,29]]],
+ "d3-temple2":[["8:30 pm","9:30 pm",[12,30]],["9:30 pm","10:30 pm",[13,31]]],
+ "d4-temple":[["6:00 am","7:00 am",[14,32]],["7:00 am","8:00 am",[15,33]],["8:00 am","9:00 am",[16]]],
+ "d5-temple":[["6:00 am","7:00 am",[17,34]],["7:00 am","8:00 am",[18,35]],["8:00 am","9:00 am",[36]]]};
+const LUGAR = {"d2-live":[[1,9,"Salón General"],[10,19,"Auditorio"],[20,29,"Sala de Conferencia"],[30,36,"Cafetería"]],
+ "d2-class":${AU},"d4-class1":${AU},
+ "d4-testi":[[1,3,"Aula 1"],[4,6,"Aula 2"],[7,9,"Aula 3"],[10,12,"Aula 4"],[13,20,"Auditorio"],[21,28,"Patio #1 (si llueve, Cafetería)"],[29,36,"Salón Principal"]],
+ "d5-pfj":[[1,12,"Salón General"],[13,18,"Auditorio"],[19,24,"Sala de Conferencia"],[25,30,"Cancha de Juegos"],[31,36,"Cafetería"]]};
+if(COMP){
+  const mm = t => { const m=/(\\d{1,2}):(\\d{2})\\s*(am|pm)/.exec(t)||[0,0,0,"am"]; return (+m[1])%12*60+(m[3]==="pm"?720:0)+(+m[2]); };
+  DAYS.forEach(d=>{ d.acts = d.acts.flatMap(a=>{
+    const tu = TEMPLO[a.id] && TEMPLO[a.id].find(x=>x[2].includes(COMP));
+    if(TEMPLO[a.id]) return tu ? [{...a,t:tu[0],d:"60 min",title:"Visita al templo (compañía "+COMP+")",kind:"support",
+      what:["**Tu compañía ("+COMP+") va al templo de "+tu[0]+" a "+tu[1]+".**"].concat(a.what.slice(2))}] : [];
+    let w=a.what; const L=LUGAR[a.id], x=L&&L.find(r=>COMP>=r[0]&&COMP<=r[1]);
+    if(x) w=w.map(l=>/^\\*\\*(Lugar|Salón) por compañía:\\*\\*/.test(l)? "**Tu compañía ("+COMP+"):** "+x[2]+"."+((l.match(/ Coordinan .*$/)||[""])[0]) : l);
+    if(a.id==="d5-photo") w=w.map(l=>/^\\*\\*Turnos:\\*\\*/.test(l)? "**Tu compañía ("+COMP+"):** turno "+(COMP<18?"de 4:30 a 5:00 pm":COMP>18?"de 5:00 a 5:30 pm":"de 4:30 a 5:30 pm (la 18 aparece en los dos turnos; confirma)")+". Pasa primero la que esté lista." : l);
+    return [{...a,what:w}];
+  }).sort((p,q)=>mm(p.t)-mm(q.t)); });
+}
+
+/* ---------- Día y hora actuales ----------`);
+R('connect().finally(syncStart);', 'connect().finally(syncStart);\n$("#comp").value = COMP||"";\n$("#comp").addEventListener("change",e=>{ try{ localStorage.setItem("fsy-general-company",e.target.value); }catch(_){} location.reload(); });');
+R('"Mi semana FSY · consejero" : "Semana FSY · participante"', '(COMP?"Compañía "+COMP+" · consejero":"Semana FSY · consejero") : "Semana FSY · participante"');
 
 /* 4. Comprobación: no debe quedar nada personal. */
 const resto = h.match(/Tu compañía \(36\)|compañía 36|fsy-consejero-v1/g);
