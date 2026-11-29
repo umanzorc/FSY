@@ -133,7 +133,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 </style>
 </head>
 <body>
-<header><small class="ver" id="ver">v1.005</small><h1 id="h1">Mi semana FSY · consejero</h1></header>
+<header><small class="ver" id="ver">v1.006</small><h1 id="h1">Mi semana FSY · consejero</h1></header>
 <div class="bar">
   <div class="mode" role="group" aria-label="Vista"><button id="mC" aria-pressed="true">Consejero</button><button id="mP" aria-pressed="false">Participante</button></div>
   <nav class="days" id="days" role="tablist" aria-label="Días"></nav>
@@ -150,7 +150,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
     <button class="btn" id="bAlert">Activar alertas</button>
     <button class="btn" id="bGen">Notas generales</button>
     <button class="btn" id="bData">Exportar / importar datos</button>
-    <button class="btn" id="bSync">Sincronizar</button>
+    <button class="btn" id="bSync" hidden>Sincronizar</button>
   </div>
   <p class="status" id="status">Cargando tus datos…</p>
 </main>
@@ -1046,10 +1046,13 @@ const SK = "fsy-sync", CONNK = "fsy-sync-conn", PFX = "", CP = "", SEC = ["choic
 const OB = "fsy-anda-conmigo-2026";
 const ofus = s => btoa(unescape(encodeURIComponent([...s].map((c,i)=>String.fromCharCode(c.charCodeAt(0)^OB.charCodeAt(i%OB.length))).join("")))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 const desofus = t => [...decodeURIComponent(escape(atob(t.replace(/-/g,"+").replace(/_/g,"/"))))].map((c,i)=>String.fromCharCode(c.charCodeAt(0)^OB.charCodeAt(i%OB.length))).join("");
+/* Conexión fija a la hoja de Google (sin configurar nada en los teléfonos). La versión general usa la clave general. */
+const HOJA = desofus("DgcNXRJUS05eAB0HHR1JCEJdV15TSBAWQE4DBQJfDBxBHkYmJEtLU1BOMyVUTjFYSVRUMRpbHiYOPGRWSQF6ER4yeAYeEQwbNCkcBTYyKBxdQgJaKABJf1IEVBF9JzBfMh4AAh8DfmBdNQQ1bE4LHARO"), CLAVE_HOJA = desofus("NhINQjEPEA5qAgEUAg");
 const leerConn = v => { if(!v) return null; try{ return JSON.parse(desofus(v)); }catch(e){} try{ return JSON.parse(v); }catch(e){ return null; } };
 let SY = (()=>{ try{ return JSON.parse(localStorage.getItem(SK))||{}; }catch(e){ return {}; } })(); // {url,k,by,ts:{},dirty:{}}
 SY.ts = SY.ts||{}; SY.dirty = SY.dirty||{};
 try{ const c=leerConn(localStorage.getItem(CONNK)); if(c&&c.url&&c.k){ SY.url=c.url; SY.k=c.k; SY.kg=c.kg||""; SY.by=SY.by||c.by||""; } }catch(e){}
+SY.url = HOJA; SY.k = CLAVE_HOJA;
 /* No guardar la URL ni la clave en texto legible dentro del estado de sincronización. */
 { const {url,k,kg,...resto}=SY; if(url||k){ try{ localStorage.setItem(SK,JSON.stringify(resto)); }catch(e){} } }
 let lastFlat = null, pushT = null, pulling = false;
@@ -1076,7 +1079,7 @@ async function push(){
 async function pull(){
   if(!syncOn()||pulling) return; pulling=true;
   try{
-    const r=await fetch(SY.url+"?k="+encodeURIComponent(SY.k)+(CP?"&c="+CP:"")+"&t="+Date.now()); const j=await r.json();
+    const r=await fetch(SY.url+"?k="+encodeURIComponent(SY.k)+(CP?"&cia="+CP:"")+"&t="+Date.now()); const j=await r.json();
     if(j.error) throw new Error(j.error);
     let changed=false;
     (j.rows||[]).forEach(row=>{
@@ -1106,7 +1109,7 @@ function syncFromHash(){
 function syncLink(page){ const k = page ? SY.kg : SY.k; if(!k) return null;
   return location.origin+(page? location.pathname.replace(/[^/]*$/,"")+page : location.pathname)+"#s="+ofus(JSON.stringify({url:SY.url,k})); }
 function syncStart(){
-  syncFromHash(); lastFlat=flat();
+  syncFromHash(); SY.url = HOJA; SY.k = CLAVE_HOJA; lastFlat=flat();
   if(!syncOn()) return;
   pull(); setInterval(()=>{ if(document.visibilityState==="visible") pull(); },20000);
   document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") pull(); else push(); });

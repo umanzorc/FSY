@@ -50,7 +50,7 @@ function json_(o) {
 }
 
 function doGet(e) {
-  const a = acceso_(e.parameter.k, e.parameter.c);
+  const a = acceso_(e.parameter.k, e.parameter.cia) // "cia": Google no deja usar "c" en la URL;
   if (!a) return json_({ error: "clave" });
   const rows = filas_(hoja_()).filter(r => permite_(a, String(r[0]))).map(r => ({ key: String(r[0]), value: String(r[1]), updated: Number(r[2]), by: String(r[3]) }));
   return json_({ rows: rows });

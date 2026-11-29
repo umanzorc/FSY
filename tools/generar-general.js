@@ -62,8 +62,11 @@ R("<!DOCTYPE html>", "<!DOCTYPE html>\n<!-- GENERADO por tools/generar-general.j
 R('<button class="btn pri" id="bSum">Ver mi plan completo</button>', '<button class="btn pri" id="bSum" hidden>Ver mi plan completo</button>');
 R('<button class="btn" id="bData">Exportar / importar datos</button>', '<button class="btn" id="bData" hidden>Exportar / importar datos</button>');
 
+/* 3b2. La versión general entra a la hoja con la clave general (acceso solo a datos de compañías). */
+R('CLAVE_HOJA = desofus("NhINQjEPEA5qAgEUAg")', 'CLAVE_HOJA = desofus("NhINQjEPEAhZDCgPAxMIG0g")');
+R('<button class="btn" id="bSync" hidden>Sincronizar</button>', '<button class="btn" id="bSync" hidden>Sincronizar</button>');
+
 /* 3c. Sincronizar oculto: la conexión llega por el enlace. */
-R('<button class="btn" id="bSync">Sincronizar</button>', '<button class="btn" id="bSync" hidden>Sincronizar</button>');
 
 /* 3d. Selector de compañía (se guarda en el teléfono) y horario según la compañía. */
 R('<div class="mode" role="group" aria-label="Vista">', '<label class="comp">Compañía <select id="comp" aria-label="Tu compañía"><option value="">Elige</option>'+Array.from({length:36},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+'</option>').join("")+'</select></label>\n  <div class="mode" role="group" aria-label="Vista">');
