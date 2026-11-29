@@ -142,6 +142,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
   <ul class="list" id="list"></ul>
   <div class="tools" id="ctools">
     <button class="btn pri" id="bSum">Ver mi plan completo</button>
+    <button class="btn" id="bAlert">Activar alertas</button>
     <button class="btn" id="bGen">Notas generales</button>
     <button class="btn" id="bData">Exportar / importar datos</button>
     <button class="btn" id="bSync">Sincronizar</button>
@@ -268,6 +269,10 @@ const at = (a,...l) => ({...a,what:l.concat(a.what)});
 const ANALYSIS = ["¿Qué les gustó o no les gustó?","¿Qué emociones sintieron?","¿Qué desafíos afrontaron?","¿Cómo se aplica este juego al Evangelio?"];
 
 const DAYS = [
+/* Día -1: SOLO PARA PROBAR LAS ALERTAS. Quitar después de la prueba. */
+{key:"dm1",name:"Día -1",dow:"Prueba",theme:"Prueba de alertas (actividades cada 2 minutos)",acts:Array.from({length:10},(_,i)=>({
+ id:"dm1-a"+(i+1),t:"11:"+String(40+i*2).padStart(2,"0")+" pm",d:"2 min",title:"Actividad de prueba "+(i+1),kind:"support",
+ what:["Actividad de prueba para revisar que las alertas lleguen 5 minutos antes y al empezar."]}))},
 {key:"d0",name:"Día 0",dow:"Domingo",theme:"Preparación del personal",acts:[
  {id:"d0-lunch",t:"12:00 pm",d:"90 min",title:"Almuerzo",kind:"gen",what:["Llega, ubícate y conoce al personal."]},
  {id:"d0-rooms",t:"2:00 pm",d:"60 min",title:"Distribución de áreas para dormir",kind:"support",what:["Sigue las instrucciones de tu coordinador auxiliar.","Eres responsable de tus pertenencias."]},
@@ -858,6 +863,7 @@ const P_LIGHTS = (id,t,link) => ({id,t,d:"",title:"Lectura del Libro de Mormón 
  expect:["Leen el Libro de Mormón antes de dormir.","A la hora indicada: en su habitación, luces apagadas y nadie sale después del recuento."]});
 
 const PDAYS = [
+{key:"dm1",name:"Día -1",dow:"Prueba",theme:"Prueba de alertas",dress:"",acts:[]},
 {key:"d0",name:"Día 0",dow:"Domingo",theme:"Solo personal",dress:"",acts:[]},
 {key:"d1",name:"Día 1",dow:"Lunes",theme:"Llegada, compañía y metas",dress:"Ropa informal",acts:[
  {id:"p1-arr",t:"8:00 am",d:"3 h 15 min",title:"Llegada y registro",link:"d1-reg",
@@ -969,7 +975,7 @@ const MHOR = {"l":{"d0":"pág. 29","d1":"págs. 41–42","d2":"págs. 83–84","
    y se resalta la actividad que está ocurriendo ahora; se actualiza cada minuto. */
 const INICIO = new Date(2026,10,29);
 const toMin = t => { const m=/(\d{1,2}):(\d{2})\s*(am|pm)/i.exec(t||""); if(!m) return null; let x=(+m[1])%12; if(m[3].toLowerCase()==="pm") x+=12; return x*60+(+m[2]); };
-function hoyKey(){ const n=new Date(), d=Math.floor((new Date(n.getFullYear(),n.getMonth(),n.getDate())-INICIO)/864e5); return d>=0&&d<=6? "d"+d : null; }
+function hoyKey(off){ const n=new Date(), d=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-INICIO)/864e5)+(off||0); return d===-1? "dm1" : d>=0&&d<=6? "d"+d : null; }
 function marcarAhora(scroll){
   document.querySelectorAll(".days .today").forEach(b=>b.classList.remove("today"));
   const hk=hoyKey(); if(!hk) return;
@@ -988,7 +994,7 @@ function marcarAhora(scroll){
 const KEY = "fsy-consejero-v1";
 let S = {choices:{},custom:{},notes:{},done:{},general:"",fields:{}};
 let mode = (()=>{try{return localStorage.getItem('fsy-mode')||'c'}catch(e){return 'c'}})();
-let dbRef = null, cur = hoyKey() || DAYS[1].key, openId = null, timer = null;
+let dbRef = null, cur = hoyKey() || "d1", openId = null, timer = null;
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const md = s => esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<i>$1</i>");
@@ -1105,7 +1111,7 @@ function renderP(){
   $("#dayTitle").textContent = day.name+" · "+day.dow;
   $("#dayTheme").textContent = "Tema: "+day.theme+(day.dress?" · "+day.dress:"");
   $("#list").innerHTML = day.acts.length? day.acts.map(a=>`<li><button class="row part" data-pid="${a.id}"><span class="time">${esc(a.t)}<small>${esc(a.d||"")}</small></span><span><span class="ttl">${esc(a.title)}</span><br><span class="sub">${esc(a.page?"Manual: "+a.page:"Toca para ver qué se espera")}</span></span><span class="tag">Participante</span></button></li>`).join("")
-   : `<li class="empty">El Día 0 es solo para el personal: los participantes llegan el lunes.</li>`;
+   : `<li class="empty">${day.key==="dm1"?"Día de prueba: usa la vista Consejero.":"El Día 0 es solo para el personal: los participantes llegan el lunes."}</li>`;
   marcarAhora();
 }
 function render(){
@@ -1159,7 +1165,7 @@ function tabs(first,second){
   return `<div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="g">${first}</button><button role="tab" aria-selected="false" data-tab="m">${second}</button></div>`;
 }
 /* Actividades que vienen del horario de la sesión (carpeta FSY Este 2026) y no del manual. */
-const SOLO_SESION = /-temple|^d4-snack$|^p4-snack$|^d6-|^p6-/;
+const SOLO_SESION = /^dm1-|-temple|^d4-snack$|^p4-snack$|^d6-|^p6-/;
 function manualHTML(id){
   const s=MSEC[MMAP[id]];
   if(!s && SOLO_SESION.test(id)) return `<p class="src">Esta actividad viene del horario de la sesión FSY Este 2026; no está en el manual.</p>`;
@@ -1284,6 +1290,50 @@ $("#bData").addEventListener("click",()=>panel("Exportar / importar datos",`<tex
 connect().finally(syncStart);
 requestAnimationFrame(()=>marcarAhora(true));
 setInterval(()=>marcarAhora(false),60000);
+
+/* ---------- Alertas: 5 minutos antes y al empezar cada actividad ----------
+   Funcionan mientras la app está abierta o en segundo plano reciente. Con la app cerrada,
+   Android y iPhone pueden retrasarlas o no mostrarlas (no hay servidor de notificaciones). */
+const ALK = "fsy-alertas";
+let alertas = [];
+const alertOn = () => { try{ return localStorage.getItem(ALK)==="1"; }catch(e){ return false; } };
+async function avisar(title, body){
+  const opt = {body, icon:"icon.svg", badge:"icon.svg", tag:title, renotify:true, vibrate:[200,100,200]};
+  try{ const reg = "serviceWorker" in navigator && await navigator.serviceWorker.getRegistration(); if(reg){ await reg.showNotification(title,opt); return; } }catch(e){}
+  try{ new Notification(title,opt); }catch(e){}
+}
+function programarAlertas(){
+  alertas.forEach(clearTimeout); alertas = [];
+  if(!alertOn() || !("Notification" in window) || Notification.permission!=="granted") return;
+  const n = new Date(), base = new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime();
+  [0,1].forEach(off=>{
+    const day = DAYS.find(d=>d.key===hoyKey(off)); if(!day) return;
+    const acts = day.acts.map(a=>({a,m:toMin(a.t)})).filter(x=>x.m!==null);
+    acts.forEach(x=>{
+      const sig = acts.find(y=>y.m>x.m), ini = base + off*864e5 + x.m*6e4;
+      const desp = sig ? " · Después: "+sig.a.title+" ("+sig.a.t+")" : "";
+      [[ini-5*6e4,"En 5 min: "+x.a.title],[ini,"Ahora: "+x.a.title]].forEach(([cuando,tit])=>{
+        const ms = cuando-Date.now(); if(ms<0 || ms>36*36e5) return;
+        alertas.push(setTimeout(()=>avisar(tit, x.a.t+desp), ms));
+      });
+    });
+  });
+}
+function botonAlertas(){ const b=$("#bAlert"); if(b) b.textContent = alertOn() && "Notification" in window && Notification.permission==="granted" ? "Alertas activadas ✓" : "Activar alertas"; }
+$("#bAlert").addEventListener("click", async ()=>{
+  if(!("Notification" in window)){
+    panel("Alertas", "<p>Este navegador no permite notificaciones.</p><p><b>iPhone:</b> abre la página en Safari, toca <b>Compartir → Agregar a inicio</b> y abre la app desde ese ícono (iOS 16.4 o más nuevo). Luego vuelve a tocar “Activar alertas”.</p>"); return; }
+  if(alertOn() && Notification.permission==="granted"){ try{ localStorage.setItem(ALK,"0"); }catch(e){} programarAlertas(); botonAlertas(); status("Alertas desactivadas."); return; }
+  const p = await Notification.requestPermission();
+  if(p!=="granted"){ panel("Alertas", "<p>No se dio permiso para notificaciones. Actívalo en los ajustes del navegador para este sitio y vuelve a intentarlo.</p>"); botonAlertas(); return; }
+  try{ localStorage.setItem(ALK,"1"); }catch(e){}
+  programarAlertas(); botonAlertas();
+  avisar("Alertas activadas", "Te avisaré 5 minutos antes y al empezar cada actividad, con la que sigue.");
+  status("Alertas activadas. Mantén la app abierta o en segundo plano para recibirlas.");
+});
+botonAlertas(); programarAlertas();
+setInterval(programarAlertas, 30*6e4);
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") programarAlertas(); });
 }
 </script>
 </body>

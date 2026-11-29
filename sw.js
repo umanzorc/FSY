@@ -1,5 +1,5 @@
 /* Modo sin conexión: guarda la página en el teléfono y la actualiza cuando hay internet. */
-const CACHE = "fsy-v2";
+const CACHE = "fsy-v3";
 const FILES = ["./", "index.html", "Mi%20semana%20FSY.html", "manifest.webmanifest", "general.html", "manifest-general.webmanifest", "icon.svg"];
 
 self.addEventListener("install", e => {
@@ -19,4 +19,10 @@ self.addEventListener("fetch", e => {
       return r;
     }).catch(() => caches.match(e.request, { ignoreSearch: true }))
   );
+});
+
+/* Al tocar una alerta, abre (o enfoca) la app. */
+self.addEventListener("notificationclick", e => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({type:"window", includeUncontrolled:true}).then(cs => cs.length ? cs[0].focus() : self.clients.openWindow("./")));
 });
