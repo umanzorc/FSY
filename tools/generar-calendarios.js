@@ -55,7 +55,7 @@ function eventos(n) {
         sig ? `\nSiguiente: ${sig.a.title} (${sig.a.t})` : "",
         `\nAbrir la app: ${APP}`
       ].filter(Boolean).join("\n");
-      out.push({ id: `${x.a.id}`, titulo: x.a.title + rol, ini: fecha(INICIO, dia, x.ini), fin: fecha(INICIO, dia, Math.min(finMin, 23 * 60 + 59)), lugar, desc });
+      out.push({ id: `${x.a.id}`, titulo: x.a.title + (x.a.ia ? " (sugerencia IA)" : "") + rol, ini: fecha(INICIO, dia, x.ini), fin: fecha(INICIO, dia, Math.min(finMin, 23 * 60 + 59)), lugar, desc });
     });
   }
   return out;

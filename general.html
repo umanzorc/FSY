@@ -137,7 +137,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 </style>
 </head>
 <body>
-<header><small class="ver" id="ver">v1.009</small><h1 id="h1">Mi semana FSY · consejero</h1></header>
+<header><small class="ver" id="ver">v1.010</small><h1 id="h1">Mi semana FSY · consejero</h1></header>
 <div class="bar">
   <label class="comp">Compañía <select id="comp" aria-label="Tu compañía"><option value="">Elige</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option></select></label>
   <div class="mode" role="group" aria-label="Vista"><button id="mC" aria-pressed="true">Consejero</button><button id="mP" aria-pressed="false">Participante</button></div>
@@ -277,6 +277,13 @@ d4:[Q("q41","¿Qué fortaleció hoy su testimonio del Libro de Mormón?"),Q("q42
 const G = (id,name,body) => ({id,name,body});
 /* Antepone líneas (p. ej. lugares por compañía) al "what" de una actividad. */
 const at = (a,...l) => ({...a,what:l.concat(a.what)});
+/* Sugerencia de la IA (no viene del manual): hora de levantarse y bañarse. Validar con el coordinador auxiliar. */
+const WAKE = (id,t,antes,jovenes) => ({id,t,d:"30 min",title:"Levantarse y bañarse",kind:"support",ia:true,
+  what:["**Sugerencia (IA), no viene del manual:** levántate a esta hora y báñate antes de "+antes+".",
+  "El manual no te deja bañarte durante el Tiempo para meditar de la noche (manual de líderes, “Tiempo para meditar”, pág. 74).",
+  ...(jovenes?["**Jóvenes:** "+jovenes]:[]),
+  "La asignación de duchas la reparten los coordinadores auxiliares (manual de líderes, “Desayuno/limpieza personal”, pág. 85): confírmala con el tuyo."]});
+const J_DIA = "que se levanten hacia las 5:20 am para llegar al devocional de las 5:45. Si su compañía va al templo hoy, los coordinadores auxiliares los mandan a bañar primero a las 5:00 am. Por la noche, en el Tiempo para meditar, también pueden bañarse.";
 const ANALYSIS = ["¿Qué les gustó o no les gustó?","¿Qué emociones sintieron?","¿Qué desafíos afrontaron?","¿Cómo se aplica este juego al Evangelio?"];
 
 const DAYS = [
@@ -312,6 +319,7 @@ const DAYS = [
  {...LIGHTS("d0-lights","9:00 pm","9:30 pm"),title:"Lectura del Libro de Mormón y apagar luces",what:["Hoy todavía **no hay jóvenes**: lee tú el Libro de Mormón y prepárate para dormir.","Mañana empiezas temprano: desayuno a las 6:00 am con tu consejero adjunto."]}]},
 
 {key:"d1",name:"Día 1",dow:"Lunes",theme:"Llegada, compañía y metas",acts:[
+ WAKE("d1-wake","5:15 am","el desayuno de las 6:00"),
  {id:"d1-bf",t:"6:00 am",d:"60 min",title:"Desayuno con tu consejero adjunto",kind:"support",what:["Coman juntos y **terminen el verso cantado** de la compañía.","Repasen quién dirige cada parte del día."]},
  MEET("d1-meet","7:10 am","40 min"),
  {id:"d1-reg",t:"8:00 am",d:"3 h 15 min",title:"Recibir participantes y dormitorios",kind:"support",
@@ -370,6 +378,7 @@ const DAYS = [
  LIGHTS("d1-lights","9:30 pm","10:30 pm")]},
 
 {key:"d2",name:"Día 2",dow:"Martes",theme:"Amar a Dios",acts:[
+ WAKE("d2-wake","4:15 am","la reunión de las 5:00",J_DIA),
  MEET("d2-meet","5:00 am"), DEVO_P("d2-devo"), BREAK("d2-bf","6:00 am"),
  {id:"d2-temple",t:"6:00 am",d:"3 h",title:"Visitas al templo",kind:"gen",
   what:["**Turnos:** compañías 4 y 22 de 6:00 a 7:00 am · 5 y 23 de 7:00 a 8:00 am · 6 y 24 de 8:00 a 9:00 am.","Busca si tu compañía está en la lista; las demás compañías siguen su horario normal.","Esa mañana se envía a bañar primero a esas compañías y desayunan primero.",
@@ -410,6 +419,7 @@ const DAYS = [
  LIGHTS("d2-lights","9:50 pm","10:30 pm")]},
 
 {key:"d3",name:"Día 3",dow:"Miércoles",theme:"Camina en la luz de Dios",acts:[
+ WAKE("d3-wake","3:55 am","la reunión de las 4:40",J_DIA),
  MEET("d3-meet","4:40 am"), DEVO_P("d3-devo"), BREAK("d3-bf","6:00 am"),
  {id:"d3-temple",t:"6:00 am",d:"3 h",title:"Visitas al templo",kind:"gen",
   what:["**Turnos:** compañías 9 y 27 de 6:00 a 7:00 am · 10 y 28 de 7:00 a 8:00 am · 11 y 29 de 8:00 a 9:00 am.","Busca si tu compañía está en la lista; las demás compañías siguen su horario normal.","Esa mañana se envía a bañar primero a esas compañías y desayunan primero.",
@@ -441,6 +451,7 @@ const DAYS = [
  LIGHTS("d3-lights","9:15 pm","10:30 pm")]},
 
 {key:"d4",name:"Día 4",dow:"Jueves",theme:"Tu cuerpo es sagrado",acts:[
+ WAKE("d4-wake","4:15 am","la reunión de las 5:00",J_DIA),
  MEET("d4-meet","5:00 am"), DEVO_P("d4-devo"), BREAK("d4-bf","6:00 am"),
  {id:"d4-temple",t:"6:00 am",d:"3 h",title:"Visitas al templo",kind:"gen",
   what:["**Turnos:** compañías 14 y 32 de 6:00 a 7:00 am · 15 y 33 de 7:00 a 8:00 am · 16 de 8:00 a 9:00 am.","Busca si tu compañía está en la lista; las demás compañías siguen su horario normal.","Esa mañana se envía a bañar primero a esas compañías y desayunan primero.",
@@ -479,6 +490,7 @@ const DAYS = [
  LIGHTS("d4-lights","11:00 pm","11:30 pm")]},
 
 {key:"d5",name:"Día 5",dow:"Viernes",theme:"La verdad te hará libre",acts:[
+ WAKE("d5-wake","4:15 am","la reunión de las 5:00",J_DIA),
  MEET("d5-meet","5:00 am"), DEVO_P("d5-devo"), BREAK("d5-bf","6:00 am"),
  {id:"d5-temple",t:"6:00 am",d:"3 h",title:"Visitas al templo",kind:"gen",
   what:["**Turnos:** compañías 17 y 34 de 6:00 a 7:00 am · 18 y 35 de 7:00 a 8:00 am · 36 de 8:00 a 9:00 am.","Busca si tu compañía está en la lista; las demás compañías siguen su horario normal.","Esa mañana se envía a bañar primero a esas compañías y desayunan primero.",
@@ -521,6 +533,7 @@ const DAYS = [
  LIGHTS("d5-lights","10:10 pm","10:30 pm")]},
 
 {key:"d6",name:"Día 6",dow:"Sábado",theme:"Salida",acts:[
+ WAKE("d6-wake","5:15 am","el desayuno de las 6:00","que se levanten hacia las 5:30 am para desayunar y preparar sus cosas."),
  {id:"d6-bf",t:"6:00 am",d:"2 h",title:"Desayuno / limpieza personal",kind:"gen",what:["Desayuno de 90 minutos; apoya todo el personal de consejeros."]},
  {id:"d6-ready",t:"8:00 am",d:"30 min",title:"Prepararse para salir",kind:"support",what:["Ayuda a tu compañía a preparar sus cosas para salir."]},
  {id:"d6-out",t:"8:30 am",d:"2 h",title:"Salida de participantes",kind:"support",what:["La dirigen el matrimonio director y los coordinadores.","Quédate con tus jóvenes hasta que salgan."]},
@@ -1204,7 +1217,7 @@ function render(){
     const ch = (S.choices[a.id]||[]).length, cls=[a.kind,S.done[a.id]?"done":"",S.notes[a.id]?"has-note":""].join(" ");
     const fl = a.fields? a.fields.items.filter(i=>(S.fields[i.id]||"").trim()).length : 0;
     const sub = [a.d, a.opts? (ch? ch+" elegida(s)" : "elige opciones") : "", a.fields? fl+" de "+a.fields.items.length+" asignados" : ""].filter(Boolean).join(" · ");
-    return `<li><button class="row ${cls}" data-id="${a.id}"><span class="time">${esc(a.t)}<small>${esc(a.d||"")}</small></span><span><span class="ttl">${esc(a.title)}</span><br><span class="sub">${esc(sub)}</span></span><span class="tag">${lbl[a.kind]}</span></button></li>`;
+    return `<li><button class="row ${cls}" data-id="${a.id}"><span class="time">${esc(a.t)}<small>${esc(a.d||"")}</small></span><span><span class="ttl">${esc(a.title)}${a.ia?" "+IA:""}</span><br><span class="sub">${esc(sub)}</span></span><span class="tag">${lbl[a.kind]}</span></button></li>`;
   }).join("");
   marcarAhora();
 }
@@ -1241,9 +1254,10 @@ function tabs(first,second){
   return `<div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="g">${first}</button><button role="tab" aria-selected="false" data-tab="m">${second}</button></div>`;
 }
 /* Actividades que vienen del horario de la sesión (carpeta FSY Este 2026) y no del manual. */
-const SOLO_SESION = /^dm1-|-temple|^d4-snack$|^p4-snack$|^d6-|^p6-/;
+const SOLO_SESION = /-wake$|-temple|^d4-snack$|^p4-snack$|^d6-|^p6-/;
 function manualHTML(id){
   const s=MSEC[MMAP[id]];
+  if(/-wake$/.test(id)) return `<p class="src">Sugerencia de la IA: ni el manual ni el horario de la sesión dan hora para levantarse. El manual solo dice que el consejero no se baña en el Tiempo para meditar (manual de líderes, pág. 74) y que los coordinadores auxiliares reparten las duchas (pág. 85).</p>`;
   if(!s && SOLO_SESION.test(id)) return `<p class="src">Esta actividad viene del horario de la sesión FSY Este 2026; no está en el manual.</p>`;
   const d0 = id==="d0-lights" ? `<div class="box"><b>Nota:</b> esta parte del manual aplica del Día 1 al Día 5. El Día 0 todavía no hay jóvenes.</div>` : "";
   if(s && d0) return d0+`<p class="src">Texto original del Manual para líderes${s.pg?" · "+esc(s.pg):""}</p><div class="mtext">${fmt(s.t)}</div>`;
@@ -1389,15 +1403,14 @@ function calPanel(){
   const iphone = `<h4>iPhone</h4><ol>
     <li>Toca el botón y luego <b>Suscribirse</b> → <b>Agregar</b>.</li>
     <li>Recomendado: <b>Ajustes → Calendario → Cuentas → Obtener datos</b> → <b>Cada 15 minutos</b> (así llegan rápido los cambios).</li></ol>
-    <a class="sbtn" style="display:block;text-align:center;text-decoration:none" href="webcal://${BASE_PAGES}cal/c${nn}.ics">Suscribirme (iPhone)</a>
-    <p class="sub">Ya trae los avisos: 5 minutos antes y al empezar cada actividad.</p>`;
+    <a class="sbtn" style="display:block;text-align:center;text-decoration:none" href="webcal://${BASE_PAGES}cal/c${nn}.ics">Suscribirme (iPhone)</a>`;
   const android = `<h4>Android (Google Calendar)</h4>${id ? `<ol>
     <li>Toca el botón y luego <b>Agregar</b>. Si no aparece la opción, en el navegador usa <b>⋮ → Sitio de escritorio</b> y vuelve a tocar el botón.</li>
     <li>Abre la app <b>Google Calendar → ☰ → Configuración</b> → toca <b>FSY · Compañía ${n}</b> → activa <b>Sincronizar</b>.</li>
     <li>Ahí mismo, en <b>Notificaciones</b>, agrega <b>5 minutos antes</b> y <b>A la hora del evento</b>.</li></ol>
     <a class="sbtn" style="display:block;text-align:center;text-decoration:none" href="${g}" target="_blank" rel="noopener">Agregar a Google Calendar</a>
     <p class="sub">Los cambios de horario te llegan solos.</p>` : `<p>El calendario de la compañía ${n} todavía se está preparando. Vuelve a intentarlo en unos minutos.</p>`}`;
-  panel("Agregar a mi calendario · compañía "+n, `<p>Lo haces <b>una sola vez</b>: después el calendario se actualiza solo y te avisa aunque la app esté cerrada.</p>${ios? iphone+android : android+iphone}`);
+  panel("Agregar a mi calendario · compañía "+n, ios? iphone+android : android+iphone);
 }
 $("#bCal").addEventListener("click",()=>{ pull(); calPanel(); });
 
