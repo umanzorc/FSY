@@ -134,7 +134,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 </style>
 </head>
 <body>
-<header><small class="ver" id="ver">v1.007</small><h1 id="h1">Mi semana FSY · consejero</h1></header>
+<header><small class="ver" id="ver">v1.008</small><h1 id="h1">Mi semana FSY · consejero</h1></header>
 <div class="bar">
   <div class="mode" role="group" aria-label="Vista"><button id="mC" aria-pressed="true">Consejero</button><button id="mP" aria-pressed="false">Participante</button></div>
   <nav class="days" id="days" role="tablist" aria-label="Días"></nav>
@@ -148,6 +148,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
   <ul class="list" id="list"></ul>
   <div class="tools" id="ctools">
     <button class="btn pri" id="bSum">Ver mi plan completo</button>
+    <button class="btn pri" id="bCal">Agregar a mi calendario</button>
     <button class="btn" id="bAlert">Activar alertas</button>
     <button class="btn" id="bGen">Notas generales</button>
     <button class="btn" id="bData">Exportar / importar datos</button>
@@ -1057,6 +1058,7 @@ SY.url = HOJA; SY.k = CLAVE_HOJA;
 /* No guardar la URL ni la clave en texto legible dentro del estado de sincronización. */
 { const {url,k,kg,...resto}=SY; if(url||k){ try{ localStorage.setItem(SK,JSON.stringify(resto)); }catch(e){} } }
 let lastFlat = null, pushT = null, pulling = false;
+let CALS = (()=>{ try{ return JSON.parse(localStorage.getItem("fsy-cals"))||{}; }catch(e){ return {}; } })();
 const syncOn = () => !!(SY.url && SY.k);
 const sySave = () => { try{ const {url,k,kg,...resto}=SY; localStorage.setItem(SK,JSON.stringify(resto)); if(url) localStorage.setItem(CONNK,ofus(JSON.stringify({url,k,kg:kg||"",by:SY.by||""}))); }catch(e){} };
 function flat(){ const f={"general":JSON.stringify(S.general||"")};
@@ -1084,6 +1086,8 @@ async function pull(){
     if(j.error) throw new Error(j.error);
     let changed=false;
     (j.rows||[]).forEach(row=>{
+      const mc=/^c(\d+)\/cal$/.exec(String(row.key));
+      if(mc){ try{ CALS[mc[1]]=JSON.parse(row.value); localStorage.setItem("fsy-cals",JSON.stringify(CALS)); }catch(e){} return; }
       let k=String(row.key); const up=Number(row.updated)||0;
       if(PFX){ if(!k.startsWith(PFX)) return; k=k.slice(PFX.length); } else if(/^c\d+\//.test(k)) return;
       if(!k || up<=(SY.ts[k]||0) || SY.dirty[k]) return;
@@ -1320,6 +1324,31 @@ $("#bData").addEventListener("click",()=>panel("Exportar / importar datos",`<tex
 connect().finally(syncStart);
 requestAnimationFrame(()=>marcarAhora(true));
 setInterval(()=>marcarAhora(false),60000);
+
+/* ---------- Calendario del teléfono (alertas aunque la app esté cerrada) ----------
+   iPhone: suscripción a cal/cNN.ics en GitHub Pages (trae avisos 5 min antes y al empezar; se revisa cada 15 min).
+   Android: calendario de Google de la compañía, creado y actualizado por tools/calendarios.gs (cambios al momento). */
+const MI_CIA = 36;
+const BASE_PAGES = "umanzorc.github.io/FSY/";
+function calPanel(){
+  const n = MI_CIA;
+  if(!n){ panel("Agregar a mi calendario", "<p>Primero elige tu compañía arriba.</p>"); return; }
+  const nn = String(n).padStart(2,"0"), ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
+  const id = CALS[n], g = id ? "https://calendar.google.com/calendar/u/0?cid="+btoa(id).replace(/=+$/,"") : "";
+  const iphone = `<h4>iPhone</h4><ol>
+    <li>Toca el botón y luego <b>Suscribirse</b> → <b>Agregar</b>.</li>
+    <li>Recomendado: <b>Ajustes → Calendario → Cuentas → Obtener datos</b> → <b>Cada 15 minutos</b> (así llegan rápido los cambios).</li></ol>
+    <a class="sbtn" style="display:block;text-align:center;text-decoration:none" href="webcal://${BASE_PAGES}cal/c${nn}.ics">Suscribirme (iPhone)</a>
+    <p class="sub">Ya trae los avisos: 5 minutos antes y al empezar cada actividad.</p>`;
+  const android = `<h4>Android (Google Calendar)</h4>${id ? `<ol>
+    <li>Toca el botón y luego <b>Agregar</b>. Si no aparece la opción, en el navegador usa <b>⋮ → Sitio de escritorio</b> y vuelve a tocar el botón.</li>
+    <li>Abre la app <b>Google Calendar → ☰ → Configuración</b> → toca <b>FSY · Compañía ${n}</b> → activa <b>Sincronizar</b>.</li>
+    <li>Ahí mismo, en <b>Notificaciones</b>, agrega <b>5 minutos antes</b> y <b>A la hora del evento</b>.</li></ol>
+    <a class="sbtn" style="display:block;text-align:center;text-decoration:none" href="${g}" target="_blank" rel="noopener">Agregar a Google Calendar</a>
+    <p class="sub">Los cambios de horario te llegan solos.</p>` : `<p>El calendario de la compañía ${n} todavía se está preparando. Vuelve a intentarlo en unos minutos.</p>`}`;
+  panel("Agregar a mi calendario · compañía "+n, `<p>Lo haces <b>una sola vez</b>: después el calendario se actualiza solo y te avisa aunque la app esté cerrada.</p>${ios? iphone+android : android+iphone}`);
+}
+$("#bCal").addEventListener("click",()=>{ pull(); calPanel(); });
 
 /* ---------- Alertas: 5 minutos antes y al empezar cada actividad ----------
    Funcionan mientras la app está abierta o en segundo plano reciente. Con la app cerrada,

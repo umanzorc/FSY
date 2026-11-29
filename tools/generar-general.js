@@ -102,9 +102,15 @@ if(COMP){
 R('connect().finally(syncStart);', 'connect().finally(syncStart);\n$("#comp").value = COMP||"";\n$("#comp").addEventListener("change",e=>{ try{ localStorage.setItem("fsy-general-company",e.target.value); sessionStorage.setItem("fsy-dia",cur); }catch(_){} location.reload(); });\nif(!COMP && SY.url) status("Elige tu compañía arriba para sincronizar con la hoja.");');
 R('"Mi semana FSY · consejero" : "Semana FSY · participante"', '(COMP?"Compañía "+COMP+" · consejero":"Semana FSY · consejero") : "Semana FSY · participante"');
 
+/* 3e. El calendario usa la compañía elegida. */
+R('const MI_CIA = 36;', 'const MI_CIA = COMP;');
+
 /* 4. Comprobación: no debe quedar nada personal. */
 const resto = h.match(/Tu compañía \(36\)|compañía 36|fsy-consejero-v1/g);
 if (resto) { console.error("Quedó texto personal: " + [...new Set(resto)].join(", ")); process.exit(1); }
 
 fs.writeFileSync(path.join(root, "general.html"), h);
 console.log("general.html generado (" + Math.round(h.length / 1024) + " KB).");
+
+/* 5. Calendarios por compañía (cal/horario.json y cal/cNN.ics) a partir de la versión general. */
+require("./generar-calendarios.js");
