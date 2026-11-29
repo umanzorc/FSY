@@ -55,6 +55,10 @@ R('m.href="manifest.webmanifest"', 'm.href="manifest-general.webmanifest"');
 R('/* Antepone líneas (p. ej. el lugar de la compañía 36) al "what" de una actividad. */', '/* Antepone líneas (p. ej. lugares por compañía) al "what" de una actividad. */');
 R("<!DOCTYPE html>", "<!DOCTYPE html>\n<!-- GENERADO por tools/generar-general.js a partir de \"Mi semana FSY.html\". No editar a mano. -->");
 
+/* 3b. En la versión general no se usan "Ver mi plan completo" ni "Exportar / importar". */
+R('<button class="btn pri" id="bSum">Ver mi plan completo</button>', '<button class="btn pri" id="bSum" hidden>Ver mi plan completo</button>');
+R('<button class="btn" id="bData">Exportar / importar datos</button>', '<button class="btn" id="bData" hidden>Exportar / importar datos</button>');
+
 /* 4. Comprobación: no debe quedar nada personal. */
 const resto = h.match(/Tu compañía \(36\)|compañía 36|fsy-consejero-v1/g);
 if (resto) { console.error("Quedó texto personal: " + [...new Set(resto)].join(", ")); process.exit(1); }
