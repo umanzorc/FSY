@@ -139,7 +139,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 </style>
 </head>
 <body>
-<header><small class="ver" id="ver">v1.011</small><h1 id="h1">Mi semana FSY · consejero</h1></header>
+<header><small class="ver" id="ver">v1.012</small><h1 id="h1">Mi semana FSY · consejero</h1></header>
 <div class="bar">
   <label class="comp">Compañía <select id="comp" aria-label="Tu compañía"><option value="">Elige</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option></select></label>
   <div class="mode" role="group" aria-label="Vista"><button id="mC" aria-pressed="true">Consejero</button><button id="mP" aria-pressed="false">Participante</button></div>
@@ -1414,15 +1414,21 @@ function calPanel(){
     <li>Toca el botón y luego <b>Suscribirse</b> → <b>Agregar</b>.</li>
     <li>Recomendado: <b>Ajustes → Calendario → Cuentas → Obtener datos</b> → <b>Cada 15 minutos</b> (así llegan rápido los cambios).</li></ol>
     <a class="sbtn" style="display:block;text-align:center;text-decoration:none" href="webcal://${BASE_PAGES}cal/c${nn}.ics">Suscribirme (iPhone)</a>`;
-  const android = `<h4>Android (Google Calendar)</h4>${id ? `<ol>
-    <li>Toca el botón y luego <b>Agregar</b>. Si no aparece la opción, en el navegador usa <b>⋮ → Sitio de escritorio</b> y vuelve a tocar el botón.</li>
-    <li>Abre la app <b>Google Calendar → ☰ → Configuración</b> → toca <b>FSY · Compañía ${n}</b> → activa <b>Sincronizar</b>.</li>
-    <li>Ahí mismo, en <b>Notificaciones</b>, agrega <b>5 minutos antes</b> y <b>A la hora del evento</b>.</li></ol>
+  const android = `<h4>Android (Google Calendar)</h4>${id ? `<p><b>1. Agrega el calendario</b> (elige una forma):</p>
+    <p><b>A)</b> Toca el botón y luego <b>Agregar</b>. Si se abre una página que dice que descargues la app, en Chrome toca <b>⋮ → Sitio de escritorio</b> y vuelve a tocar el botón.</p>
     <a class="sbtn" style="display:block;text-align:center;text-decoration:none" href="${g}" target="_blank" rel="noopener">Agregar a Google Calendar</a>
-    <p class="sub">Los cambios de horario te llegan solos.</p>` : `<p>El calendario de la compañía ${n} todavía se está preparando. Vuelve a intentarlo en unos minutos.</p>`}`;
+    <p><b>B) Lo más seguro:</b> copia el enlace y ábrelo en una <b>computadora</b> con tu misma cuenta de Google → <b>Agregar</b>. Aparece solo en tu teléfono.</p>
+    <button class="lnk" data-copy="${esc(g)}">Copiar enlace para la computadora</button>
+    <p><b>C)</b> En Chrome abre <b>calendar.google.com</b> con <b>⋮ → Sitio de escritorio</b> → <b>Otros calendarios +</b> → <b>Suscribirse a un calendario</b> → pega el ID → Enter.</p>
+    <button class="lnk" data-copy="${esc(id)}">Copiar ID del calendario</button>
+    <p style="margin-top:14px"><b>2.</b> En la app <b>Google Calendar → ☰ → Configuración</b> → toca <b>FSY · Compañía ${n}</b> → activa <b>Sincronizar</b>.</p>
+    <p><b>3.</b> Ahí mismo, en <b>Notificaciones</b>, agrega <b>5 minutos antes</b> y <b>A la hora del evento</b>.</p>
+    <p class="sub" id="cpMsg">Los cambios de horario te llegan solos.</p>` : `<p>El calendario de la compañía ${n} todavía se está preparando. Vuelve a intentarlo en unos minutos.</p>`}`;
   panel("Agregar a mi calendario · compañía "+n, ios? iphone+android : android+iphone);
 }
 $("#bCal").addEventListener("click",()=>{ pull(); calPanel(); });
+$("#modal").addEventListener("click",async e=>{ const b=e.target.closest("[data-copy]"); if(!b) return; const t=b.dataset.copy, m=$("#cpMsg");
+  try{ await navigator.clipboard.writeText(t); if(m) m.textContent="Copiado."; }catch(_){ if(m) m.textContent=t; } });
 
 /* ---------- Alertas: 5 minutos antes y al empezar cada actividad ----------
    Funcionan mientras la app está abierta o en segundo plano reciente. Con la app cerrada,
