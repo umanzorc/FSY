@@ -136,7 +136,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 </style>
 </head>
 <body>
-<header><small class="ver" id="ver">v1.012</small><h1 id="h1">Mi semana FSY · consejero</h1></header>
+<header><small class="ver" id="ver">v1.013</small><h1 id="h1">Mi semana FSY · consejero</h1></header>
 <div class="bar">
   <div class="mode" role="group" aria-label="Vista"><button id="mC" aria-pressed="true">Consejero</button><button id="mP" aria-pressed="false">Participante</button></div>
   <nav class="days" id="days" role="tablist" aria-label="Días"></nav>
@@ -1367,10 +1367,20 @@ function calPanel(){
     <button class="lnk" data-copy="${esc(id)}">Copiar ID del calendario</button>
     <p style="margin-top:14px"><b>2.</b> En la app <b>Google Calendar → ☰ → Configuración</b> → toca <b>FSY · Compañía ${n}</b> → activa <b>Sincronizar</b>.</p>
     <p><b>3.</b> Ahí mismo, en <b>Notificaciones</b>, agrega <b>5 minutos antes</b> y <b>A la hora del evento</b>.</p>
-    <p class="sub" id="cpMsg">Los cambios de horario te llegan solos.</p>` : `<p>El calendario de la compañía ${n} todavía se está preparando. Vuelve a intentarlo en unos minutos.</p>`}`;
+    <p class="sub" id="cpMsg">Los cambios de horario te llegan solos.</p>` : `<p>Cargando el calendario de la compañía ${n}… Si no aparece en unos segundos, revisa tu conexión a internet y vuelve a tocar el botón.</p>`}`;
   panel("Agregar a mi calendario · compañía "+n, ios? iphone+android : android+iphone);
 }
-$("#bCal").addEventListener("click",()=>{ pull(); calPanel(); });
+/* Lee de la hoja los IDs de calendario (filas "c<N>/cal") sin esperar a la sincronización normal. */
+async function cargarCals(){
+  if(!SY.url||!SY.k) return;
+  try{ const r=await fetch(SY.url+"?k="+encodeURIComponent(SY.k)+(CP?"&cia="+CP:"")+"&t="+Date.now()); const j=await r.json();
+    (j.rows||[]).forEach(row=>{ const mc=/^c(\d+)\/cal$/.exec(String(row["key"])); if(mc){ try{ CALS[mc[1]]=JSON.parse(row.value); }catch(e){} } });
+    localStorage.setItem("fsy-cals",JSON.stringify(CALS)); }catch(e){}
+}
+$("#bCal").addEventListener("click",async ()=>{
+  const tenia = !!CALS[MI_CIA]; calPanel();
+  if(!tenia && MI_CIA){ const m=$("#modal p"); await cargarCals(); if($("#shade").classList.contains("on") && /Agregar a mi calendario/.test($("#mT").textContent)) calPanel(); }
+});
 $("#modal").addEventListener("click",async e=>{ const b=e.target.closest("[data-copy]"); if(!b) return; const t=b.dataset.copy, m=$("#cpMsg");
   try{ await navigator.clipboard.writeText(t); if(m) m.textContent="Copiado."; }catch(_){ if(m) m.textContent=t; } });
 
