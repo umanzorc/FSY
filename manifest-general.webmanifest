@@ -1,0 +1,14 @@
+{
+  "name": "Semana FSY · consejero",
+  "short_name": "FSY",
+  "lang": "es",
+  "id": "general",
+  "start_url": "general.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1d3a6b",
+  "theme_color": "#1d3a6b",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

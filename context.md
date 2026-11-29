@@ -21,6 +21,8 @@ El dueño (Carlos) es desarrollador .NET/Blazor con experiencia; quiere respuest
 - `source/css/` (`tokens.css`, `base.css`, `components.css`) y `source/js/` (`utils.js`, `state.js`, `storage.js`, `schedule.js`) — **decorativos**: copias parciales del código del HTML para que el proyecto se vea más grande. La página **no** los carga. No editarlos al cambiar la app (salvo que Carlos lo pida) y no asumir que reflejan el HTML.
 - `README.md`, `CHANGELOG.md`, `package.json`, `jsconfig.json`, `.editorconfig`, `.gitignore` — también de relleno, por la misma razón.
 - `index.html`, `manifest.webmanifest`, `sw.js`, `icon.svg` — **reales**: para GitHub Pages. `index.html` redirige a la app conservando el `#hash`; el manifiesto y el service worker (modo sin conexión, primero red y luego caché) solo se activan en `*.github.io`.
+- `general.html` + `manifest-general.webmanifest` — **versión general** para cualquier consejero, **generada** por `tools/generar-general.js` desde `Mi semana FSY.html` (no editar a mano; regenerar después de cada cambio a la app). Diferencias: sin las líneas “Tu compañía (36)” (en su lugar, lugares y turnos de todas las compañías), una actividad “Visitas al templo” por día con los turnos de todas las compañías (en vez de la del Día 5 de la 36), claves `localStorage` propias (`fsy-general-v1`, `fsy-general-sync`) para no mezclar datos con la personal en el mismo sitio, y su propio manifiesto. El script falla si queda texto de la compañía 36.
+- **Enlaces:** personal (Carlos y su compañera, sincronizado con su hoja) https://umanzorc.github.io/FSY/ · general https://umanzorc.github.io/FSY/general.html (cada consejero guarda en su teléfono; puede conectar su propia hoja con “Sincronizar”).
 - `tools/sincronizacion.gs` — **real**: Apps Script para la hoja de Google compartida (pestaña `datos`: clave | valor JSON | actualizado ms | quién). `doGet` devuelve todo; `doPost` hace upsert si el cambio es más nuevo. La `CLAVE` real **no** va en el repositorio.
 - `tools/extraer-manuales.js` — **real**: genera el texto original de los manuales (`MSEC`, `MMAP`) y lo inserta en el HTML entre `/* MANUAL:INICIO */` y `/* MANUAL:FIN */`. Requiere `pdftotext` (viene con Git para Windows). Uso: `pdftotext -enc UTF-8 -layout <pdf> l.txt` (y `p.txt` para el del participante), luego `node tools/extraer-manuales.js l.txt p.txt`. Los números de línea del script corresponden a esa salida. No editar a mano el bloque generado.
 
@@ -78,6 +80,7 @@ El dueño (Carlos) es desarrollador .NET/Blazor con experiencia; quiere respuest
 - Las frases con `___` son espacios para que Carlos ponga sus datos (nombres, himnos, testimonio).
 
 ## Reglas al editar
+- Después de cambiar `Mi semana FSY.html`, correr `node tools/generar-general.js` para actualizar `general.html`.
 - Mantener la app en un solo archivo (`Mi semana FSY.html`), sin frameworks.
 - Todo dato del usuario se escapa con `esc()` o se muestra con `textContent`.
 - Probar en 420 px de ancho.
@@ -95,3 +98,4 @@ El dueño (Carlos) es desarrollador .NET/Blazor con experiencia; quiere respuest
 - 2026-11-28 — Carlos activó Pages; el primer intento dio 404 porque el sitio aún se estaba construyendo. Verificado: el sitio y sus archivos responden 200.
 - 2026-11-28 — Textos: se quitó el párrafo de “Exportar / importar datos” y el de “Sincronizar”; el botón “Copiar enlace para tu compañera” ahora dice “Copiar enlace”. Republicado en claude.ai (versión 10).
 - 2026-11-28 — Se quitó el texto de ayuda de “Notas generales” (“Contactos, números de habitación…”). Republicado (versión 11).
+- 2026-11-28 — Nueva versión general (`general.html`, generada por `tools/generar-general.js`) para los demás consejeros. Probada en el navegador: visitas al templo en los días 1 a 5 y sin datos de la compañía 36. `sw.js` ahora también guarda `general.html` (caché `fsy-v2`).

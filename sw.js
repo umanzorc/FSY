@@ -1,6 +1,6 @@
 /* Modo sin conexión: guarda la página en el teléfono y la actualiza cuando hay internet. */
-const CACHE = "fsy-v1";
-const FILES = ["./", "index.html", "Mi%20semana%20FSY.html", "manifest.webmanifest", "icon.svg"];
+const CACHE = "fsy-v2";
+const FILES = ["./", "index.html", "Mi%20semana%20FSY.html", "manifest.webmanifest", "general.html", "manifest-general.webmanifest", "icon.svg"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
