@@ -66,6 +66,8 @@ main{max-width:1000px;margin:0 auto;padding:22px max(4vw,14px) 60px}
 .gen .ttl{font-weight:600;color:var(--mute)}
 .done .ttl::after{content:" ✓";color:var(--ok)}
 .ia{display:inline-block;vertical-align:2px;background:#6d4fc9;color:#fff;font:700 11px "Source Sans 3",sans-serif;padding:1px 7px;border-radius:10px;letter-spacing:.03em}
+.req{margin:-4px 0 8px;font-size:14px;color:var(--mute)}
+.req.ob{color:var(--coral);font-weight:700}
 .has-note .sub::after{content:" · con notas";color:var(--coral)}
 .row.now{background:color-mix(in srgb,var(--coral) 16%,transparent);box-shadow:inset 6px 0 0 var(--coral)}
 .nowtag{display:inline-block;margin-top:4px;background:var(--coral);color:#fff;font:700 12px "Source Sans 3",sans-serif;padding:2px 8px;border-radius:20px;animation:latido 1.6s ease-in-out infinite}
@@ -134,7 +136,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 </style>
 </head>
 <body>
-<header><small class="ver" id="ver">v1.010</small><h1 id="h1">Mi semana FSY · consejero</h1></header>
+<header><small class="ver" id="ver">v1.011</small><h1 id="h1">Mi semana FSY · consejero</h1></header>
 <div class="bar">
   <div class="mode" role="group" aria-label="Vista"><button id="mC" aria-pressed="true">Consejero</button><button id="mP" aria-pressed="false">Participante</button></div>
   <nav class="days" id="days" role="tablist" aria-label="Días"></nav>
@@ -1163,7 +1165,7 @@ function render(){
   $("#list").innerHTML = day.acts.map(a=>{
     const ch = (S.choices[a.id]||[]).length, cls=[a.kind,S.done[a.id]?"done":"",S.notes[a.id]?"has-note":""].join(" ");
     const fl = a.fields? a.fields.items.filter(i=>(S.fields[i.id]||"").trim()).length : 0;
-    const sub = [a.d, a.opts? (ch? ch+" elegida(s)" : "elige opciones") : "", a.fields? fl+" de "+a.fields.items.length+" asignados" : ""].filter(Boolean).join(" · ");
+    const sub = [a.d, a.opts? (ch? ch+" elegida(s)" : REQ[a.id]? "falta elegir (obligatorio)" : "opcional") : "", a.fields? fl+" de "+a.fields.items.length+" asignados" : ""].filter(Boolean).join(" · ");
     return `<li><button class="row ${cls}" data-id="${a.id}"><span class="time">${esc(a.t)}<small>${esc(a.d||"")}</small></span><span><span class="ttl">${esc(a.title)}${a.ia?" "+IA:""}</span><br><span class="sub">${esc(sub)}</span></span><span class="tag">${lbl[a.kind]}</span></button></li>`;
   }).join("");
   marcarAhora();
@@ -1183,9 +1185,17 @@ function fmt(lines){
 /* Etiqueta para lo que no viene del manual (lo redactó la IA). */
 const IA = `<span class="ia" title="Sugerencia generada por IA: no viene del manual">IA</span>`;
 const AI_OPTS = /-study$|-rr$|^d0-name$|^d4-rev$|^d5-goals$|^d4-bom$/;
+/* Qué opciones son obligatorias según el manual de líderes (el resto son opcionales). */
+const REQ = {
+ "d0-plan":"Obligatorio: hagan una de estas actividades (o una parecida).",
+ "d1-company":"Obligatorio: hagan al menos uno de estos juegos.",
+ "d1-fhegames":"Obligatorio: elige al menos uno de estos juegos.",
+ "d3-games":"Obligatorio: practiquen todos estos juegos antes de la Noche de juegos (esa noche se juegan por estaciones)."};
+function reqHTML(a){ const s=MSEC[MMAP[a.id]], pg=s&&s.pg? " Manual de líderes, "+s.pg+"." : "";
+  return REQ[a.id] ? `<p class="req ob">${esc(REQ[a.id]+pg)}</p>` : `<p class="req">Opcional.</p>`; }
 function optHTML(a){
   const o=a.opts, sel=S.choices[a.id]||[], items=o.items.concat(S.custom[a.id]||[]), type=o.multi?"checkbox":"radio";
-  return `<h4>${esc(o.label)}${AI_OPTS.test(a.id)?" "+IA:""}</h4>`+items.map(it=>`<div class="opt ${sel.includes(it.id)?"sel":""}"><label class="ol"><input type="${type}" name="opt" value="${esc(it.id)}" ${sel.includes(it.id)?"checked":""}><span><b>${esc(it.name)}</b>${it.body&&it.body.length?`<span class="det">${it.body.map(p=>`<p>${md(p)}</p>`).join("")}</span>`:""}</span></label>${MORE[it.id]?`<button class="mbtn" data-more="${esc(it.id)}" aria-expanded="false">Ver más: qué decir y qué hacer ${IA}</button><div class="script" id="m-${esc(it.id)}" hidden>${fmt(MORE[it.id])}</div>`:""}</div>`).join("")
+  return `<h4>${esc(o.label)}${AI_OPTS.test(a.id)?" "+IA:""}</h4>`+reqHTML(a)+items.map(it=>`<div class="opt ${sel.includes(it.id)?"sel":""}"><label class="ol"><input type="${type}" name="opt" value="${esc(it.id)}" ${sel.includes(it.id)?"checked":""}><span><b>${esc(it.name)}</b>${it.body&&it.body.length?`<span class="det">${it.body.map(p=>`<p>${md(p)}</p>`).join("")}</span>`:""}</span></label>${MORE[it.id]?`<button class="mbtn" data-more="${esc(it.id)}" aria-expanded="false">Ver más: qué decir y qué hacer ${IA}</button><div class="script" id="m-${esc(it.id)}" hidden>${fmt(MORE[it.id])}</div>`:""}</div>`).join("")
    +`<div class="add"><input id="newOpt" placeholder="Agregar mi propia opción" aria-label="Agregar mi propia opción"><button class="btn" id="addOpt">Agregar</button></div>`;
 }
 function fieldHTML(a){
