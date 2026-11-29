@@ -137,7 +137,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 </style>
 </head>
 <body>
-<header><small class="ver" id="ver">v1.008</small><h1 id="h1">Mi semana FSY · consejero</h1></header>
+<header><small class="ver" id="ver">v1.009</small><h1 id="h1">Mi semana FSY · consejero</h1></header>
 <div class="bar">
   <label class="comp">Compañía <select id="comp" aria-label="Tu compañía"><option value="">Elige</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option></select></label>
   <div class="mode" role="group" aria-label="Vista"><button id="mC" aria-pressed="true">Consejero</button><button id="mP" aria-pressed="false">Participante</button></div>
@@ -146,7 +146,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 <main>
   <div class="top">
     <div><h2 id="dayTitle"></h2><p class="theme" id="dayTheme"></p></div>
-    <div class="legend" id="legend"><span><i class="dot" style="background:var(--coral)"></i>Tú diriges</span><span><i class="dot" style="background:#d8c9a8"></i>Tú apoyas</span><span><i class="dot" style="background:var(--line)"></i>General</span><span><span class="ia">IA</span> = sugerido por IA, no viene del manual</span></div>
+    <div class="legend" id="legend"><span><i class="dot" style="background:var(--coral)"></i>Tú diriges</span><span><i class="dot" style="background:#d8c9a8"></i>Tú apoyas</span><span><i class="dot" style="background:var(--line)"></i>General</span></div>
   </div>
   <div class="prog" id="prog" title="Avance del día"><i id="bar"></i></div>
   <ul class="list" id="list"></ul>
@@ -280,10 +280,6 @@ const at = (a,...l) => ({...a,what:l.concat(a.what)});
 const ANALYSIS = ["¿Qué les gustó o no les gustó?","¿Qué emociones sintieron?","¿Qué desafíos afrontaron?","¿Cómo se aplica este juego al Evangelio?"];
 
 const DAYS = [
-/* Día -1: SOLO PARA PROBAR LAS ALERTAS. Quitar después de la prueba. */
-{key:"dm1",name:"Día -1",dow:"Prueba",theme:"Prueba de alertas (actividades cada 2 minutos)",acts:Array.from({length:10},(_,i)=>({
- id:"dm1-a"+(i+1),t:"11:"+String(40+i*2).padStart(2,"0")+" pm",d:"2 min",title:"Actividad de prueba "+(i+1),kind:"support",
- what:["Actividad de prueba para revisar que las alertas lleguen 5 minutos antes y al empezar."]}))},
 {key:"d0",name:"Día 0",dow:"Domingo",theme:"Preparación del personal",acts:[
  {id:"d0-lunch",t:"12:00 pm",d:"90 min",title:"Almuerzo",kind:"gen",what:["Llega, ubícate y conoce al personal."]},
  {id:"d0-rooms",t:"2:00 pm",d:"60 min",title:"Distribución de áreas para dormir",kind:"support",what:["Sigue las instrucciones de tu coordinador auxiliar.","Eres responsable de tus pertenencias."]},
@@ -897,7 +893,6 @@ const P_LIGHTS = (id,t,link) => ({id,t,d:"",title:"Lectura del Libro de Mormón 
  expect:["Leen el Libro de Mormón antes de dormir.","A la hora indicada: en su habitación, luces apagadas y nadie sale después del recuento."]});
 
 const PDAYS = [
-{key:"dm1",name:"Día -1",dow:"Prueba",theme:"Prueba de alertas",dress:"",acts:[]},
 {key:"d0",name:"Día 0",dow:"Domingo",theme:"Solo personal",dress:"",acts:[]},
 {key:"d1",name:"Día 1",dow:"Lunes",theme:"Llegada, compañía y metas",dress:"Ropa informal",acts:[
  {id:"p1-arr",t:"8:00 am",d:"3 h 15 min",title:"Llegada y registro",link:"d1-reg",
@@ -1035,7 +1030,7 @@ if(COMP){
    y se resalta la actividad que está ocurriendo ahora; se actualiza cada minuto. */
 const INICIO = new Date(2026,10,29);
 const toMin = t => { const m=/(\d{1,2}):(\d{2})\s*(am|pm)/i.exec(t||""); if(!m) return null; let x=(+m[1])%12; if(m[3].toLowerCase()==="pm") x+=12; return x*60+(+m[2]); };
-function hoyKey(off){ const n=new Date(), d=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-INICIO)/864e5)+(off||0); return d===-1? "dm1" : d>=0&&d<=6? "d"+d : null; }
+function hoyKey(off){ const n=new Date(), d=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-INICIO)/864e5)+(off||0); return d>=0&&d<=6? "d"+d : null; }
 function marcarAhora(scroll){
   document.querySelectorAll(".days .today").forEach(b=>b.classList.remove("today"));
   const hk=hoyKey(); if(!hk) return;
