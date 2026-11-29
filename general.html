@@ -68,6 +68,7 @@ main{max-width:1000px;margin:0 auto;padding:22px max(4vw,14px) 60px}
 .support .tag{background:var(--sand);color:var(--ink)}
 .gen .ttl{font-weight:600;color:var(--mute)}
 .done .ttl::after{content:" ✓";color:var(--ok)}
+.ia{display:inline-block;vertical-align:2px;background:#6d4fc9;color:#fff;font:700 11px "Source Sans 3",sans-serif;padding:1px 7px;border-radius:10px;letter-spacing:.03em}
 .has-note .sub::after{content:" · con notas";color:var(--coral)}
 .row.now{background:color-mix(in srgb,var(--coral) 16%,transparent);box-shadow:inset 6px 0 0 var(--coral)}
 .nowtag{display:inline-block;margin-top:4px;background:var(--coral);color:#fff;font:700 12px "Source Sans 3",sans-serif;padding:2px 8px;border-radius:20px;animation:latido 1.6s ease-in-out infinite}
@@ -136,7 +137,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 </style>
 </head>
 <body>
-<header><small class="ver" id="ver">v1.006</small><h1 id="h1">Mi semana FSY · consejero</h1></header>
+<header><small class="ver" id="ver">v1.007</small><h1 id="h1">Mi semana FSY · consejero</h1></header>
 <div class="bar">
   <label class="comp">Compañía <select id="comp" aria-label="Tu compañía"><option value="">Elige</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option></select></label>
   <div class="mode" role="group" aria-label="Vista"><button id="mC" aria-pressed="true">Consejero</button><button id="mP" aria-pressed="false">Participante</button></div>
@@ -145,7 +146,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 <main>
   <div class="top">
     <div><h2 id="dayTitle"></h2><p class="theme" id="dayTheme"></p></div>
-    <div class="legend" id="legend"><span><i class="dot" style="background:var(--coral)"></i>Tú diriges</span><span><i class="dot" style="background:#d8c9a8"></i>Tú apoyas</span><span><i class="dot" style="background:var(--line)"></i>General</span></div>
+    <div class="legend" id="legend"><span><i class="dot" style="background:var(--coral)"></i>Tú diriges</span><span><i class="dot" style="background:#d8c9a8"></i>Tú apoyas</span><span><i class="dot" style="background:var(--line)"></i>General</span><span><span class="ia">IA</span> = sugerido por IA, no viene del manual</span></div>
   </div>
   <div class="prog" id="prog" title="Avance del día"><i id="bar"></i></div>
   <ul class="list" id="list"></ul>
@@ -353,10 +354,10 @@ const DAYS = [
  {id:"d1-fhegames",t:"5:00 pm",d:"50 min",title:"Juegos de la noche de hogar",kind:"lead",
   what:["Elige algunos juegos (abajo).","Después de cada uno: **reunión de análisis de 5 a 10 min**, sentados en semicírculo.","Preguntas: "+ANALYSIS.join(" "),"Agradece a cada uno por nombre y resume lo que dijo."],
   opts:{label:"Juegos de la noche de hogar",multi:true,items:[
-   G("g21","Carrera de orugas",["Equipos de 5, 7 o 9 en fila, manos en los hombros del de adelante.","Salta el primero, luego el siguiente… el último grita el nombre de la compañía y todos saltan juntos. Si rompen una regla, vuelven a empezar.","**Análisis sugerido:** unidad. “Si no sois uno, no sois míos” (D. y C. 38:27)."]),
-   G("g22","Sonidos de animales",["Antes: calcula grupos de 3–4 y elige un animal por grupo.","Ojos cerrados, das vueltas susurrando un animal a cada uno; se buscan solo con sonidos.","Cuida que no se acerquen a zonas peligrosas.","**Análisis sugerido:** reconocer la voz del Pastor (Juan 10:27)."]),
-   G("g23","Marcadores de curitas",["5–10 marcadores, 5 médicos, el resto pacientes. Cada marca = una “curita” (mano en el lugar); a la tercera se congela hasta que un médico lo cure.","3–5 min por ronda y cuenta puntos.","**Análisis sugerido:** ministrar y el poder sanador del Salvador."]),
-   G("g24","El tronco envenenado",["Círculo agarrados de los antebrazos con un “tronco” inmóvil al centro; quien lo toque sale.","**Análisis sugerido:** resistir influencias juntos; edificar sobre la roca (Helamán 5:12)."])]}},
+   G("g21","Carrera de orugas",["Equipos de 5, 7 o 9 en fila, manos en los hombros del de adelante.","Salta el primero, luego el siguiente… el último grita el nombre de la compañía y todos saltan juntos. Si rompen una regla, vuelven a empezar.","**Análisis sugerido (IA):** unidad. “Si no sois uno, no sois míos” (D. y C. 38:27)."]),
+   G("g22","Sonidos de animales",["Antes: calcula grupos de 3–4 y elige un animal por grupo.","Ojos cerrados, das vueltas susurrando un animal a cada uno; se buscan solo con sonidos.","Cuida que no se acerquen a zonas peligrosas.","**Análisis sugerido (IA):** reconocer la voz del Pastor (Juan 10:27)."]),
+   G("g23","Marcadores de curitas",["5–10 marcadores, 5 médicos, el resto pacientes. Cada marca = una “curita” (mano en el lugar); a la tercera se congela hasta que un médico lo cure.","3–5 min por ronda y cuenta puntos.","**Análisis sugerido (IA):** ministrar y el poder sanador del Salvador."]),
+   G("g24","El tronco envenenado",["Círculo agarrados de los antebrazos con un “tronco” inmóvil al centro; quien lo toque sale.","**Análisis sugerido (IA):** resistir influencias juntos; edificar sobre la roca (Helamán 5:12)."])]}},
  DINNER("d1-dinner","6:05 pm"),
  {id:"d1-temple",t:"7:30 pm",d:"3 h",title:"Visitas al templo",kind:"gen",
   what:["**Turnos:** compañías 1 y 19 de 7:30 a 8:30 pm · 2 y 20 de 8:30 a 9:30 pm · 3 y 21 de 9:30 a 10:30 pm.","Busca si tu compañía está en la lista; las demás compañías siguen su horario normal.","Esas compañías se cambian para el templo lo más pronto posible después de la cena o la fiesta.",
@@ -1220,14 +1221,17 @@ function fmt(lines){
   }
   return h+(ul?"</ul>":"");
 }
+/* Etiqueta para lo que no viene del manual (lo redactó la IA). */
+const IA = `<span class="ia" title="Sugerencia generada por IA: no viene del manual">IA</span>`;
+const AI_OPTS = /-study$|-rr$|^d0-name$|^d4-rev$|^d5-goals$|^d4-bom$/;
 function optHTML(a){
   const o=a.opts, sel=S.choices[a.id]||[], items=o.items.concat(S.custom[a.id]||[]), type=o.multi?"checkbox":"radio";
-  return `<h4>${esc(o.label)}</h4>`+items.map(it=>`<div class="opt ${sel.includes(it.id)?"sel":""}"><label class="ol"><input type="${type}" name="opt" value="${esc(it.id)}" ${sel.includes(it.id)?"checked":""}><span><b>${esc(it.name)}</b>${it.body&&it.body.length?`<span class="det">${it.body.map(p=>`<p>${md(p)}</p>`).join("")}</span>`:""}</span></label>${MORE[it.id]?`<button class="mbtn" data-more="${esc(it.id)}" aria-expanded="false">Ver más: qué decir y qué hacer</button><div class="script" id="m-${esc(it.id)}" hidden>${fmt(MORE[it.id])}</div>`:""}</div>`).join("")
+  return `<h4>${esc(o.label)}${AI_OPTS.test(a.id)?" "+IA:""}</h4>`+items.map(it=>`<div class="opt ${sel.includes(it.id)?"sel":""}"><label class="ol"><input type="${type}" name="opt" value="${esc(it.id)}" ${sel.includes(it.id)?"checked":""}><span><b>${esc(it.name)}</b>${it.body&&it.body.length?`<span class="det">${it.body.map(p=>`<p>${md(p)}</p>`).join("")}</span>`:""}</span></label>${MORE[it.id]?`<button class="mbtn" data-more="${esc(it.id)}" aria-expanded="false">Ver más: qué decir y qué hacer ${IA}</button><div class="script" id="m-${esc(it.id)}" hidden>${fmt(MORE[it.id])}</div>`:""}</div>`).join("")
    +`<div class="add"><input id="newOpt" placeholder="Agregar mi propia opción" aria-label="Agregar mi propia opción"><button class="btn" id="addOpt">Agregar</button></div>`;
 }
 function fieldHTML(a){
   const f=a.fields;
-  return `<h4>${esc(f.label)}</h4>`+f.items.map(it=>`<div class="opt"><label class="fld"><b>${esc(it.name)}</b><span class="add"><input data-field="${esc(it.id)}" value="${esc(S.fields[it.id]||"")}" placeholder="Nombres: ___ y ___"></span></label>${MORE[it.id]?`<button class="mbtn" data-more="${esc(it.id)}" aria-expanded="false">Ver más: qué decir y qué hacer</button><div class="script" id="m-${esc(it.id)}" hidden>${fmt(MORE[it.id])}</div>`:""}</div>`).join("");
+  return `<h4>${esc(f.label)}</h4>`+f.items.map(it=>`<div class="opt"><label class="fld"><b>${esc(it.name)}</b><span class="add"><input data-field="${esc(it.id)}" value="${esc(S.fields[it.id]||"")}" placeholder="Nombres: ___ y ___"></span></label>${MORE[it.id]?`<button class="mbtn" data-more="${esc(it.id)}" aria-expanded="false">Ver más: qué decir y qué hacer ${IA}</button><div class="script" id="m-${esc(it.id)}" hidden>${fmt(MORE[it.id])}</div>`:""}</div>`).join("");
 }
 function selectedBody(a){
   if(!a.opts) return "";
@@ -1254,7 +1258,7 @@ function openAct(id){
   $("#modal").innerHTML = `<div class="mh"><h3 id="mT">${esc(a.title)}</h3><p>${esc(a.day.name)} · ${esc(a.t)}${a.d?" · "+esc(a.d):""} · ${lbl}</p><button class="x" id="close" aria-label="Cerrar">×</button></div>
    ${tabs("Qué hacer","Manual")}<div class="mb" data-panel="m" hidden>${manualHTML(id)}</div>
    <div class="mb" data-panel="g"><h4>Qué hacer exactamente</h4><ol>${a.what.map(w=>`<li>${md(w)}</li>`).join("")}</ol>
-   ${SCRIPT[a.id]?`<button class="sbtn" data-more="s-${a.id}" aria-expanded="false">Ver guion completo: qué decir minuto a minuto</button><div class="script" id="m-s-${a.id}" hidden>${fmt(SCRIPT[a.id])}</div>`:""}
+   ${SCRIPT[a.id]?`<button class="sbtn" data-more="s-${a.id}" aria-expanded="false">Ver guion completo: qué decir minuto a minuto ${IA}</button><div class="script" id="m-s-${a.id}" hidden>${fmt(SCRIPT[a.id])}</div>`:""}
    ${a.prep?`<h4>Preparación</h4><div class="box">${a.prep.map(p=>`<p>${md(p)}</p>`).join("")}</div>`:""}
    ${a.opts?optHTML(a):""}
    ${a.fields?fieldHTML(a):""}
@@ -1329,7 +1333,7 @@ $("#modal").addEventListener("click",e=>{
   if(go){ const id=go.dataset.go, a=find(id); mode="c"; try{localStorage.setItem("fsy-mode","c")}catch(_){} cur=a.day.key; render(); openAct(id); return; }
   const mb=e.target.closest("[data-more]");
   if(mb){ const box=document.getElementById("m-"+mb.dataset.more); const open=box.hidden; box.hidden=!open; mb.setAttribute("aria-expanded",open);
-    mb.textContent = open? "Ocultar" : (mb.classList.contains("sbtn")?"Ver guion completo: qué decir minuto a minuto":"Ver más: qué decir y qué hacer"); return; }
+    mb.innerHTML = open? "Ocultar" : (mb.classList.contains("sbtn")?"Ver guion completo: qué decir minuto a minuto":"Ver más: qué decir y qué hacer")+" "+IA; return; }
   if(e.target.id==="addOpt"&&openId){
     const v=$("#newOpt").value.trim(); if(!v) return;
     const it={id:"c"+Date.now(),name:v,body:[]}; S.custom[openId]=(S.custom[openId]||[]).concat(it);
