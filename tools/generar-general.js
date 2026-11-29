@@ -96,7 +96,7 @@ if(COMP){
 }
 
 /* ---------- Día y hora actuales ----------`);
-R('connect().finally(syncStart);', 'connect().finally(syncStart);\n$("#comp").value = COMP||"";\n$("#comp").addEventListener("change",e=>{ try{ localStorage.setItem("fsy-general-company",e.target.value); }catch(_){} location.reload(); });');
+R('connect().finally(syncStart);', 'connect().finally(syncStart);\n$("#comp").value = COMP||"";\n$("#comp").addEventListener("change",e=>{ try{ localStorage.setItem("fsy-general-company",e.target.value); sessionStorage.setItem("fsy-dia",cur); }catch(_){} location.reload(); });\nif(!COMP && SY.url) status("Elige tu compañía arriba para sincronizar con la hoja.");');
 R('"Mi semana FSY · consejero" : "Semana FSY · participante"', '(COMP?"Compañía "+COMP+" · consejero":"Semana FSY · consejero") : "Semana FSY · participante"');
 
 /* 4. Comprobación: no debe quedar nada personal. */

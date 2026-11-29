@@ -81,7 +81,12 @@ main{max-width:1000px;margin:0 auto;padding:22px max(4vw,14px) 60px}
 .modal{background:var(--card);color:var(--ink);border-radius:16px;max-width:760px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:pop .18s ease-out}
 @media (prefers-reduced-motion:reduce){.modal{animation:none}.prog i{transition:none}}
 @keyframes pop{from{transform:translateY(12px);opacity:0}}
-.mh{background:var(--deep);color:#fff;padding:20px 22px;border-radius:16px 16px 0 0;position:relative}
+.mh{background:var(--deep);color:#fff;padding:20px 22px;border-radius:16px 16px 0 0;position:sticky;top:-4vh;z-index:3}
+header{position:relative}
+.ver{position:absolute;top:6px;right:10px;font-size:11px;color:#c9d6ec;opacity:.8;letter-spacing:.02em}
+/* Con una actividad abierta, la página de atrás no se desplaza. */
+body:has(.shade.on){overflow:hidden}
+.shade{overscroll-behavior:contain}
 .mh h3{font-size:clamp(22px,3vw,28px);padding-right:44px}
 .mh p{margin:6px 0 0;color:#c9d6ec}
 .x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:22px}
@@ -128,7 +133,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 </style>
 </head>
 <body>
-<header><h1 id="h1">Mi semana FSY · consejero</h1></header>
+<header><small class="ver" id="ver">v1.005</small><h1 id="h1">Mi semana FSY · consejero</h1></header>
 <div class="bar">
   <div class="mode" role="group" aria-label="Vista"><button id="mC" aria-pressed="true">Consejero</button><button id="mP" aria-pressed="false">Participante</button></div>
   <nav class="days" id="days" role="tablist" aria-label="Días"></nav>
@@ -994,7 +999,8 @@ function marcarAhora(scroll){
 const KEY = "fsy-consejero-v1";
 let S = {choices:{},custom:{},notes:{},done:{},general:"",fields:{}};
 let mode = (()=>{try{return localStorage.getItem('fsy-mode')||'c'}catch(e){return 'c'}})();
-let dbRef = null, cur = hoyKey() || "d1", openId = null, timer = null;
+const diaGuardado = (()=>{ try{ const d=sessionStorage.getItem("fsy-dia"); sessionStorage.removeItem("fsy-dia"); return d; }catch(e){ return null; } })();
+let dbRef = null, cur = (diaGuardado && DAYS.some(d=>d.key===diaGuardado) ? diaGuardado : null) || hoyKey() || "d1", openId = null, timer = null;
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const md = s => esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<i>$1</i>");
@@ -1008,13 +1014,14 @@ function save(){
   syncMark();
   clearTimeout(timer);
   timer = setTimeout(async()=>{
-    if(!dbRef){ status("Guardado en este navegador."); return; }
+    if(!dbRef){ if(!syncOn()) status("Guardado solo en este teléfono."); return; }
     try{ await dbRef.set(JSON.parse(JSON.stringify(S))); status("Guardado en tu base de datos · "+new Date().toLocaleTimeString()); }
     catch(e){ status("No se pudo guardar en la base de datos; quedó en este navegador."); }
   },700);
 }
 async function connect(){
   local(); render();
+  if(typeof window.claude==="undefined"){ status(syncOn()? "Conectando con la hoja compartida…" : "Guardado solo en este teléfono."); return; }
   const kill = setTimeout(()=>status("Sin conexión a la base de datos: se guarda en este navegador."),10000);
   try{
     const db = await claude.use("db"), user = await claude.use("user");
@@ -1197,7 +1204,7 @@ function openAct(id){
    ${a.fields?fieldHTML(a):""}
    <h4>Mis notas</h4><textarea id="note" placeholder="Nombres, ideas, lo que quieres decir, materiales…">${esc(S.notes[a.id]||"")}</textarea>
    <label class="chk"><input type="checkbox" id="doneChk" ${S.done[a.id]?"checked":""}> Listo / preparado</label></div>`;
-  $("#shade").classList.add("on"); $("#shade").setAttribute("aria-hidden","false"); $("#close").focus();
+  abrirModal(); $("#close").focus();
 }
 function openPart(id){
   let a,day; for(const d of PDAYS){ const f=d.acts.find(x=>x.id===id); if(f){a=f;day=d;} } if(!a) return; openId=null;
@@ -1207,14 +1214,18 @@ function openPart(id){
    <div class="mb" data-panel="g"><h4>Qué se espera del participante</h4><ul>${a.expect.map(w=>`<li>${md(w)}</li>`).join("")}</ul>
    ${a.page?`<div class="box"><b>En su manual:</b> ${esc(a.page)}</div>`:""}
    ${c?`<button class="lnk" data-go="${esc(a.link)}">Ver mi parte como consejero →</button>`:""}</div>`;
-  $("#shade").classList.add("on"); $("#shade").setAttribute("aria-hidden","false"); $("#close").focus();
+  abrirModal(); $("#close").focus();
 }
-function close(){ $("#shade").classList.remove("on"); $("#shade").setAttribute("aria-hidden","true"); openId=null; render(); }
+function cerrarModal(){ $("#shade").classList.remove("on"); $("#shade").setAttribute("aria-hidden","true"); openId=null; render(); }
+/* Al abrir una actividad se agrega un paso al historial: el botón "atrás" del teléfono la cierra. */
+function abrirModal(){ $("#shade").classList.add("on"); $("#shade").setAttribute("aria-hidden","false"); if(!(history.state&&history.state.modal)) history.pushState({modal:1},""); }
+function close(){ if(history.state&&history.state.modal) history.back(); else cerrarModal(); }
+window.addEventListener("popstate",()=>{ if($("#shade").classList.contains("on")) cerrarModal(); });
 
 function panel(title,html){
   openId=null;
   $("#modal").innerHTML = `<div class="mh"><h3 id="mT">${esc(title)}</h3><button class="x" id="close" aria-label="Cerrar">×</button></div><div class="mb">${html}</div>`;
-  $("#shade").classList.add("on"); $("#close").focus();
+  abrirModal(); $("#close").focus();
 }
 function summary(){
   const html = DAYS.map(d=>{

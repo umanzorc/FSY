@@ -50,6 +50,8 @@ El dueño (Carlos) es desarrollador .NET/Blazor con experiencia; quiere respuest
 - El texto acepta `**negrita**` y `*cursiva*` y pasa por `md()`, que escapa el HTML primero.
 
 ## Interfaz
+- Modal: bloquea el scroll de la página de atrás (`body:has(.shade.on)`), encabezado con la X fijo arriba (sticky), y el botón “atrás” del teléfono lo cierra (`abrirModal()` agrega un paso al historial; `close()` hace `history.back()`).
+- Versión general: al cambiar de compañía (recarga) se conserva el día elegido (`sessionStorage` `fsy-dia`).
 - **Alertas** (botón “Activar alertas”, ambas versiones): pide permiso de notificaciones y avisa 5 min antes y al empezar cada actividad de hoy y mañana, con la siguiente (`programarAlertas()`, `avisar()` vía service worker). Solo con la app abierta o en segundo plano reciente: no hay servidor push, así que con la app cerrada pueden no llegar. En iPhone solo si la app está agregada a inicio (iOS 16.4+). En la general usa el horario de la compañía elegida.
 - **Día -1 (`dm1`) de PRUEBA**: sábado 28 nov, 10 actividades cada 2 min desde las 11:40 pm. **Quitarlo después de la prueba.**
 - **Día y hora actuales:** la sesión empieza el **domingo 29 nov 2026 = Día 0** (`INICIO` en el script). Al abrir, se elige la pestaña de hoy (marcada “· hoy”) y se resalta con “Ahora” la última actividad que ya empezó (`marcarAhora()`, cada minuto). Usa la hora del teléfono.
@@ -85,6 +87,7 @@ El dueño (Carlos) es desarrollador .NET/Blazor con experiencia; quiere respuest
 - Las frases con `___` son espacios para que Carlos ponga sus datos (nombres, himnos, testimonio).
 
 ## Reglas al editar
+- **Versión visible:** número chiquito arriba a la derecha (`<small id="ver">`). **Subirlo 0.001 en cada cambio** que se publique (empezó en v1.005). Carlos lo usa para saber si ya se publicó.
 - Después de cambiar `Mi semana FSY.html`, correr `node tools/generar-general.js` para actualizar `general.html`.
 - Mantener la app en un solo archivo (`Mi semana FSY.html`), sin frameworks.
 - Todo dato del usuario se escapa con `esc()` o se muestra con `textContent`.
@@ -107,3 +110,4 @@ El dueño (Carlos) es desarrollador .NET/Blazor con experiencia; quiere respuest
 - 2026-11-28 — Revisados los juegos contra el manual de líderes (todos aprobados; ver Pendientes por las conexiones con escrituras). En `general.html` se ocultaron “Ver mi plan completo” y “Exportar / importar” (desde el generador).
 - 2026-11-28 — Páginas en la pestaña Manual para todas las secciones y horarios; nota del Día 0 (sin jóvenes); actividades “solo de la sesión”. Resaltado del día y la actividad actual. Versión general: selector de compañía, horario según la compañía (templo, salones, foto) y la misma hoja que la personal con prefijo por compañía. Conexión de la hoja guardada aparte (`fsy-sync-conn`). Probado en navegador con fecha simulada. Republicado (versión 12).
 - 2026-11-28 — Alertas de actividades + Día -1 de prueba. Clave protegida: (1) el script de Google tiene dos claves, `CLAVE` (todo) y `CLAVE_GENERAL` (solo filas `c<N>/` de la compañía que pide; no puede ver ni pisar los datos personales) — probado con hoja simulada; (2) la URL y las claves se guardan y viajan ofuscadas (`ofus`, enlace `#s=`), campos tipo contraseña. La versión general ya no comparte la 36 con Carlos (usa `c36/`). **Carlos debe pegar el nuevo `tools/sincronizacion.gs`, poner `CLAVE_GENERAL` y publicar una versión nueva de la misma implementación.** Republicado (versión 13).
+- 2026-11-28 — v1.005: número de versión visible; cambio de compañía conserva el día; modal sin scroll de fondo, X siempre visible, botón atrás lo cierra; mensaje de guardado fuera de claude.ai (“Guardado solo en este teléfono.”) y aviso en la general si falta elegir compañía. Republicado (versión 14 del artifact).
