@@ -136,3 +136,4 @@ El dueño (Carlos) es desarrollador .NET/Blazor con experiencia; quiere respuest
 - 2026-11-29 — Para usar Claude desde el teléfono: recomendado Remote Control (`/remote-control FSY 2026`, app Claude → Code; PC encendida). Alternativa: claude.ai/code con el repo de GitHub (sin `NewFiles/`, cambios vía rama/PR).
 - 2026-11-29 — v1.011: opciones marcadas como obligatorias u opcionales según el manual. “Levantarse y bañarse” se mantiene en los calendarios (Carlos pidió no quitarlo). Republicado (versión 20 del artifact).
 - 2026-11-29 — Calendarios: solo actividades oficiales (manual + horario de la sesión); se excluyen las sugerencias IA (`ia:true`), así que se quitó “Levantarse y bañarse” (3492 eventos). Los calendarios de Google los borran en la próxima revisión tras el Push. Sigue en la app con etiqueta IA.
+- 2026-11-29 — Carlos confirmó: dejar en los calendarios las visitas al templo (y demás actividades del horario de la sesión). Sin cambios.
