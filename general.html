@@ -1086,13 +1086,21 @@ async function connect(){
    Cada dato es una fila {key, value, updated, by}. Gana el cambio más reciente por clave,
    así dos personas pueden editar a la vez sin pisarse lo que no tocaron. */
 /* PFX: prefijo de las claves en la hoja. La versión personal usa "" y la general "c<N>/" (la 36 usa ""). */
-const SK = "fsy-general-sync-c"+COMP, CONNK = "fsy-general-conn", PFX = COMP===36 ? "" : "c"+COMP+"/", SEC = ["choices","custom","notes","done","fields"];
+const SK = "fsy-general-sync-c"+COMP, CONNK = "fsy-general-conn", PFX = "c"+COMP+"/", CP = COMP, SEC = ["choices","custom","notes","done","fields"];
+/* La URL y la clave nunca se guardan ni viajan en texto legible (se ofuscan). No es cifrado fuerte:
+   la protección real es que la clave general solo da acceso a los datos de compañías "c<N>/". */
+const OB = "fsy-anda-conmigo-2026";
+const ofus = s => btoa(unescape(encodeURIComponent([...s].map((c,i)=>String.fromCharCode(c.charCodeAt(0)^OB.charCodeAt(i%OB.length))).join("")))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const desofus = t => [...decodeURIComponent(escape(atob(t.replace(/-/g,"+").replace(/_/g,"/"))))].map((c,i)=>String.fromCharCode(c.charCodeAt(0)^OB.charCodeAt(i%OB.length))).join("");
+const leerConn = v => { if(!v) return null; try{ return JSON.parse(desofus(v)); }catch(e){} try{ return JSON.parse(v); }catch(e){ return null; } };
 let SY = (()=>{ try{ return JSON.parse(localStorage.getItem(SK))||{}; }catch(e){ return {}; } })(); // {url,k,by,ts:{},dirty:{}}
 SY.ts = SY.ts||{}; SY.dirty = SY.dirty||{};
-try{ const c=JSON.parse(localStorage.getItem(CONNK)); if(c&&c.url&&c.k){ SY.url=c.url; SY.k=c.k; SY.by=SY.by||c.by||""; } }catch(e){}
+try{ const c=leerConn(localStorage.getItem(CONNK)); if(c&&c.url&&c.k){ SY.url=c.url; SY.k=c.k; SY.kg=c.kg||""; SY.by=SY.by||c.by||""; } }catch(e){}
+/* No guardar la URL ni la clave en texto legible dentro del estado de sincronización. */
+{ const {url,k,kg,...resto}=SY; if(url||k){ try{ localStorage.setItem(SK,JSON.stringify(resto)); }catch(e){} } }
 let lastFlat = null, pushT = null, pulling = false;
 const syncOn = () => !!(SY.url && SY.k && COMP);
-const sySave = () => { try{ localStorage.setItem(SK,JSON.stringify(SY)); if(SY.url) localStorage.setItem(CONNK,JSON.stringify({url:SY.url,k:SY.k,by:SY.by||""})); }catch(e){} };
+const sySave = () => { try{ const {url,k,kg,...resto}=SY; localStorage.setItem(SK,JSON.stringify(resto)); if(url) localStorage.setItem(CONNK,ofus(JSON.stringify({url,k,kg:kg||"",by:SY.by||""}))); }catch(e){} };
 function flat(){ const f={"general":JSON.stringify(S.general||"")};
   SEC.forEach(s=>Object.entries(S[s]||{}).forEach(([id,v])=>{ f[s+"/"+id]=JSON.stringify(v); })); return f; }
 function syncMark(){
@@ -1106,7 +1114,7 @@ async function push(){
   const keys=Object.keys(SY.dirty); if(!syncOn()||!keys.length) return;
   const f=flat(), rows=keys.map(k=>({key:PFX+k,value:k in f?f[k]:"null",updated:SY.ts[k]||Date.now(),by:SY.by||""}));
   try{
-    const r=await fetch(SY.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({k:SY.k,rows})});
+    const r=await fetch(SY.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({k:SY.k,c:CP,rows})});
     const j=await r.json(); if(j.error) throw new Error(j.error);
     keys.forEach(k=>delete SY.dirty[k]); sySave(); status("Sincronizado · "+new Date().toLocaleTimeString());
   }catch(e){ status("Sin conexión con la hoja compartida: se guardó en este teléfono y se enviará después."); }
@@ -1114,7 +1122,7 @@ async function push(){
 async function pull(){
   if(!syncOn()||pulling) return; pulling=true;
   try{
-    const r=await fetch(SY.url+"?k="+encodeURIComponent(SY.k)+"&t="+Date.now()); const j=await r.json();
+    const r=await fetch(SY.url+"?k="+encodeURIComponent(SY.k)+(CP?"&c="+CP:"")+"&t="+Date.now()); const j=await r.json();
     if(j.error) throw new Error(j.error);
     let changed=false;
     (j.rows||[]).forEach(row=>{
@@ -1135,13 +1143,14 @@ async function pull(){
   finally{ pulling=false; }
 }
 function syncFromHash(){
-  const m=location.hash.match(/sync=([^&]+)/); if(!m) return;
-  try{ const c=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1])))));
+  const m=location.hash.match(/(?:^#|&)(s|sync)=([^&]+)/); if(!m) return;
+  try{ const c = m[1]==="s" ? JSON.parse(desofus(m[2])) : JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[2])))));
     if(c.url&&c.k){ SY.url=c.url; SY.k=c.k; sySave(); } }catch(e){}
   history.replaceState(null,"",location.pathname+location.search);
 }
-function syncLink(page){ const c=btoa(unescape(encodeURIComponent(JSON.stringify({url:SY.url,k:SY.k}))));
-  return location.origin+(page? location.pathname.replace(/[^/]*$/,"")+page : location.pathname)+"#sync="+encodeURIComponent(c); }
+/* Enlace que conecta otro teléfono. El de la versión general usa la clave general (acceso limitado). */
+function syncLink(page){ const k = page ? SY.kg : SY.k; if(!k) return null;
+  return location.origin+(page? location.pathname.replace(/[^/]*$/,"")+page : location.pathname)+"#s="+ofus(JSON.stringify({url:SY.url,k})); }
 function syncStart(){
   syncFromHash(); lastFlat=flat();
   if(!syncOn()) return;
@@ -1151,7 +1160,8 @@ function syncStart(){
 }
 function syncPanel(){
   panel("Sincronizar con tu compañera",`<label class="fld">URL de la hoja (Apps Script)<input id="syU" value="${esc(SY.url||"")}" placeholder="https://script.google.com/macros/s/…/exec"></label>
-  <label class="fld">Clave<input id="syK" value="${esc(SY.k||"")}" placeholder="la misma que pusiste en el script"></label>
+  <label class="fld">Clave (la tuya)<input id="syK" type="password" autocomplete="off" value="${esc(SY.k||"")}" placeholder="CLAVE del script"></label>
+  <label class="fld">Clave para la versión general<input id="syKG" type="password" autocomplete="off" value="${esc(SY.kg||"")}" placeholder="CLAVE_GENERAL del script"></label>
   <label class="fld">Tu nombre (para saber quién cambió qué)<input id="syB" value="${esc(SY.by||"")}" placeholder="Carlos"></label>
   <button class="sbtn" id="sySave">Guardar y sincronizar</button>
   ${syncOn()?`<button class="lnk" id="syCopy">Copiar enlace</button><button class="lnk" id="syCopyG">Copiar enlace de la versión general</button>`:""}
@@ -1322,13 +1332,15 @@ $("#bSum").addEventListener("click",summary);
 $("#bSync").addEventListener("click",syncPanel);
 $("#modal").addEventListener("click",async e=>{
   if(e.target.id==="sySave"){
-    SY.url=$("#syU").value.trim(); SY.k=$("#syK").value.trim(); SY.by=$("#syB").value.trim();
+    SY.url=$("#syU").value.trim(); SY.k=$("#syK").value.trim(); SY.kg=$("#syKG").value.trim(); SY.by=$("#syB").value.trim();
+    if(SY.kg && SY.kg===SY.k){ $("#syMsg").textContent="La clave general debe ser distinta de la tuya."; return; }
     if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(SY.url)){ $("#syMsg").textContent="La URL debe empezar con https://script.google.com/"; return; }
     /* Sube lo que ya tienes en este teléfono (sin vaciar lo que la otra persona escribió). */
     Object.entries(flat()).forEach(([k,v])=>{ if(v!=='""'&&v!=="false"&&v!=="[]"){ SY.dirty[k]=1; SY.ts[k]=SY.ts[k]||Date.now(); } }); sySave();
     $("#syMsg").textContent="Conectando…"; await pull(); $("#syMsg").textContent=$("#status").textContent; syncPanel();
   }
   if(e.target.id==="syCopy"||e.target.id==="syCopyG"){ const l=syncLink(e.target.id==="syCopyG"?"general.html":"");
+    if(!l){ $("#syMsg").textContent="Primero escribe la clave para la versión general y toca Guardar."; return; }
     try{ await navigator.clipboard.writeText(l); $("#syMsg").textContent="Enlace copiado. Envíaselo por WhatsApp: al abrirlo, su teléfono queda conectado."; }
     catch(_){ $("#syMsg").textContent=l; } }
 });
