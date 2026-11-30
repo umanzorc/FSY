@@ -136,7 +136,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 </style>
 </head>
 <body>
-<header><small class="ver" id="ver">v1.015</small><h1 id="h1">Mi semana FSY · consejero</h1></header>
+<header><small class="ver" id="ver">v1.016</small><h1 id="h1">Mi semana FSY · consejero</h1></header>
 <div class="bar">
   <div class="mode" role="group" aria-label="Vista"><button id="mC" aria-pressed="true">Consejero</button><button id="mP" aria-pressed="false">Participante</button></div>
   <nav class="days" id="days" role="tablist" aria-label="Días"></nav>
@@ -1009,6 +1009,35 @@ function marcarAhora(scroll){
   if(scroll){ const f=document.querySelector("#list .row.now"); if(f) f.scrollIntoView({block:"center"}); }
 }
 
+/* ---------- Traslados y transiciones (Horario oficial FSY 2026, hoja de cálculo de la sesión) ----------
+   Se agregan a cada día y se ordena todo por hora. [hora, duración, título, nota opcional] */
+const TRASLADOS = {
+ d0:[["1:30 pm","30 min","Traslado al salón general"],["3:00 pm","10 min","Traslado al punto de reunión"],["4:00 pm","10 min","Traslado al salón general"],
+     ["5:25 pm","10 min","Traslado al comedor"],["6:50 pm","10 min","Traslado al salón general"],["8:50 pm","10 min","Traslado a las áreas de dormir"]],
+ d1:[["7:00 am","10 min","Traslado a la reunión matutina"],["7:50 am","10 min","Traslado a recibir a los participantes"],["11:15 am","15 min","Traslado al comedor"],
+     ["12:50 pm","10 min","Traslado a puntos de reunión por compañía"],["1:50 pm","10 min","Traslado para Reúnete con tu compañía"],["2:45 pm","15 min","Traslado al salón general"],
+     ["4:45 pm","15 min","Traslado a puntos de reunión por compañía"],["5:50 pm","15 min","Traslado al comedor"],["7:25 pm","15 min","Traslado al área de dormitorios"]],
+ d2:[["7:45 am","15 min","Traslado al Estudio del Evangelio"],["8:50 am","10 min","Traslado al devocional matutino"],["10:00 am","5 min","Tiempo de estirarse y prepararse para la siguiente actividad"],
+     ["11:45 am","15 min","Traslado al comedor"],["1:20 pm","10 min","Traslado a clase"],["3:00 pm","15 min","Traslado a la preparación del estandarte y versos cantados"],
+     ["4:15 pm","15 min","Traslado a clases de baile / ensayos"],["5:15 pm","15 min","Traslado al comedor"],["6:50 pm","10 min","Traslado a la fiesta"],["8:15 pm","15 min","Traslado al área de dormitorios"]],
+ d3:[["7:45 am","15 min","Traslado al Estudio del Evangelio"],["8:50 am","10 min","Traslado al devocional matutino"],["10:00 am","20 min","Distribución para la actividad deportiva","Tiempo para cambiarse de los que vienen del templo."],
+     ["2:00 pm","10 min","Traslado a clases"],["3:00 pm","10 min","Traslado"],["4:10 pm","15 min","Traslado a estandartes y versos cantados"],
+     ["6:10 pm","15 min","Traslado a la cena y karaoke"],["7:45 pm","10 min","Traslado al área de dormitorios"]],
+ d4:[["7:45 am","15 min","Traslado al Estudio del Evangelio"],["8:50 am","10 min","Traslado al devocional matutino"],["10:00 am","10 min","Transición a la actividad de Hombres y Mujeres Jóvenes"],
+     ["11:40 am","20 min","Encuentro de compañía y traslado al comedor"],["1:20 pm","10 min","Traslado a clase"],["2:30 pm","10 min","Traslado a la siguiente clase"],
+     ["3:40 pm","10 min","Tiempo de estirarse"],["5:20 pm","40 min","Traslado al programa musical"],["7:30 pm","30 min","Traslado a la reunión de testimonios"]],
+ d5:[["7:45 am","10 min","Traslado al Estudio del Evangelio"],["9:15 am","15 min","Traslado al devocional matutino"],["10:20 am","20 min","Traslado a la actividad de la guía Para la Fortaleza de la Juventud"],
+     ["11:40 am","15 min","Traslado al comedor"],["1:15 pm","15 min","Traslado al Espectáculo de Variedades"],["8:50 pm","10 min","Llamado a la reverencia"],
+     ["9:30 pm","10 min","División por compañías"],["10:10 pm","20 min","Traslado al área de dormitorios"]]};
+const ordenarDia = acts => acts.map((a,i)=>({a,i,m:toMin(a.t)??-1})).sort((x,y)=>x.m-y.m||x.i-y.i).map(x=>x.a);
+for(const [k,lista] of Object.entries(TRASLADOS)){
+  const nuevo = (i,[t,d,title,nota]) => ({id:k+"-tr"+(i+1),t,d,title,tr:true});
+  const dc = DAYS.find(x=>x.key===k);
+  if(dc){ dc.acts = ordenarDia(dc.acts.concat(lista.map((x,i)=>({...nuevo(i,x),kind:"gen",what:[x[3]||"Traslado con tu compañía. Llega a tiempo y haz el recuento al llegar."]})))); }
+  const dp = PDAYS.find(x=>x.key===k);
+  if(dp && dp.acts.length){ dp.acts = ordenarDia(dp.acts.concat(lista.map((x,i)=>({...nuevo(i,x),id:"p"+k.slice(1)+"-tr"+(i+1),expect:[x[3]||"Traslado con su compañía."]})))); }
+}
+
 /* ---------- Estado y base de datos ---------- */
 const KEY = "fsy-consejero-v1";
 let S = {choices:{},custom:{},notes:{},done:{},general:"",fields:{}};
@@ -1213,7 +1242,7 @@ function tabs(first,second){
   return `<div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="g">${first}</button><button role="tab" aria-selected="false" data-tab="m">${second}</button></div>`;
 }
 /* Actividades que vienen del horario de la sesión (carpeta FSY Este 2026) y no del manual. */
-const SOLO_SESION = /-wake$|-temple|^d4-snack$|^p4-snack$|^d6-|^p6-/;
+const SOLO_SESION = /-wake$|-temple|-tr\d+$|^d4-snack$|^p4-snack$|^d6-|^p6-/;
 function manualHTML(id){
   const s=MSEC[MMAP[id]];
   if(/-wake$/.test(id)) return `<p class="src">Sugerencia de la IA: ni el manual ni el horario de la sesión dan hora para levantarse. El manual solo dice que el consejero no se baña en el Tiempo para meditar (manual de líderes, pág. 74) y que los coordinadores auxiliares reparten las duchas (pág. 85).</p>`;

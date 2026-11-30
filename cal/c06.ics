@@ -9,13 +9,13 @@ REFRESH-INTERVAL;VALUE=DURATION:PT15M
 X-PUBLISHED-TTL:PT15M
 BEGIN:VEVENT
 UID:d0-lunch-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261129T180000Z
 DTEND:20261129T193000Z
 SUMMARY:Almuerzo
-DESCRIPTION:• Llega\, ubícate y conoce al personal.\n\nSiguiente: Distri
- bución de áreas para dormir (2:00 pm)\n\nAbrir la app: https://umanzorc.
- github.io/FSY/general.html
+DESCRIPTION:• Llega\, ubícate y conoce al personal.\n\nSiguiente: Trasla
+ do al salón general (1:30 pm)\n\nAbrir la app: https://umanzorc.github.io
+ /FSY/general.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Almuerzo
@@ -28,15 +28,35 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d0-tr1-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261129T193000Z
+DTEND:20261129T200000Z
+SUMMARY:Traslado al salón general
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Distribución de áreas para dormir (2:00 pm)\n
+ \nAbrir la app: https://umanzorc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado al salón general
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado al salón general
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d0-rooms-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261129T200000Z
 DTEND:20261129T210000Z
 SUMMARY:Distribución de áreas para dormir
 DESCRIPTION:• Sigue las instrucciones de tu coordinador auxiliar.\n• Er
- es responsable de tus pertenencias.\n\nSiguiente: Recorrido por las instal
- aciones (3:10 pm)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.
- html
+ es responsable de tus pertenencias.\n\nSiguiente: Traslado al punto de reu
+ nión (3:00 pm)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.ht
+ ml
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Distribución de áreas para dormir
@@ -49,16 +69,36 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d0-tr2-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261129T210000Z
+DTEND:20261129T211000Z
+SUMMARY:Traslado al punto de reunión
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Recorrido por las instalaciones (3:10 pm)\n\nAb
+ rir la app: https://umanzorc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado al punto de reunión
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado al punto de reunión
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d0-tour-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261129T211000Z
 DTEND:20261129T220000Z
 SUMMARY:Recorrido por las instalaciones
 DESCRIPTION:• Recorre dormitorios\, comedor\, campos\, salones y salidas 
  de emergencia.\n• Pregunta cuáles son los límites físicos de la sesi
  ón.\n• Ubica baños y puntos de agua para guiar a los jóvenes.\n\nSigu
- iente: Orientación para consejeros (4:10 pm)\n\nAbrir la app: https://uma
- nzorc.github.io/FSY/general.html
+ iente: Traslado al salón general (4:00 pm)\n\nAbrir la app: https://umanz
+ orc.github.io/FSY/general.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Recorrido por las instalaciones
@@ -71,8 +111,28 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d0-tr3-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261129T220000Z
+DTEND:20261129T221000Z
+SUMMARY:Traslado al salón general
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Orientación para consejeros (4:10 pm)\n\nAbrir
+  la app: https://umanzorc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado al salón general
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado al salón general
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d0-orient-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261129T221000Z
 DTEND:20261129T224000Z
 SUMMARY:Orientación para consejeros
@@ -93,14 +153,15 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d0-group-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261129T224000Z
 DTEND:20261129T232500Z
 SUMMARY:Sesión de grupo con tu coordinador auxiliar
 DESCRIPTION:• Lleva estudiadas las actividades de cada día y tus dudas e
  scritas.\n• Intercambien teléfonos\; fijen metas para la semana.\n• E
- vita salidas al baño y conversaciones de otros temas.\n\nSiguiente: Cena 
- (5:35 pm)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.html
+ vita salidas al baño y conversaciones de otros temas.\n\nSiguiente: Trasl
+ ado al comedor (5:25 pm)\n\nAbrir la app: https://umanzorc.github.io/FSY/g
+ eneral.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Sesión de grupo con tu coordinador auxiliar
@@ -113,14 +174,34 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d0-tr4-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261129T232500Z
+DTEND:20261129T233500Z
+SUMMARY:Traslado al comedor
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Cena (5:35 pm)\n\nAbrir la app: https://umanzor
+ c.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado al comedor
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado al comedor
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d0-dinner-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261129T233500Z
 DTEND:20261130T005000Z
 SUMMARY:Cena
 DESCRIPTION:• Buen momento para conocer a tu consejero adjunto.\n\nSiguie
- nte: Devocional del matrimonio director (7:00 pm)\n\nAbrir la app: https:/
- /umanzorc.github.io/FSY/general.html
+ nte: Traslado al salón general (6:50 pm)\n\nAbrir la app: https://umanzor
+ c.github.io/FSY/general.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Cena
@@ -133,8 +214,28 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d0-tr5-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261130T005000Z
+DTEND:20261130T010000Z
+SUMMARY:Traslado al salón general
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Devocional del matrimonio director (7:00 pm)\n\
+ nAbrir la app: https://umanzorc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado al salón general
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado al salón general
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d0-devo-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261130T010000Z
 DTEND:20261130T020000Z
 SUMMARY:Devocional del matrimonio director
@@ -155,7 +256,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d0-plan-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261130T020500Z
 DTEND:20261130T025000Z
 SUMMARY:Entrevistas y planificación con tu consejero adjunto · tú dirige
@@ -169,8 +270,8 @@ DESCRIPTION:• Recibe las asignaciones de grupo y compañía.\n• Presén
  rencia y testimonio\, Llévatelo a casa del Día 5.\n• Elijan un punto d
  e reunión de la compañía dentro del perímetro (y uno alterno si hace f
  alta).\n• Si no les asignan nombre y pasaje\, elígelos hoy.\n\nSiguient
- e: Lectura del Libro de Mormón y apagar luces (9:00 pm)\n\nAbrir la app: 
- https://umanzorc.github.io/FSY/general.html
+ e: Traslado a las áreas de dormir (8:50 pm)\n\nAbrir la app: https://uman
+ zorc.github.io/FSY/general.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Entrevistas y planificación con tu consejero adjunto
@@ -186,17 +287,17 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d0-name-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261130T020500Z
-DTEND:20261130T030000Z
+DTEND:20261130T025000Z
 SUMMARY:Nombre\, pasaje y verso de la compañía · tú diriges
 DESCRIPTION:• Puede venir asignado\; si no\, elíjanlo con tu adjunto.\n
  • El pasaje es uno de dominio de la doctrina de Seminario (el manual del
   participante deja el espacio para escribirlo).\n• El verso cantado se t
  ermina el Día 1 en la mañana: corto\, fácil y con el nombre (ej. “¡G
- ozo! ¡Gozo! ¡Gozo en el trayecto!”).\n\nSiguiente: Lectura del Libro d
- e Mormón y apagar luces (9:00 pm)\n\nAbrir la app: https://umanzorc.githu
- b.io/FSY/general.html
+ ozo! ¡Gozo! ¡Gozo en el trayecto!”).\n\nSiguiente: Traslado a las áre
+ as de dormir (8:50 pm)\n\nAbrir la app: https://umanzorc.github.io/FSY/gen
+ eral.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Nombre\, pasaje y verso de la compañía · tú dirig
@@ -210,8 +311,28 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d0-tr6-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261130T025000Z
+DTEND:20261130T030000Z
+SUMMARY:Traslado a las áreas de dormir
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Lectura del Libro de Mormón y apagar luces (9:
+ 00 pm)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado a las áreas de dormir
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado a las áreas de dormir
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d0-lights-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261130T030000Z
 DTEND:20261130T033000Z
 SUMMARY:Lectura del Libro de Mormón y apagar luces
@@ -232,14 +353,14 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d1-bf-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261130T120000Z
 DTEND:20261130T130000Z
 SUMMARY:Desayuno con tu consejero adjunto
 DESCRIPTION:• Coman juntos y terminen el verso cantado de la compañía.\
- n• Repasen quién dirige cada parte del día.\n\nSiguiente: Reunión de 
- coordinadores\, auxiliares y consejeros (7:10 am)\n\nAbrir la app: https:/
- /umanzorc.github.io/FSY/general.html
+ n• Repasen quién dirige cada parte del día.\n\nSiguiente: Traslado a l
+ a reunión matutina (7:00 am)\n\nAbrir la app: https://umanzorc.github.io/
+ FSY/general.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Desayuno con tu consejero adjunto
@@ -252,15 +373,36 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d1-tr1-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261130T130000Z
+DTEND:20261130T131000Z
+SUMMARY:Traslado a la reunión matutina
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Reunión de coordinadores\, auxiliares y consej
+ eros (7:10 am)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.htm
+ l
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado a la reunión matutina
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado a la reunión matutina
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d1-meet-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261130T131000Z
 DTEND:20261130T135000Z
 SUMMARY:Reunión de coordinadores\, auxiliares y consejeros
 DESCRIPTION:• Lleva horario\, lápiz y manual de líder.\n• Anota anunc
  ios y cambios de horario.\n• Pregunta lo que no tengas claro de las acti
- vidades de hoy.\n\nSiguiente: Recibir participantes y dormitorios (8:00 am
- )\n\nAbrir la app: https://umanzorc.github.io/FSY/general.html
+ vidades de hoy.\n\nSiguiente: Traslado a recibir a los participantes (7:50
+  am)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Reunión de coordinadores\, auxiliares y consejeros
@@ -273,8 +415,28 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d1-tr2-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261130T135000Z
+DTEND:20261130T140000Z
+SUMMARY:Traslado a recibir a los participantes
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Recibir participantes y dormitorios (8:00 am)\n
+ \nAbrir la app: https://umanzorc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado a recibir a los participantes
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado a recibir a los participantes
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d1-reg-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261130T140000Z
 DTEND:20261130T171500Z
 SUMMARY:Recibir participantes y dormitorios
@@ -285,9 +447,8 @@ DESCRIPTION:• Cordial y profesional: da una primera impresión positiva.\
  soluciones.\n• Recuerda que marquen su manual.\n• En los dormitorios: 
  revisa daños previos mientras se conocen y repórtalos al coordinador aux
  iliar.\n• Diles que lleven siempre: manual\, pulsera\, escrituras\, tel
- éfono (si aplica) y mochila.\n\nSiguiente: Almuerzo / ensayo del programa
-  musical (11:30 am)\n\nAbrir la app: https://umanzorc.github.io/FSY/genera
- l.html
+ éfono (si aplica) y mochila.\n\nSiguiente: Traslado al comedor (11:15 am)
+ \n\nAbrir la app: https://umanzorc.github.io/FSY/general.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Recibir participantes y dormitorios
@@ -300,8 +461,28 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d1-tr3-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261130T171500Z
+DTEND:20261130T173000Z
+SUMMARY:Traslado al comedor
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Almuerzo / ensayo del programa musical (11:30 a
+ m)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado al comedor
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado al comedor
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d1-lunch-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261130T173000Z
 DTEND:20261130T185000Z
 SUMMARY:Almuerzo / ensayo del programa musical
@@ -309,8 +490,8 @@ DESCRIPTION:• Recuento de personas de tu grupo y repórtalo.\n• Anima a
   la compañía a comer juntos (si alguien quiere comer con un amigo de otr
  a compañía\, respétalo).\n• Sin bromas ni concursos de comida\; dejen
   limpio.\n• Está pendiente de los que van al ensayo y de su regreso.\n\
- nSiguiente: Reúnete con tu consejero (1:00 pm)\n\nAbrir la app: https://u
- manzorc.github.io/FSY/general.html
+ nSiguiente: Traslado a puntos de reunión por compañía (12:50 pm)\n\nAbr
+ ir la app: https://umanzorc.github.io/FSY/general.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Almuerzo / ensayo del programa musical
@@ -323,8 +504,28 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d1-tr4-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261130T185000Z
+DTEND:20261130T190000Z
+SUMMARY:Traslado a puntos de reunión por compañía
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Reúnete con tu consejero (1:00 pm)\n\nAbrir la
+  app: https://umanzorc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado a puntos de reunión por compañía
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado a puntos de reunión por compañía
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d1-counselor-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261130T190000Z
 DTEND:20261130T195000Z
 SUMMARY:Reúnete con tu consejero · tú diriges
@@ -342,8 +543,8 @@ DESCRIPTION:• Tono: primero líder y mentor\, luego maestro\, luego amigo
  s devocionales matutinos del Día 2 al 5 (de dos en dos) e indica la pági
  na.\n• Explica Reflexiona y repasa\; invítalos a audiciones del espect
  áculo de variedades y al programa musical (que anoten lugares).\n\nSiguie
- nte: Reúnete con tu compañía (2:00 pm)\n\nAbrir la app: https://umanzor
- c.github.io/FSY/general.html
+ nte: Traslado para Reúnete con tu compañía (1:50 pm)\n\nAbrir la app: h
+ ttps://umanzorc.github.io/FSY/general.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Reúnete con tu consejero · tú diriges
@@ -356,8 +557,28 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d1-tr5-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261130T195000Z
+DTEND:20261130T200000Z
+SUMMARY:Traslado para Reúnete con tu compañía
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Reúnete con tu compañía (2:00 pm)\n\nAbrir l
+ a app: https://umanzorc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado para Reúnete con tu compañía
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado para Reúnete con tu compañía
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d1-company-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261130T200000Z
 DTEND:20261130T203500Z
 SUMMARY:Reúnete con tu compañía · tú diriges
@@ -381,14 +602,15 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d1-verse-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261130T203500Z
 DTEND:20261130T204500Z
 SUMMARY:Nombre y verso cantado de la compañía · tú diriges
 DESCRIPTION:• Presenta el nombre y el pasaje\; léanlo juntos y explica q
  ué enseña del Salvador.\n• Enseña el verso cantado y practíquenlo\; 
- lo usarán al terminar actividades toda la semana.\n\nSiguiente: Orientaci
- ón (3:00 pm)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.html
+ lo usarán al terminar actividades toda la semana.\n\nSiguiente: Traslado 
+ al salón general (2:45 pm)\n\nAbrir la app: https://umanzorc.github.io/FS
+ Y/general.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Nombre y verso cantado de la compañía · tú dirige
@@ -402,8 +624,28 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d1-tr6-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261130T204500Z
+DTEND:20261130T210000Z
+SUMMARY:Traslado al salón general
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Orientación (3:00 pm)\n\nAbrir la app: https:/
+ /umanzorc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado al salón general
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado al salón general
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d1-orient-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261130T210000Z
 DTEND:20261130T220000Z
 SUMMARY:Orientación
@@ -425,7 +667,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d1-fhe-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261130T220000Z
 DTEND:20261130T224500Z
 SUMMARY:Noche de hogar
@@ -433,9 +675,9 @@ DESCRIPTION:• Llega temprano y siéntense antes de que empiece.\n• Que
  tengan escrituras\, manual y bolígrafo antes de la primera oración\; nad
  a se guarda hasta la última.\n• De pie y atento hasta que empiecen\; si
  éntate con tu compañía.\n• Toma notas y prepara preguntas para Reflex
- iona y repasa. Aquí se presenta el lema del año.\n\nSiguiente: Juegos de
-  la noche de hogar (5:00 pm)\n\nAbrir la app: https://umanzorc.github.io/F
- SY/general.html
+ iona y repasa. Aquí se presenta el lema del año.\n\nSiguiente: Traslado 
+ a puntos de reunión por compañía (4:45 pm)\n\nAbrir la app: https://uma
+ nzorc.github.io/FSY/general.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Noche de hogar
@@ -448,8 +690,28 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d1-tr7-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261130T224500Z
+DTEND:20261130T230000Z
+SUMMARY:Traslado a puntos de reunión por compañía
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Juegos de la noche de hogar (5:00 pm)\n\nAbrir 
+ la app: https://umanzorc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado a puntos de reunión por compañía
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado a puntos de reunión por compañía
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d1-fhegames-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261130T230000Z
 DTEND:20261130T235000Z
 SUMMARY:Juegos de la noche de hogar · tú diriges
@@ -457,8 +719,9 @@ DESCRIPTION:• Elige algunos juegos (abajo).\n• Después de cada uno: re
  unión de análisis de 5 a 10 min\, sentados en semicírculo.\n• Pregunt
  as: ¿Qué les gustó o no les gustó? ¿Qué emociones sintieron? ¿Qué 
  desafíos afrontaron? ¿Cómo se aplica este juego al Evangelio?\n• Agra
- dece a cada uno por nombre y resume lo que dijo.\n\nSiguiente: Cena (6:05 
- pm)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.html
+ dece a cada uno por nombre y resume lo que dijo.\n\nSiguiente: Traslado al
+  comedor (5:50 pm)\n\nAbrir la app: https://umanzorc.github.io/FSY/general
+ .html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Juegos de la noche de hogar · tú diriges
@@ -471,14 +734,35 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d1-tr8-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261130T235000Z
+DTEND:20261201T000500Z
+SUMMARY:Traslado al comedor
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Cena (6:05 pm)\n\nAbrir la app: https://umanzor
+ c.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado al comedor
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado al comedor
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d1-dinner-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261201T000500Z
 DTEND:20261201T012500Z
 SUMMARY:Cena
 DESCRIPTION:• Come con tu compañía y conócelos mejor.\n• Cuida condu
- cta\, zonas autorizadas y limpieza.\n\nSiguiente: Establecimiento de metas
-  (7:40 pm)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.html
+ cta\, zonas autorizadas y limpieza.\n\nSiguiente: Traslado al área de dor
+ mitorios (7:25 pm)\n\nAbrir la app: https://umanzorc.github.io/FSY/general
+ .html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Cena
@@ -491,8 +775,28 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d1-tr9-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261201T012500Z
+DTEND:20261201T014000Z
+SUMMARY:Traslado al área de dormitorios
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Establecimiento de metas (7:40 pm)\n\nAbrir la 
+ app: https://umanzorc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado al área de dormitorios
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado al área de dormitorios
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d1-goals-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261201T014000Z
 DTEND:20261201T021000Z
 SUMMARY:Establecimiento de metas · tú diriges
@@ -518,7 +822,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d1-medit-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261201T021000Z
 DTEND:20261201T025500Z
 SUMMARY:Tiempo para meditar
@@ -541,7 +845,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d1-rr-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261201T025500Z
 DTEND:20261201T032500Z
 SUMMARY:Reflexiona y repasa · tú diriges
@@ -568,7 +872,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d1-lights-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261201T033000Z
 DTEND:20261201T043000Z
 SUMMARY:Lectura del Libro de Mormón y apagar luces
@@ -591,7 +895,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d2-meet-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261201T110000Z
 DTEND:20261201T115000Z
 SUMMARY:Reunión de coordinadores\, auxiliares y consejeros
@@ -612,7 +916,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d2-devo-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261201T114500Z
 DTEND:20261201T120000Z
 SUMMARY:Devocional matutino de participantes
@@ -636,14 +940,15 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d2-bf-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261201T120000Z
 DTEND:20261201T134500Z
 SUMMARY:Desayuno / limpieza personal
 DESCRIPTION:• Ayuda a que los jóvenes se comporten bien y permanezcan en
   lugares apropiados.\n• Enséñales a dejar limpio al terminar.\n• Sig
- ue el horario de tu compañía.\n\nSiguiente: Visita al templo (compañía
-  6) (8:00 am)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.html
+ ue el horario de tu compañía.\n\nSiguiente: Traslado al Estudio del Evan
+ gelio (7:45 am)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.ht
+ ml
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Desayuno / limpieza personal
@@ -656,16 +961,36 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d2-tr1-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261201T134500Z
+DTEND:20261201T140000Z
+SUMMARY:Traslado al Estudio del Evangelio
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Visita al templo (compañía 6) (8:00 am)\n\nAb
+ rir la app: https://umanzorc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado al Estudio del Evangelio
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado al Estudio del Evangelio
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d2-temple-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261201T140000Z
 DTEND:20261201T150000Z
 SUMMARY:Visita al templo (compañía 6)
 DESCRIPTION:• Tu compañía (6) va al templo de 8:00 am a 9:00 am.\n• E
  sa mañana se envía a bañar primero a esas compañías y desayunan prime
  ro.\n• Que se pongan ropa de domingo y lleven su recomendación.\n\nSigu
- iente: Devocional con el matrimonio director de sesión (9:00 am)\n\nAbrir
-  la app: https://umanzorc.github.io/FSY/general.html
+ iente: Traslado al devocional matutino (8:50 am)\n\nAbrir la app: https://
+ umanzorc.github.io/FSY/general.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Visita al templo (compañía 6)
@@ -679,16 +1004,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d2-study-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261201T140000Z
 DTEND:20261201T145000Z
 SUMMARY:Estudio del Evangelio · tú diriges
 DESCRIPTION:• Himno y oración (5 min).\n• Tu mensaje breve (15 min): l
  a lección que elijas abajo.\n• Estudio personal (20 min): cada uno estu
  dia solo\; acércate a quien no se concentre.\n• Compartir y metas (15 m
- in): qué principio aplicarán hoy.\n• Oración (5 min).\n\nSiguiente: D
- evocional con el matrimonio director de sesión (9:00 am)\n\nAbrir la app:
-  https://umanzorc.github.io/FSY/general.html
+ in): qué principio aplicarán hoy.\n• Oración (5 min).\n\nSiguiente: T
+ raslado al devocional matutino (8:50 am)\n\nAbrir la app: https://umanzorc
+ .github.io/FSY/general.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Estudio del Evangelio · tú diriges
@@ -701,8 +1026,28 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d2-tr2-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261201T145000Z
+DTEND:20261201T150000Z
+SUMMARY:Traslado al devocional matutino
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Devocional con el matrimonio director de sesió
+ n (9:00 am)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado al devocional matutino
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado al devocional matutino
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d2-devom-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261201T150000Z
 DTEND:20261201T160000Z
 SUMMARY:Devocional con el matrimonio director de sesión
@@ -711,9 +1056,9 @@ DESCRIPTION:• Si alguno de tus jóvenes participa (oración\, música)\,
  eros”: tú al inicio de la fila y tu adjunto al final.\n• Pide reveren
  cia y que saquen manual y lápiz para tomar notas.\n• Atiende a los jóv
  enes con necesidades especiales y acuerda con ellos cómo pedir un descans
- o.\n• Anota tú también ideas para Reflexiona y repasa.\n\nSiguiente: V
- ivir el Evangelio (historia familiar) (10:05 am)\n\nAbrir la app: https://
- umanzorc.github.io/FSY/general.html
+ o.\n• Anota tú también ideas para Reflexiona y repasa.\n\nSiguiente: T
+ iempo de estirarse y prepararse para la siguiente actividad (10:00 am)\n\n
+ Abrir la app: https://umanzorc.github.io/FSY/general.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Devocional con el matrimonio director de sesión
@@ -726,8 +1071,30 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d2-tr3-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261201T160000Z
+DTEND:20261201T160500Z
+SUMMARY:Tiempo de estirarse y prepararse para la siguiente actividad
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Vivir el Evangelio (historia familiar) (10:05 a
+ m)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Tiempo de estirarse y prepararse para la siguiente ac
+ tividad
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Tiempo de estirarse y prepararse para la siguiente activ
+ idad
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d2-live-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261201T160500Z
 DTEND:20261201T170000Z
 SUMMARY:Vivir el Evangelio (historia familiar) · tú diriges
@@ -756,7 +1123,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d2-love-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261201T170000Z
 DTEND:20261201T174500Z
 SUMMARY:Amar\, compartir e invitar · tú diriges
@@ -764,9 +1131,8 @@ DESCRIPTION:• Introducción con el mensaje de Nelson “Juventud de Israe
  l” (2018).\n• Vean el video “Maneras sencillas de amar\, compartir e
   invitar”.\n• Comparte tu experiencia personal (prepárala en notas).\
  n• Invítalos a pensar en tres amigos y llenar el cuadro Amar / Comparti
- r / Invitar del manual (pág. 41).\n\nSiguiente: Almuerzo / ensayo del pro
- grama musical (12:00 pm)\n\nAbrir la app: https://umanzorc.github.io/FSY/g
- eneral.html
+ r / Invitar del manual (pág. 41).\n\nSiguiente: Traslado al comedor (11:4
+ 5 am)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Amar\, compartir e invitar · tú diriges
@@ -779,8 +1145,28 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d2-tr4-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261201T174500Z
+DTEND:20261201T180000Z
+SUMMARY:Traslado al comedor
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Almuerzo / ensayo del programa musical (12:00 p
+ m)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado al comedor
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado al comedor
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d2-lunch-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261201T180000Z
 DTEND:20261201T192000Z
 SUMMARY:Almuerzo / ensayo del programa musical
@@ -788,8 +1174,8 @@ DESCRIPTION:• Recuento de personas de tu grupo y repórtalo.\n• Anima a
   la compañía a comer juntos (si alguien quiere comer con un amigo de otr
  a compañía\, respétalo).\n• Sin bromas ni concursos de comida\; dejen
   limpio.\n• Está pendiente de los que van al ensayo y de su regreso.\n\
- nSiguiente: Clase (1:30 pm)\n\nAbrir la app: https://umanzorc.github.io/FS
- Y/general.html
+ nSiguiente: Traslado a clase (1:20 pm)\n\nAbrir la app: https://umanzorc.g
+ ithub.io/FSY/general.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Almuerzo / ensayo del programa musical
@@ -802,8 +1188,28 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d2-tr5-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261201T192000Z
+DTEND:20261201T193000Z
+SUMMARY:Traslado a clase
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Clase (1:30 pm)\n\nAbrir la app: https://umanzo
+ rc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado a clase
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado a clase
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d2-class-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261201T193000Z
 DTEND:20261201T203000Z
 SUMMARY:Clase
@@ -827,15 +1233,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d2-banner1-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261201T203000Z
 DTEND:20261201T210000Z
 SUMMARY:Estandarte personal
 DESCRIPTION:• Tu coordinador auxiliar da una pequeña lección basada en 
  el mensaje del manual de líderes (pág. 95).\n• Reparte la hoja de “E
  standarte personal”.\n• Quédate con ellos\, resuelve dudas y da ideas
-  si las piden.\n\nSiguiente: Estandarte y versos cantados (3:15 pm)\n\nAbr
- ir la app: https://umanzorc.github.io/FSY/general.html
+  si las piden.\n\nSiguiente: Traslado a la preparación del estandarte y v
+ ersos cantados (3:00 pm)\n\nAbrir la app: https://umanzorc.github.io/FSY/g
+ eneral.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Estandarte personal
@@ -848,8 +1255,30 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d2-tr6-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261201T210000Z
+DTEND:20261201T211500Z
+SUMMARY:Traslado a la preparación del estandarte y versos cantados
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Estandarte y versos cantados (3:15 pm)\n\nAbrir
+  la app: https://umanzorc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado a la preparación del estandarte y versos ca
+ ntados
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado a la preparación del estandarte y versos canta
+ dos
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d2-banner-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261201T211500Z
 DTEND:20261201T220000Z
 SUMMARY:Estandarte y versos cantados
@@ -875,14 +1304,15 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d2-dance-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261201T220000Z
 DTEND:20261201T221500Z
 SUMMARY:Pautas para los bailes · tú diriges
 DESCRIPTION:• Reúne a tu compañía y repasen las pautas del manual del 
  participante (pág. 44).\n• Si sobra tiempo\, enséñales un baile en fi
- la o movimientos divertidos.\n\nSiguiente: Clases de baile / ensayos (4:30
-  pm)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.html
+ la o movimientos divertidos.\n\nSiguiente: Traslado a clases de baile / en
+ sayos (4:15 pm)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.ht
+ ml
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Pautas para los bailes · tú diriges
@@ -895,14 +1325,34 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d2-tr7-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261201T221500Z
+DTEND:20261201T223000Z
+SUMMARY:Traslado a clases de baile / ensayos
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Clases de baile / ensayos (4:30 pm)\n\nAbrir la
+  app: https://umanzorc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado a clases de baile / ensayos
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado a clases de baile / ensayos
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d2-rehe-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261201T223000Z
 DTEND:20261201T231500Z
 SUMMARY:Clases de baile / ensayos
 DESCRIPTION:• Acompaña a tu grupo según el horario.\n• Sigue las inst
- rucciones de tu coordinador auxiliar.\n\nSiguiente: Cena (5:30 pm)\n\nAbri
- r la app: https://umanzorc.github.io/FSY/general.html
+ rucciones de tu coordinador auxiliar.\n\nSiguiente: Traslado al comedor (5
+ :15 pm)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Clases de baile / ensayos
@@ -915,14 +1365,34 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d2-tr8-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261201T231500Z
+DTEND:20261201T233000Z
+SUMMARY:Traslado al comedor
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Cena (5:30 pm)\n\nAbrir la app: https://umanzor
+ c.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado al comedor
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado al comedor
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d2-dinner-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261201T233000Z
 DTEND:20261202T005000Z
 SUMMARY:Cena
 DESCRIPTION:• Come con tu compañía y conócelos mejor.\n• Cuida condu
- cta\, zonas autorizadas y limpieza.\n\nSiguiente: Fiesta FSY (baile) (7:00
-  pm)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.html
+ cta\, zonas autorizadas y limpieza.\n\nSiguiente: Traslado a la fiesta (6:
+ 50 pm)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Cena
@@ -935,8 +1405,28 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d2-tr9-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261202T005000Z
+DTEND:20261202T010000Z
+SUMMARY:Traslado a la fiesta
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Fiesta FSY (baile) (7:00 pm)\n\nAbrir la app: h
+ ttps://umanzorc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado a la fiesta
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado a la fiesta
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d2-party-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261202T010000Z
 DTEND:20261202T021500Z
 SUMMARY:Fiesta FSY (baile)
@@ -946,9 +1436,9 @@ DESCRIPTION:• Tema: Vaqueros. Coordinan Isis Canales y Alexis Lezama.\n
  de consejeros”.\n• Si te asignan turno (45 min\, hasta que te releven)
  : entrada (revisar pulseras)\, chaperón (hacer cumplir pautas con amabili
  dad)\, mesa del agua o estación (baños\, salidas).\n• Nunca dejes una 
- entrada sin supervisión\; nadie sale sin un consejero.\n\nSiguiente: Tiem
- po para meditar (8:30 pm)\n\nAbrir la app: https://umanzorc.github.io/FSY/
- general.html
+ entrada sin supervisión\; nadie sale sin un consejero.\n\nSiguiente: Tras
+ lado al área de dormitorios (8:15 pm)\n\nAbrir la app: https://umanzorc.g
+ ithub.io/FSY/general.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Fiesta FSY (baile)
@@ -961,8 +1451,28 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d2-tr10-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261202T021500Z
+DTEND:20261202T023000Z
+SUMMARY:Traslado al área de dormitorios
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Tiempo para meditar (8:30 pm)\n\nAbrir la app: 
+ https://umanzorc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado al área de dormitorios
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado al área de dormitorios
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d2-medit-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261202T023000Z
 DTEND:20261202T031500Z
 SUMMARY:Tiempo para meditar
@@ -985,7 +1495,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d2-rr-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261202T031500Z
 DTEND:20261202T034500Z
 SUMMARY:Reflexiona y repasa · tú diriges
@@ -1011,7 +1521,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d2-lights-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261202T035000Z
 DTEND:20261202T043000Z
 SUMMARY:Lectura del Libro de Mormón y apagar luces
@@ -1034,7 +1544,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d3-meet-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261202T104000Z
 DTEND:20261202T113000Z
 SUMMARY:Reunión de coordinadores\, auxiliares y consejeros
@@ -1055,7 +1565,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d3-devo-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261202T114500Z
 DTEND:20261202T120000Z
 SUMMARY:Devocional matutino de participantes
@@ -1079,14 +1589,15 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d3-bf-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261202T120000Z
 DTEND:20261202T134500Z
 SUMMARY:Desayuno / limpieza personal
 DESCRIPTION:• Ayuda a que los jóvenes se comporten bien y permanezcan en
   lugares apropiados.\n• Enséñales a dejar limpio al terminar.\n• Sig
- ue el horario de tu compañía.\n\nSiguiente: Estudio del Evangelio (8:00 
- am)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.html
+ ue el horario de tu compañía.\n\nSiguiente: Traslado al Estudio del Evan
+ gelio (7:45 am)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.ht
+ ml
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Desayuno / limpieza personal
@@ -1099,17 +1610,37 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d3-tr1-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261202T134500Z
+DTEND:20261202T140000Z
+SUMMARY:Traslado al Estudio del Evangelio
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Estudio del Evangelio (8:00 am)\n\nAbrir la app
+ : https://umanzorc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado al Estudio del Evangelio
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado al Estudio del Evangelio
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d3-study-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261202T140000Z
 DTEND:20261202T145000Z
 SUMMARY:Estudio del Evangelio · tú diriges
 DESCRIPTION:• Himno y oración (5 min).\n• Tu mensaje breve (15 min): l
  a lección que elijas abajo.\n• Estudio personal (20 min): cada uno estu
  dia solo\; acércate a quien no se concentre.\n• Compartir y metas (15 m
- in): qué principio aplicarán hoy.\n• Oración (5 min).\n\nSiguiente: D
- evocional con el matrimonio director de sesión (9:00 am)\n\nAbrir la app:
-  https://umanzorc.github.io/FSY/general.html
+ in): qué principio aplicarán hoy.\n• Oración (5 min).\n\nSiguiente: T
+ raslado al devocional matutino (8:50 am)\n\nAbrir la app: https://umanzorc
+ .github.io/FSY/general.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Estudio del Evangelio · tú diriges
@@ -1122,8 +1653,28 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d3-tr2-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261202T145000Z
+DTEND:20261202T150000Z
+SUMMARY:Traslado al devocional matutino
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Devocional con el matrimonio director de sesió
+ n (9:00 am)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado al devocional matutino
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado al devocional matutino
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d3-devom-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261202T150000Z
 DTEND:20261202T160000Z
 SUMMARY:Devocional con el matrimonio director de sesión
@@ -1132,9 +1683,9 @@ DESCRIPTION:• Si alguno de tus jóvenes participa (oración\, música)\,
  eros”: tú al inicio de la fila y tu adjunto al final.\n• Pide reveren
  cia y que saquen manual y lápiz para tomar notas.\n• Atiende a los jóv
  enes con necesidades especiales y acuerda con ellos cómo pedir un descans
- o.\n• Anota tú también ideas para Reflexiona y repasa.\n\nSiguiente: A
- ctividad deportiva (10:20 am)\n\nAbrir la app: https://umanzorc.github.io/
- FSY/general.html
+ o.\n• Anota tú también ideas para Reflexiona y repasa.\n\nSiguiente: D
+ istribución para la actividad deportiva (10:00 am)\n\nAbrir la app: https
+ ://umanzorc.github.io/FSY/general.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Devocional con el matrimonio director de sesión
@@ -1147,8 +1698,28 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d3-tr3-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261202T160000Z
+DTEND:20261202T162000Z
+SUMMARY:Distribución para la actividad deportiva
+DESCRIPTION:• Tiempo para cambiarse de los que vienen del templo.\n\nSigu
+ iente: Actividad deportiva (10:20 am)\n\nAbrir la app: https://umanzorc.gi
+ thub.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Distribución para la actividad deportiva
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Distribución para la actividad deportiva
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d3-sport-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261202T162000Z
 DTEND:20261202T180000Z
 SUMMARY:Actividad deportiva
@@ -1172,13 +1743,13 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d3-noon-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261202T180000Z
 DTEND:20261202T200000Z
 SUMMARY:Aseo\, almuerzo\, ensayos y versos
 DESCRIPTION:• Recuento en el almuerzo.\n• Practiquen el verso cantado.\
- n\nSiguiente: Clase (2:10 pm)\n\nAbrir la app: https://umanzorc.github.io/
- FSY/general.html
+ n\nSiguiente: Traslado a clases (2:00 pm)\n\nAbrir la app: https://umanzor
+ c.github.io/FSY/general.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Aseo\, almuerzo\, ensayos y versos
@@ -1191,8 +1762,28 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d3-tr4-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261202T200000Z
+DTEND:20261202T201000Z
+SUMMARY:Traslado a clases
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Clase (2:10 pm)\n\nAbrir la app: https://umanzo
+ rc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado a clases
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado a clases
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d3-class-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261202T201000Z
 DTEND:20261202T210000Z
 SUMMARY:Clase
@@ -1200,9 +1791,8 @@ DESCRIPTION:• Hoy la dirigen los maestros de Seminario e Instituto (SEI):
   un mundial de las escrituras.\n• La enseña un maestro asignado\; tú n
  o la preparas.\n• Entren primero si algún joven participa.\n• Sándwi
  ch de consejeros\, reverencia\, manual y lápiz fuera.\n• Toma notas par
- a retomar la clase en Reflexiona y repasa.\n\nSiguiente: Clases de baile /
-  ensayos (3:10 pm)\n\nAbrir la app: https://umanzorc.github.io/FSY/general
- .html
+ a retomar la clase en Reflexiona y repasa.\n\nSiguiente: Traslado (3:00 pm
+ )\n\nAbrir la app: https://umanzorc.github.io/FSY/general.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Clase
@@ -1215,14 +1805,34 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d3-tr5-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261202T210000Z
+DTEND:20261202T211000Z
+SUMMARY:Traslado
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Clases de baile / ensayos (3:10 pm)\n\nAbrir la
+  app: https://umanzorc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d3-rehe-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261202T211000Z
 DTEND:20261202T221000Z
 SUMMARY:Clases de baile / ensayos
-DESCRIPTION:• Acompaña según el horario.\n\nSiguiente: Noche de juegos\
- , estandartes y versos (4:25 pm)\n\nAbrir la app: https://umanzorc.github.
- io/FSY/general.html
+DESCRIPTION:• Acompaña según el horario.\n\nSiguiente: Traslado a estan
+ dartes y versos cantados (4:10 pm)\n\nAbrir la app: https://umanzorc.githu
+ b.io/FSY/general.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Clases de baile / ensayos
@@ -1235,8 +1845,28 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d3-tr6-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261202T221000Z
+DTEND:20261202T222500Z
+SUMMARY:Traslado a estandartes y versos cantados
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Noche de juegos\, estandartes y versos (4:25 pm
+ )\n\nAbrir la app: https://umanzorc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado a estandartes y versos cantados
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado a estandartes y versos cantados
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d3-games-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261202T222500Z
 DTEND:20261203T001000Z
 SUMMARY:Noche de juegos\, estandartes y versos · tú diriges
@@ -1247,8 +1877,8 @@ DESCRIPTION:• Antes: enseña los juegos con una demostración (llama a do
  or las estaciones.\n• Entre juegos mantén a la compañía junta\, activ
  a y animada. Es unidad\, no competencia.\n• Prepara antes a los sensible
  s al ruido y planea con los que tengan discapacidad física.\n• Al salir
- \, que recojan todo.\n\nSiguiente: Cena favorita y karaoke (6:25 pm)\n\nAb
- rir la app: https://umanzorc.github.io/FSY/general.html
+ \, que recojan todo.\n\nSiguiente: Traslado a la cena y karaoke (6:10 pm)\
+ n\nAbrir la app: https://umanzorc.github.io/FSY/general.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Noche de juegos\, estandartes y versos · tú diriges
@@ -1261,14 +1891,35 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d3-tr7-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261203T001000Z
+DTEND:20261203T002500Z
+SUMMARY:Traslado a la cena y karaoke
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Cena favorita y karaoke (6:25 pm)\n\nAbrir la a
+ pp: https://umanzorc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado a la cena y karaoke
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado a la cena y karaoke
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d3-dinner-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261203T002500Z
 DTEND:20261203T014500Z
 SUMMARY:Cena favorita y karaoke
 DESCRIPTION:• Come con tu compañía y conócelos mejor.\n• Cuida condu
- cta\, zonas autorizadas y limpieza.\n\nSiguiente: Tiempo para meditar (7:5
- 5 pm)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.html
+ cta\, zonas autorizadas y limpieza.\n\nSiguiente: Traslado al área de dor
+ mitorios (7:45 pm)\n\nAbrir la app: https://umanzorc.github.io/FSY/general
+ .html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Cena favorita y karaoke
@@ -1281,8 +1932,28 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d3-tr8-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261203T014500Z
+DTEND:20261203T015500Z
+SUMMARY:Traslado al área de dormitorios
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Tiempo para meditar (7:55 pm)\n\nAbrir la app: 
+ https://umanzorc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado al área de dormitorios
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado al área de dormitorios
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d3-medit-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261203T015500Z
 DTEND:20261203T024000Z
 SUMMARY:Tiempo para meditar
@@ -1305,7 +1976,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d3-rr-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261203T024000Z
 DTEND:20261203T031000Z
 SUMMARY:Reflexiona y repasa · tú diriges
@@ -1331,7 +2002,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d3-lights-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261203T031500Z
 DTEND:20261203T043000Z
 SUMMARY:Lectura del Libro de Mormón y apagar luces
@@ -1354,7 +2025,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d4-meet-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261203T110000Z
 DTEND:20261203T115000Z
 SUMMARY:Reunión de coordinadores\, auxiliares y consejeros
@@ -1375,7 +2046,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d4-devo-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261203T114500Z
 DTEND:20261203T120000Z
 SUMMARY:Devocional matutino de participantes
@@ -1399,14 +2070,15 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d4-bf-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261203T120000Z
 DTEND:20261203T134500Z
 SUMMARY:Desayuno / limpieza personal
 DESCRIPTION:• Ayuda a que los jóvenes se comporten bien y permanezcan en
   lugares apropiados.\n• Enséñales a dejar limpio al terminar.\n• Sig
- ue el horario de tu compañía.\n\nSiguiente: Estudio del Evangelio (8:00 
- am)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.html
+ ue el horario de tu compañía.\n\nSiguiente: Traslado al Estudio del Evan
+ gelio (7:45 am)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.ht
+ ml
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Desayuno / limpieza personal
@@ -1419,17 +2091,37 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d4-tr1-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261203T134500Z
+DTEND:20261203T140000Z
+SUMMARY:Traslado al Estudio del Evangelio
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Estudio del Evangelio (8:00 am)\n\nAbrir la app
+ : https://umanzorc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado al Estudio del Evangelio
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado al Estudio del Evangelio
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d4-study-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261203T140000Z
 DTEND:20261203T145000Z
 SUMMARY:Estudio del Evangelio · tú diriges
 DESCRIPTION:• Himno y oración (5 min).\n• Tu mensaje breve (15 min): l
  a lección que elijas abajo.\n• Estudio personal (20 min): cada uno estu
  dia solo\; acércate a quien no se concentre.\n• Compartir y metas (15 m
- in): qué principio aplicarán hoy.\n• Oración (5 min).\n\nSiguiente: D
- evocional con el matrimonio director de sesión (9:00 am)\n\nAbrir la app:
-  https://umanzorc.github.io/FSY/general.html
+ in): qué principio aplicarán hoy.\n• Oración (5 min).\n\nSiguiente: T
+ raslado al devocional matutino (8:50 am)\n\nAbrir la app: https://umanzorc
+ .github.io/FSY/general.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Estudio del Evangelio · tú diriges
@@ -1442,8 +2134,28 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d4-tr2-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261203T145000Z
+DTEND:20261203T150000Z
+SUMMARY:Traslado al devocional matutino
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Devocional con el matrimonio director de sesió
+ n (9:00 am)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado al devocional matutino
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado al devocional matutino
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d4-devom-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261203T150000Z
 DTEND:20261203T160000Z
 SUMMARY:Devocional con el matrimonio director de sesión
@@ -1452,9 +2164,9 @@ DESCRIPTION:• Si alguno de tus jóvenes participa (oración\, música)\,
  eros”: tú al inicio de la fila y tu adjunto al final.\n• Pide reveren
  cia y que saquen manual y lápiz para tomar notas.\n• Atiende a los jóv
  enes con necesidades especiales y acuerda con ellos cómo pedir un descans
- o.\n• Anota tú también ideas para Reflexiona y repasa.\n\nSiguiente: A
- ctividad de Hombres y Mujeres Jóvenes: el Libro de Mormón (10:10 am)\n\n
- Abrir la app: https://umanzorc.github.io/FSY/general.html
+ o.\n• Anota tú también ideas para Reflexiona y repasa.\n\nSiguiente: T
+ ransición a la actividad de Hombres y Mujeres Jóvenes (10:00 am)\n\nAbri
+ r la app: https://umanzorc.github.io/FSY/general.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Devocional con el matrimonio director de sesión
@@ -1467,8 +2179,30 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d4-tr3-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261203T160000Z
+DTEND:20261203T161000Z
+SUMMARY:Transición a la actividad de Hombres y Mujeres Jóvenes
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Actividad de Hombres y Mujeres Jóvenes: el Lib
+ ro de Mormón (10:10 am)\n\nAbrir la app: https://umanzorc.github.io/FSY/g
+ eneral.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Transición a la actividad de Hombres y Mujeres Jóve
+ nes
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Transición a la actividad de Hombres y Mujeres Jóvenes
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d4-bom-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261203T161000Z
 DTEND:20261203T174000Z
 SUMMARY:Actividad de Hombres y Mujeres Jóvenes: el Libro de Mormón · tú
@@ -1482,9 +2216,9 @@ DESCRIPTION:• Inicio con el coordinador auxiliar (20 min): canción\, ora
  l corazón\; el testimonio espiritual pesa más que la evidencia física.\
  n• Aplicación (10 min): meditan\, oran y terminan la parte final.\n• 
  Testimonios y oración (5 min): breves testimonios\; cierra con el tuyo (s
- erá ejemplo para la reunión de testimonios).\n\nSiguiente: Almuerzo / en
- sayo del programa musical (12:00 pm)\n\nAbrir la app: https://umanzorc.git
- hub.io/FSY/general.html
+ erá ejemplo para la reunión de testimonios).\n\nSiguiente: Encuentro de 
+ compañía y traslado al comedor (11:40 am)\n\nAbrir la app: https://umanz
+ orc.github.io/FSY/general.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Actividad de Hombres y Mujeres Jóvenes: el Libro de 
@@ -1499,8 +2233,28 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d4-tr4-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261203T174000Z
+DTEND:20261203T180000Z
+SUMMARY:Encuentro de compañía y traslado al comedor
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Almuerzo / ensayo del programa musical (12:00 p
+ m)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Encuentro de compañía y traslado al comedor
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Encuentro de compañía y traslado al comedor
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d4-lunch-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261203T180000Z
 DTEND:20261203T192000Z
 SUMMARY:Almuerzo / ensayo del programa musical
@@ -1508,8 +2262,8 @@ DESCRIPTION:• Recuento de personas de tu grupo y repórtalo.\n• Anima a
   la compañía a comer juntos (si alguien quiere comer con un amigo de otr
  a compañía\, respétalo).\n• Sin bromas ni concursos de comida\; dejen
   limpio.\n• Está pendiente de los que van al ensayo y de su regreso.\n\
- nSiguiente: Clase (1:30 pm)\n\nAbrir la app: https://umanzorc.github.io/FS
- Y/general.html
+ nSiguiente: Traslado a clase (1:20 pm)\n\nAbrir la app: https://umanzorc.g
+ ithub.io/FSY/general.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Almuerzo / ensayo del programa musical
@@ -1522,16 +2276,37 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d4-tr5-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261203T192000Z
+DTEND:20261203T193000Z
+SUMMARY:Traslado a clase
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Clase (1:30 pm)\n\nAbrir la app: https://umanzo
+ rc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado a clase
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado a clase
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d4-class1-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261203T193000Z
 DTEND:20261203T203000Z
 SUMMARY:Clase
 DESCRIPTION:• Tu compañía (6): Cafetería.\n• La enseña un maestro a
  signado\; tú no la preparas.\n• Entren primero si algún joven particip
  a.\n• Sándwich de consejeros\, reverencia\, manual y lápiz fuera.\n•
-  Toma notas para retomar la clase en Reflexiona y repasa.\n\nSiguiente: Cl
- ase (2:40 pm)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.html
+  Toma notas para retomar la clase en Reflexiona y repasa.\n\nSiguiente: Tr
+ aslado a la siguiente clase (2:30 pm)\n\nAbrir la app: https://umanzorc.gi
+ thub.io/FSY/general.html
 LOCATION:Cafetería
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -1545,8 +2320,28 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d4-tr6-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261203T203000Z
+DTEND:20261203T204000Z
+SUMMARY:Traslado a la siguiente clase
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Clase (2:40 pm)\n\nAbrir la app: https://umanzo
+ rc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado a la siguiente clase
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado a la siguiente clase
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d4-class2-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261203T204000Z
 DTEND:20261203T214000Z
 SUMMARY:Clase
@@ -1554,9 +2349,9 @@ DESCRIPTION:• Salón por compañía: el mismo de la clase anterior (confi
  rma con tu coordinador auxiliar).\n• La enseña un maestro asignado\; t
  ú no la preparas.\n• Entren primero si algún joven participa.\n• Sá
  ndwich de consejeros\, reverencia\, manual y lápiz fuera.\n• Toma notas
-  para retomar la clase en Reflexiona y repasa.\n\nSiguiente: Análisis sob
- re la reverencia y el testimonio (3:50 pm)\n\nAbrir la app: https://umanzo
- rc.github.io/FSY/general.html
+  para retomar la clase en Reflexiona y repasa.\n\nSiguiente: Tiempo de est
+ irarse (3:40 pm)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.h
+ tml
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Clase
@@ -1569,8 +2364,28 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d4-tr7-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261203T214000Z
+DTEND:20261203T215000Z
+SUMMARY:Tiempo de estirarse
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Análisis sobre la reverencia y el testimonio (
+ 3:50 pm)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Tiempo de estirarse
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Tiempo de estirarse
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d4-rev-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261203T215000Z
 DTEND:20261203T220000Z
 SUMMARY:Análisis sobre la reverencia y el testimonio · tú diriges
@@ -1599,16 +2414,15 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d4-dinner-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261203T220000Z
 DTEND:20261203T232000Z
 SUMMARY:Comida cargada
 DESCRIPTION:• Los del coro comen primero y pasan al salón a prepararse.\
  n• A las 5:20 pm trasládense al programa musical (40 min).\n• Come co
  n tu compañía y conócelos mejor.\n• Cuida conducta\, zonas autorizada
- s y limpieza.\n\nSiguiente: Programa musical y devocional con autoridad vi
- sitante (6:00 pm)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.
- html
+ s y limpieza.\n\nSiguiente: Traslado al programa musical (5:20 pm)\n\nAbri
+ r la app: https://umanzorc.github.io/FSY/general.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Comida cargada
@@ -1621,15 +2435,36 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d4-tr8-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261203T232000Z
+DTEND:20261204T000000Z
+SUMMARY:Traslado al programa musical
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Programa musical y devocional con autoridad vis
+ itante (6:00 pm)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.h
+ tml
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado al programa musical
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado al programa musical
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d4-music-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261204T000000Z
 DTEND:20261204T013000Z
 SUMMARY:Programa musical y devocional con autoridad visitante
 DESCRIPTION:• Autoridad visitante: élder Giuffra.\n• Siéntate con tu 
  compañía y canta con ellos.\n• Invítalos a entrar con reverencia y te
- ner sus notas a la mano.\n\nSiguiente: Reunión de testimonios (8:00 pm)\n
- \nAbrir la app: https://umanzorc.github.io/FSY/general.html
+ ner sus notas a la mano.\n\nSiguiente: Traslado a la reunión de testimoni
+ os (7:30 pm)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Programa musical y devocional con autoridad visitante
@@ -1642,8 +2477,28 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d4-tr9-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261204T013000Z
+DTEND:20261204T020000Z
+SUMMARY:Traslado a la reunión de testimonios
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Reunión de testimonios (8:00 pm)\n\nAbrir la a
+ pp: https://umanzorc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado a la reunión de testimonios
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado a la reunión de testimonios
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d4-testi-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261204T020000Z
 DTEND:20261204T030000Z
 SUMMARY:Reunión de testimonios
@@ -1668,7 +2523,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d4-snack-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261204T030000Z
 DTEND:20261204T040000Z
 SUMMARY:Refrigerio
@@ -1688,7 +2543,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d4-rr-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261204T040000Z
 DTEND:20261204T043000Z
 SUMMARY:Reflexiona y repasa · tú diriges
@@ -1714,7 +2569,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d4-medit-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261204T043000Z
 DTEND:20261204T050000Z
 SUMMARY:Tiempo para meditar
@@ -1737,7 +2592,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d4-lights-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261204T050000Z
 DTEND:20261204T053000Z
 SUMMARY:Lectura del Libro de Mormón y apagar luces
@@ -1760,7 +2615,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d5-meet-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261204T110000Z
 DTEND:20261204T115000Z
 SUMMARY:Reunión de coordinadores\, auxiliares y consejeros
@@ -1781,7 +2636,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d5-devo-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261204T114500Z
 DTEND:20261204T120000Z
 SUMMARY:Devocional matutino de participantes
@@ -1805,14 +2660,15 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d5-bf-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261204T120000Z
 DTEND:20261204T134500Z
 SUMMARY:Desayuno / limpieza personal
 DESCRIPTION:• Ayuda a que los jóvenes se comporten bien y permanezcan en
   lugares apropiados.\n• Enséñales a dejar limpio al terminar.\n• Sig
- ue el horario de tu compañía.\n\nSiguiente: Estudio del Evangelio (7:55 
- am)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.html
+ ue el horario de tu compañía.\n\nSiguiente: Traslado al Estudio del Evan
+ gelio (7:45 am)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.ht
+ ml
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Desayuno / limpieza personal
@@ -1825,8 +2681,28 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d5-tr1-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261204T134500Z
+DTEND:20261204T135500Z
+SUMMARY:Traslado al Estudio del Evangelio
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Estudio del Evangelio (7:55 am)\n\nAbrir la app
+ : https://umanzorc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado al Estudio del Evangelio
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado al Estudio del Evangelio
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d5-study-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261204T135500Z
 DTEND:20261204T144500Z
 SUMMARY:Estudio del Evangelio · tú diriges
@@ -1849,7 +2725,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d5-goals-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261204T144500Z
 DTEND:20261204T151500Z
 SUMMARY:Repaso del establecimiento de metas · tú diriges
@@ -1862,8 +2738,8 @@ DESCRIPTION:• Justo después del estudio\, quédense en el lugar de la co
  ceso\, no en contar metas.\n• Ayúdalos a reconocer lo que ya han vivido
  : estudio\, oración\, obediencia\, buenos amigos\, conversaciones del Eva
  ngelio.\n• Celebra su progreso y explica qué es avanzar en la senda de 
- los convenios.\n\nSiguiente: Devocional con el matrimonio director de sesi
- ón (9:30 am)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.html
+ los convenios.\n\nSiguiente: Traslado al devocional matutino (9:15 am)\n\n
+ Abrir la app: https://umanzorc.github.io/FSY/general.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Repaso del establecimiento de metas · tú diriges
@@ -1876,8 +2752,28 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d5-tr2-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261204T151500Z
+DTEND:20261204T153000Z
+SUMMARY:Traslado al devocional matutino
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Devocional con el matrimonio director de sesió
+ n (9:30 am)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado al devocional matutino
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado al devocional matutino
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d5-devom-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261204T153000Z
 DTEND:20261204T162000Z
 SUMMARY:Devocional con el matrimonio director de sesión
@@ -1886,9 +2782,9 @@ DESCRIPTION:• Si alguno de tus jóvenes participa (oración\, música)\,
  eros”: tú al inicio de la fila y tu adjunto al final.\n• Pide reveren
  cia y que saquen manual y lápiz para tomar notas.\n• Atiende a los jóv
  enes con necesidades especiales y acuerda con ellos cómo pedir un descans
- o.\n• Anota tú también ideas para Reflexiona y repasa.\n\nSiguiente: A
- ctividad de la guía Para la Fortaleza de la Juventud (10:40 am)\n\nAbrir 
- la app: https://umanzorc.github.io/FSY/general.html
+ o.\n• Anota tú también ideas para Reflexiona y repasa.\n\nSiguiente: T
+ raslado a la actividad de la guía Para la Fortaleza de la Juventud (10:20
+  am)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Devocional con el matrimonio director de sesión
@@ -1901,8 +2797,32 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d5-tr3-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261204T162000Z
+DTEND:20261204T164000Z
+SUMMARY:Traslado a la actividad de la guía Para la Fortaleza de la Juventu
+ d
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Actividad de la guía Para la Fortaleza de la J
+ uventud (10:40 am)\n\nAbrir la app: https://umanzorc.github.io/FSY/general
+ .html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado a la actividad de la guía Para la Fortaleza
+  de la Juventud
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado a la actividad de la guía Para la Fortaleza de
+  la Juventud
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d5-pfj-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261204T164000Z
 DTEND:20261204T174000Z
 SUMMARY:Actividad de la guía Para la Fortaleza de la Juventud · tú dirig
@@ -1919,8 +2839,8 @@ DESCRIPTION:• Tu compañía (6): Salón General. Coordinan Michelle Barda
  es\, preguntas\, principios que han visto cumplidos\, en cuáles trabajar
  án\, cómo los acerca al Salvador.\n• Cierre (5 min). No juzgues versio
  nes anteriores de la guía\; ten en cuenta cuánto la conoce cada joven.\n
- \nSiguiente: Almuerzo / ensayo de espectáculo (11:55 am)\n\nAbrir la app:
-  https://umanzorc.github.io/FSY/general.html
+ \nSiguiente: Traslado al comedor (11:40 am)\n\nAbrir la app: https://umanz
+ orc.github.io/FSY/general.html
 LOCATION:Salón General
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -1936,8 +2856,28 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d5-tr4-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261204T174000Z
+DTEND:20261204T175500Z
+SUMMARY:Traslado al comedor
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Almuerzo / ensayo de espectáculo (11:55 am)\n\
+ nAbrir la app: https://umanzorc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado al comedor
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado al comedor
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d5-lunch-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261204T175500Z
 DTEND:20261204T191500Z
 SUMMARY:Almuerzo / ensayo de espectáculo
@@ -1945,8 +2885,8 @@ DESCRIPTION:• Recuento de personas de tu grupo y repórtalo.\n• Anima a
   la compañía a comer juntos (si alguien quiere comer con un amigo de otr
  a compañía\, respétalo).\n• Sin bromas ni concursos de comida\; dejen
   limpio.\n• Está pendiente de los que van al ensayo y de su regreso.\n\
- nSiguiente: Espectáculo de variedades (1:30 pm)\n\nAbrir la app: https://
- umanzorc.github.io/FSY/general.html
+ nSiguiente: Traslado al Espectáculo de Variedades (1:15 pm)\n\nAbrir la a
+ pp: https://umanzorc.github.io/FSY/general.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Almuerzo / ensayo de espectáculo
@@ -1959,8 +2899,28 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d5-tr5-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261204T191500Z
+DTEND:20261204T193000Z
+SUMMARY:Traslado al Espectáculo de Variedades
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Espectáculo de variedades (1:30 pm)\n\nAbrir l
+ a app: https://umanzorc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado al Espectáculo de Variedades
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado al Espectáculo de Variedades
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d5-show-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261204T193000Z
 DTEND:20261204T204500Z
 SUMMARY:Espectáculo de variedades
@@ -1980,7 +2940,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d5-cloth-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261204T204500Z
 DTEND:20261204T223000Z
 SUMMARY:Cambio de ropa
@@ -2000,7 +2960,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d5-photo-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261204T223000Z
 DTEND:20261204T233000Z
 SUMMARY:Foto por compañía
@@ -2023,7 +2983,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d5-dinner-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261204T233000Z
 DTEND:20261205T005000Z
 SUMMARY:Cena
@@ -2044,15 +3004,14 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d5-party-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261205T005000Z
 DTEND:20261205T025000Z
 SUMMARY:Fiesta y llamado a la reverencia
 DESCRIPTION:• Tema: Navidad. Turnos de 45 min (relevos a los 45 y 90 min)
  .\n• Mismas responsabilidades del baile del Día 2.\n• Al llamado a la
-  reverencia\, ayuda a calmar al grupo.\n\nSiguiente: Mensaje Llévatelo a 
- casa (9:00 pm)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.htm
- l
+  reverencia\, ayuda a calmar al grupo.\n\nSiguiente: Llamado a la reverenc
+ ia (8:50 pm)\n\nAbrir la app: https://umanzorc.github.io/FSY/general.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Fiesta y llamado a la reverencia
@@ -2065,16 +3024,36 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d5-tr6-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261205T025000Z
+DTEND:20261205T030000Z
+SUMMARY:Llamado a la reverencia
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Mensaje Llévatelo a casa (9:00 pm)\n\nAbrir la
+  app: https://umanzorc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Llamado a la reverencia
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Llamado a la reverencia
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d5-msg-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261205T030000Z
 DTEND:20261205T033000Z
 SUMMARY:Mensaje Llévatelo a casa
 DESCRIPTION:• Lo dirige el matrimonio director. Siéntate con los jóvene
  s y anímalos a tomar notas.\n• Presta atención a la “Invitación a h
- acer y llegar a ser” para usarla en tu análisis.\n\nSiguiente: Llévate
- lo a casa de la compañía (9:40 pm)\n\nAbrir la app: https://umanzorc.git
- hub.io/FSY/general.html
+ acer y llegar a ser” para usarla en tu análisis.\n\nSiguiente: Divisió
+ n por compañías (9:30 pm)\n\nAbrir la app: https://umanzorc.github.io/FS
+ Y/general.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En 5 min: Mensaje Llévatelo a casa
@@ -2087,8 +3066,28 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d5-tr7-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261205T033000Z
+DTEND:20261205T034000Z
+SUMMARY:División por compañías
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nSiguiente: Llévatelo a casa de la compañía (9:40 pm)\n\
+ nAbrir la app: https://umanzorc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: División por compañías
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: División por compañías
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d5-home-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261205T034000Z
 DTEND:20261205T041000Z
 SUMMARY:Llévatelo a casa de la compañía · tú diriges
@@ -2118,7 +3117,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d5-lights-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261205T041000Z
 DTEND:20261205T043000Z
 SUMMARY:Lectura del Libro de Mormón y apagar luces
@@ -2140,8 +3139,27 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:d5-tr8-c6@fsy-este-2026
+DTSTAMP:20261130T154326Z
+DTSTART:20261205T041000Z
+DTEND:20261205T043000Z
+SUMMARY:Traslado al área de dormitorios
+DESCRIPTION:• Traslado con tu compañía. Llega a tiempo y haz el recuent
+ o al llegar.\n\nAbrir la app: https://umanzorc.github.io/FSY/general.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 5 min: Traslado al área de dormitorios
+TRIGGER:-PT5M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Traslado al área de dormitorios
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:d6-bf-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261205T120000Z
 DTEND:20261205T140000Z
 SUMMARY:Desayuno / limpieza personal
@@ -2161,7 +3179,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d6-ready-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261205T140000Z
 DTEND:20261205T143000Z
 SUMMARY:Prepararse para salir
@@ -2181,7 +3199,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d6-out-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261205T143000Z
 DTEND:20261205T163000Z
 SUMMARY:Salida de participantes
@@ -2202,7 +3220,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d6-final-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261205T163000Z
 DTEND:20261205T173000Z
 SUMMARY:Reunión final del personal
@@ -2222,7 +3240,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d6-lunch-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261205T173000Z
 DTEND:20261205T185000Z
 SUMMARY:Almuerzo
@@ -2241,7 +3259,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d6-bye-c6@fsy-este-2026
-DTSTAMP:20261130T153823Z
+DTSTAMP:20261130T154326Z
 DTSTART:20261205T190000Z
 DTEND:20261205T193000Z
 SUMMARY:Despedida del personal
