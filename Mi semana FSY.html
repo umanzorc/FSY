@@ -136,7 +136,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 </style>
 </head>
 <body>
-<header><small class="ver" id="ver">v1.014</small><h1 id="h1">Mi semana FSY · consejero</h1></header>
+<header><small class="ver" id="ver">v1.015</small><h1 id="h1">Mi semana FSY · consejero</h1></header>
 <div class="bar">
   <div class="mode" role="group" aria-label="Vista"><button id="mC" aria-pressed="true">Consejero</button><button id="mP" aria-pressed="false">Participante</button></div>
   <nav class="days" id="days" role="tablist" aria-label="Días"></nav>
@@ -152,6 +152,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
     <button class="btn pri" id="bSum">Ver mi plan completo</button>
     <button class="btn pri" id="bCal">Agregar a mi calendario</button>
     <button class="btn" id="bMapa">Mapa del colegio</button>
+    <button class="btn" id="bRec">Recursos para líderes</button>
     <button class="btn" id="bAlert">Activar alertas</button>
     <button class="btn" id="bGen">Notas generales</button>
     <button class="btn" id="bData">Exportar / importar datos</button>
@@ -1318,6 +1319,14 @@ $("#modal").addEventListener("click",e=>{
   }
 });
 $("#bSum").addEventListener("click",summary);
+/* Recursos para líderes: manuales (PDF en GitHub Pages) y carpeta de Line Dance (Google Drive). */
+const RECURSOS = [
+ ["Manual para líderes","PDF · 3.6 MB","https://umanzorc.github.io/FSY/Manuals/1794400896907_Manual_lideres_FSY_2026_1.pdf"],
+ ["Manual para el participante","PDF · 17 MB","https://umanzorc.github.io/FSY/Manuals/1794400896917_MANUAL%20FSY%202026%20Participantes_FSY_1.pdf"],
+ ["Line Dance","Carpeta de Google Drive","https://drive.google.com/drive/folders/1laLlHOSz9A4RH6J5AQCh9Km8X5IQmiC5"]];
+$("#bRec").addEventListener("click",()=>panel("Recursos para líderes",
+  RECURSOS.map(([t,d,u])=>`<a class="lnk" style="display:block;text-decoration:none;text-align:left" href="${u}" target="_blank" rel="noopener"><b>${esc(t)}</b><br><span class="sub">${esc(d)}</span></a>`).join("")
+  +`<p class="sub">Los manuales se abren en el lector de PDF del teléfono; el del participante es pesado, ábrelo con buena señal.</p>`));
 /* Plano del colegio (de la carpeta de la sesión FSY Este 2026). */
 $("#bMapa").addEventListener("click",()=>panel("Mapa del colegio",`<a href="img/mapa.jpg" target="_blank" rel="noopener"><img src="img/mapa.jpg" alt="Plano del colegio: edificios 1 a 5, auditorio, cafetería, patio, canchas y estacionamientos" style="display:block;width:100%;height:auto;border-radius:12px;margin-top:14px;background:#fff"></a><p class="sub">Toca la imagen para abrirla en grande y hacer zoom.</p>`));
 $("#bSync").addEventListener("click",syncPanel);

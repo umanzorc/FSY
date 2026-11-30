@@ -139,7 +139,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 </style>
 </head>
 <body>
-<header><small class="ver" id="ver">v1.014</small><h1 id="h1">Mi semana FSY · consejero</h1></header>
+<header><small class="ver" id="ver">v1.015</small><h1 id="h1">Mi semana FSY · consejero</h1></header>
 <div class="bar">
   <label class="comp">Compañía <select id="comp" aria-label="Tu compañía"><option value="">Elige</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option></select></label>
   <div class="mode" role="group" aria-label="Vista"><button id="mC" aria-pressed="true">Consejero</button><button id="mP" aria-pressed="false">Participante</button></div>
@@ -156,6 +156,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
     <button class="btn pri" id="bSum" hidden>Ver mi plan completo</button>
     <button class="btn pri" id="bCal">Agregar a mi calendario</button>
     <button class="btn" id="bMapa">Mapa del colegio</button>
+    <button class="btn" id="bRec">Recursos para líderes</button>
     <button class="btn" id="bAlert">Activar alertas</button>
     <button class="btn" id="bGen">Notas generales</button>
     <button class="btn" id="bData" hidden>Exportar / importar datos</button>
@@ -1371,6 +1372,14 @@ $("#modal").addEventListener("click",e=>{
   }
 });
 $("#bSum").addEventListener("click",summary);
+/* Recursos para líderes: manuales (PDF en GitHub Pages) y carpeta de Line Dance (Google Drive). */
+const RECURSOS = [
+ ["Manual para líderes","PDF · 3.6 MB","https://umanzorc.github.io/FSY/Manuals/1794400896907_Manual_lideres_FSY_2026_1.pdf"],
+ ["Manual para el participante","PDF · 17 MB","https://umanzorc.github.io/FSY/Manuals/1794400896917_MANUAL%20FSY%202026%20Participantes_FSY_1.pdf"],
+ ["Line Dance","Carpeta de Google Drive","https://drive.google.com/drive/folders/1laLlHOSz9A4RH6J5AQCh9Km8X5IQmiC5"]];
+$("#bRec").addEventListener("click",()=>panel("Recursos para líderes",
+  RECURSOS.map(([t,d,u])=>`<a class="lnk" style="display:block;text-decoration:none;text-align:left" href="${u}" target="_blank" rel="noopener"><b>${esc(t)}</b><br><span class="sub">${esc(d)}</span></a>`).join("")
+  +`<p class="sub">Los manuales se abren en el lector de PDF del teléfono; el del participante es pesado, ábrelo con buena señal.</p>`));
 /* Plano del colegio (de la carpeta de la sesión FSY Este 2026). */
 $("#bMapa").addEventListener("click",()=>panel("Mapa del colegio",`<a href="img/mapa.jpg" target="_blank" rel="noopener"><img src="img/mapa.jpg" alt="Plano del colegio: edificios 1 a 5, auditorio, cafetería, patio, canchas y estacionamientos" style="display:block;width:100%;height:auto;border-radius:12px;margin-top:14px;background:#fff"></a><p class="sub">Toca la imagen para abrirla en grande y hacer zoom.</p>`));
 $("#bSync").addEventListener("click",syncPanel);
