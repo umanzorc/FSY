@@ -50,6 +50,7 @@ function json_(o) {
 }
 
 function doGet(e) {
+  if (e.parameter.accion === "dir") return dirGet_(e); // directorio.gs
   const a = acceso_(e.parameter.k, e.parameter.cia) // "cia": Google no deja usar "c" en la URL;
   if (!a) return json_({ error: "clave" });
   const rows = filas_(hoja_()).filter(r => permite_(a, String(r[0]))).map(r => ({ key: String(r[0]), value: String(r[1]), updated: Number(r[2]), by: String(r[3]) }));
@@ -59,6 +60,7 @@ function doGet(e) {
 function doPost(e) {
   let b;
   try { b = JSON.parse(e.postData.contents); } catch (err) { return json_({ error: "json" }); }
+  if (b.accion) return dirPost_(b); // directorio.gs
   const a = acceso_(b.k, b.c);
   if (!a) return json_({ error: "clave" });
   const lock = LockService.getScriptLock();

@@ -86,6 +86,15 @@ main{max-width:1000px;margin:0 auto;padding:22px max(4vw,14px) 60px}
 @keyframes pop{from{transform:translateY(12px);opacity:0}}
 .mh{background:var(--deep);color:#fff;padding:20px 22px;border-radius:16px 16px 0 0;position:sticky;top:-4vh;z-index:3}
 header{position:relative}
+.cons{margin:6px 0 14px;color:#dfe8f7;font-size:15px}
+.dir h4{margin-top:22px}
+.dirc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.dirc.mia{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 7%,transparent)}
+.dirr{display:grid;grid-template-columns:minmax(0,1fr) 130px auto;gap:8px;align-items:center;margin:6px 0}
+.dirr input,.dirg input{border:1px solid var(--line);border-radius:10px;padding:8px;min-height:40px;background:var(--bg);font-size:15px;width:100%}
+.dirr a{font-size:20px;text-decoration:none;min-width:36px;text-align:center}
+.dirg label{display:block;margin:6px 0;font-weight:600}
+@media(max-width:420px){.dirr{grid-template-columns:minmax(0,1fr) 116px auto}}
 .ver{position:absolute;top:6px;right:10px;font-size:11px;color:#c9d6ec;opacity:.8;letter-spacing:.02em}
 /* Con una actividad abierta, la página de atrás no se desplaza. */
 body:has(.shade.on){overflow:hidden}
@@ -136,7 +145,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 </style>
 </head>
 <body>
-<header><small class="ver" id="ver">v1.016</small><h1 id="h1">Mi semana FSY · consejero</h1></header>
+<header><small class="ver" id="ver">v1.017</small><h1 id="h1">Mi semana FSY · consejero</h1><p class="cons" id="cons" hidden></p></header>
 <div class="bar">
   <div class="mode" role="group" aria-label="Vista"><button id="mC" aria-pressed="true">Consejero</button><button id="mP" aria-pressed="false">Participante</button></div>
   <nav class="days" id="days" role="tablist" aria-label="Días"></nav>
@@ -1353,8 +1362,76 @@ const RECURSOS = [
  ["Manual para líderes","PDF · 3.6 MB","https://umanzorc.github.io/FSY/Manuals/1794400896907_Manual_lideres_FSY_2026_1.pdf"],
  ["Manual para el participante","PDF · 17 MB","https://umanzorc.github.io/FSY/Manuals/1794400896917_MANUAL%20FSY%202026%20Participantes_FSY_1.pdf"],
  ["Line Dance","Carpeta de Google Drive","https://drive.google.com/drive/folders/1laLlHOSz9A4RH6J5AQCh9Km8X5IQmiC5"]];
+/* ---------- Consejeros por compañía (carpeta FSY Este 2026, “Compañerismo de consejeros”) ---------- */
+const CONSEJEROS = {
+ 1:["Kenyn Alejandro Guzman Alvarado","Sofia Elizabeth Ferrera Aguilar"],2:["Jessuar Adonis Guerrero Zelaya","Yosselin Marizeth Fuentes Dominguez"],
+ 3:["Wilson Adalberto Abrego Sorto","Laura Elena Rivera Vallecio"],4:["Ulises Daniel Garcia Medina","Valerie Lloveth Roque Torres"],
+ 5:["Angelo Jesus Lozano Fonseca","Bryana Alessandra Lopez Romero"],6:["Ian Patrick Steer Montoya","Elisa Maria Duarte Jordan"],
+ 7:["Helaman Steve Molina Reyes","Asly Daniela Fuentes Arriaga"],8:["Hipolito Bonilla Vieda","Biviana Leticia Cano Castillo"],
+ 9:["David Andres Sierra Campbell","Andrea Abigail Ponce Herrera"],10:["Emerson Amaya","Yivelin Judith Galeas Varela"],
+ 11:["Nedman Ubaldo Medrano Bautista","Brianna Victoria Lopez Avila"],12:["Nefi Javier Cárdenas Chávez","Kimberly Elizabeth Mejia Rivera"],
+ 13:["Edgar Giovanni Vasquez Guevara","Nayeli Fabiola Bonilla Alcantara"],14:["Miguel Gabriel Carranza","Vilma Yoselin Gallegos Martinez"],
+ 15:["Luis David Molina Reyes","Litzy Marcell Lagos"],16:["Carlos Cesar Alvarez Hernandez","Dayana Odalis Garcia Romero"],
+ 17:["Diego Eliazar Villalobos Cuevas","Katherine Jahzeel Sevilla Orellana"],18:["Moises Nectaly Lopez Reyes","Skarleth Larissa Funez Turcios"],
+ 19:["Oscar Antonio Navarro Mejia","Fanny Jackeline Garcia Hernandez"],20:["Jonathan Alexander Roque Lemus","Natalie Sofia Herrera Castellanos"],
+ 21:["Bibian Alberto Cano Castillo","Katherine Lizeth Ochoa Martinez"],22:["Ericson Antonio Martínez Hernández","Maria del Carmen Acosta Gonzalez"],
+ 23:["Medardo Jose Lopez Hernandez","Shermy Nairoby Martinez Lamberth"],24:["Ramon Jafet Guardado","Samairy Samira Gomez Hernandez"],
+ 25:["Brayan Jose Sevilla Andino","Lesly Cacho"],26:["Jose David Lanza Rios","Nelsy Gisellle Zavala Gomez"],
+ 27:["Moroni Alberto Centeno Zepeda","Luz Mariela Canales Sorto"],28:["Daniel Alberto Antúnez Mejía","Reyna Matilde Hernández Rivera"],
+ 29:["Kristian Jose Norales Caballero","Yosari Hernandez Rodriguez"],30:["Jose Luis Guardado Navarro","Laura Daiveth Cruz Perez"],
+ 31:["Marco Antonio Aguilar Vallecillo","Marjorie Nohemy Vegas Hernandez"],32:["Dani Josue Elvir","Victoria Alejandra Antunez Rivera"],
+ 33:["Issac Jafet Brizuela Sandoval","Daniela Alejandra Moran Arias"],34:["Elton Joel Danos Stichel","Jenny Alejandra Funez Gomez"],
+ 35:["Eddy Israel Turcios Amador","Gennesis Xiomara Flores Alonso"],36:["Carlos Andres Umanzor Irias","Alma Gabriela Barahona Santos"]};
+function mostrarConsejeros(){ const n=MI_CIA, c=CONSEJEROS[n], el=$("#cons"); if(!el) return;
+  if(c){ el.textContent="Compañía "+n+" · Consejeros: "+c[0]+" y "+c[1]; el.hidden=false; } else el.hidden=true; }
+
+/* ---------- Directorio: teléfonos de consejeros, coordinadores y consejero auxiliar por grupo de 6 compañías ----------
+   Se guarda en la hoja (tools/directorio.gs). Cualquiera puede editar hasta que el administrador lo fija. */
+let DIR = {rows:{}, lock:false}, ADMIN = "";
+const GRUPOS = [1,2,3,4,5,6].map(g=>[g,(g-1)*6+1,g*6]);
+async function dirCargar(){
+  try{ const r=await fetch(SY.url+"?accion=dir&k="+encodeURIComponent(SY.k)+"&t="+Date.now()); const j=await r.json();
+    if(!j.error){ DIR={rows:j.rows||{},lock:!!j.lock}; try{ localStorage.setItem("fsy-dir",JSON.stringify(DIR)); }catch(e){} return true; } }catch(e){}
+  try{ const d=JSON.parse(localStorage.getItem("fsy-dir")); if(d) DIR=d; }catch(e){}
+  return false;
+}
+async function dirEnviar(key,value){
+  const m=$("#dirMsg");
+  try{ const r=await fetch(SY.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({accion:"dir",k:SY.k,by:SY.by||"",rows:[{key,value}]})});
+    const j=await r.json();
+    if(j.error==="bloqueado"){ DIR.lock=true; if(m) m.textContent="El directorio está fijado por el administrador: no se guardó."; dirPanel(); return; }
+    if(j.error) throw 0; DIR.rows[key]=value; if(m) m.textContent="Guardado · "+new Date().toLocaleTimeString();
+  }catch(e){ if(m) m.textContent="No se pudo guardar (revisa tu conexión)."; }
+}
+function dirPanel(){
+  const v=k=>esc(DIR.rows[k]||""), dis=DIR.lock?" disabled":"";
+  const tel=(k,nombre)=>{ const t=(DIR.rows[k]||"").replace(/[^\d+]/g,"");
+    return `<div class="dirr"><span>${esc(nombre)}</span><input type="tel" inputmode="tel" data-dir="${k}" value="${v(k)}" placeholder="Teléfono" aria-label="Teléfono de ${esc(nombre)}"${dis}>${t?`<a href="tel:${t}" aria-label="Llamar">📞</a>`:"<span></span>"}</div>`; };
+  const html = GRUPOS.map(([g,a,b])=>`<h4>Grupo ${g} · compañías ${a}–${b}</h4>
+    <div class="dirg"><label>Coordinadores<input data-dir="dir/g/${g}/coord" value="${v("dir/g/"+g+"/coord")}" placeholder="Nombres de los coordinadores"${dis}></label>
+    <label>Consejero auxiliar<input data-dir="dir/g/${g}/auxnom" value="${v("dir/g/"+g+"/auxnom")}" placeholder="Nombre"${dis}></label></div>
+    ${tel("dir/g/"+g+"/auxtel","Teléfono del consejero auxiliar")}
+    ${Array.from({length:6},(_,i)=>a+i).map(n=>`<div class="dirc${n===MI_CIA?" mia":""}"><b>Compañía ${n}</b>${tel("dir/tel/"+n+"/h",CONSEJEROS[n][0])}${tel("dir/tel/"+n+"/m",CONSEJEROS[n][1])}</div>`).join("")}`).join("");
+  const admin = ADMIN ? `<button class="sbtn" id="dirLock">${DIR.lock?"Liberar el directorio (permitir cambios)":"Fijar el directorio (nadie más puede editar)"}</button>`
+    : `<details style="margin-top:18px"><summary>Administrador</summary><div class="add"><input id="admPwd" type="password" autocomplete="off" placeholder="Contraseña"><button class="btn" id="admIn">Entrar</button></div></details>`;
+  panel("Directorio de consejeros", `<div class="dir"><p class="sub" id="dirMsg">${DIR.lock?"🔒 Fijado por el administrador: solo lectura.":"Escribe un teléfono y se guarda solo."}</p>${html}${admin}</div>`);
+}
+$("#modal").addEventListener("change",e=>{ const k=e.target.dataset&&e.target.dataset.dir; if(k) dirEnviar(k,e.target.value.trim()); });
+$("#modal").addEventListener("click",async e=>{
+  if(e.target.id==="dirAbrir"){ DIR.rows=DIR.rows||{}; dirPanel(); $("#dirMsg").textContent="Cargando…"; await dirCargar(); dirPanel(); }
+  if(e.target.id==="admIn"){ const pwd=$("#admPwd").value;
+    try{ const j=await (await fetch(SY.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({accion:"admin",pwd})})).json();
+      if(j.ok){ ADMIN=pwd; DIR.lock=!!j.lock; dirPanel(); $("#dirMsg").textContent="Sesión de administrador iniciada."; } else $("#dirMsg").textContent="Contraseña incorrecta."; }
+    catch(_){ $("#dirMsg").textContent="No se pudo verificar (revisa tu conexión)."; } }
+  if(e.target.id==="dirLock"){ const nuevo=!DIR.lock;
+    try{ const j=await (await fetch(SY.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({accion:"admin",pwd:ADMIN,lock:nuevo})})).json();
+      if(j.ok){ DIR.lock=j.lock; await dirCargar(); dirPanel(); $("#dirMsg").textContent=DIR.lock?"🔒 Directorio fijado: nadie más puede editar.":"Directorio liberado: se puede editar."; } }
+    catch(_){ $("#dirMsg").textContent="No se pudo cambiar (revisa tu conexión)."; } }
+});
+
 $("#bRec").addEventListener("click",()=>panel("Recursos para líderes",
   RECURSOS.map(([t,d,u])=>`<a class="lnk" style="display:block;text-decoration:none;text-align:left" href="${u}" target="_blank" rel="noopener"><b>${esc(t)}</b><br><span class="sub">${esc(d)}</span></a>`).join("")
+  +`<button class="sbtn" id="dirAbrir" style="margin-top:12px">Directorio de consejeros</button>`
   +`<p class="sub">Los manuales se abren en el lector de PDF del teléfono; el del participante es pesado, ábrelo con buena señal.</p>`));
 /* Plano del colegio (de la carpeta de la sesión FSY Este 2026). */
 $("#bMapa").addEventListener("click",()=>panel("Mapa del colegio",`<a href="img/mapa.jpg" target="_blank" rel="noopener"><img src="img/mapa.jpg" alt="Plano del colegio: edificios 1 a 5, auditorio, cafetería, patio, canchas y estacionamientos" style="display:block;width:100%;height:auto;border-radius:12px;margin-top:14px;background:#fff"></a><p class="sub">Toca la imagen para abrirla en grande y hacer zoom.</p>`));
@@ -1389,6 +1466,7 @@ setInterval(()=>marcarAhora(false),60000);
    iPhone: suscripción a cal/cNN.ics en GitHub Pages (trae avisos 5 min antes y al empezar; se revisa cada 15 min).
    Android: calendario de Google de la compañía, creado y actualizado por tools/calendarios.gs (cambios al momento). */
 const MI_CIA = 36;
+requestAnimationFrame(mostrarConsejeros);
 const BASE_PAGES = "umanzorc.github.io/FSY/";
 function calPanel(){
   const n = MI_CIA;
