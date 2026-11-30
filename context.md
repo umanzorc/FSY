@@ -148,3 +148,4 @@ El dueño (Carlos) es desarrollador .NET/Blazor con experiencia; quiere respuest
 - 2026-11-30 — Carlos aclaró que el mensaje del ticket no era para este proyecto (ignorar).
 - 2026-11-30 — v1.015: botón “Recursos para líderes” con los dos manuales y la carpeta de Line Dance. Republicado (versión 24 del artifact).
 - 2026-11-30 — v1.016: transiciones/traslados del Excel oficial en la app y los calendarios (único cambio pedido). Diferencias encontradas reportadas en Pendientes, sin aplicar. Republicado (versión 25 del artifact).
+- 2026-11-30 — Pregunta: ¿dónde duermen los consejeros? Ningún documento lo fija (ni “en la entrada”). Manual de líderes: pág. 30 (logística + coordinadores asignan dónde duerme cada consejero y lo plasman en un mapa para los CA), pág. 56 (los jóvenes deben saber dónde duerme su consejero), pág. 74 (en Tiempo para meditar, estar donde se puedan supervisar las habitaciones). Sin cambios.
