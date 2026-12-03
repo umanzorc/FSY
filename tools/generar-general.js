@@ -105,6 +105,10 @@ R('"Mi semana FSY · consejero" : "Semana FSY · participante"', '(COMP?"Compañ
 /* 3e. El calendario usa la compañía elegida. */
 R('const MI_CIA = 36;', 'const MI_CIA = COMP;');
 
+/* 3f. La celebración (viernes/sábado) es solo de la versión personal. */
+h = h.replace(/\/\* CELEBRACION:INICIO[\s\S]*?CELEBRACION:FIN \*\//g, "").replace(/<!-- CELEBRACION:INICIO -->[\s\S]*?<!-- CELEBRACION:FIN -->\n?/g, "");
+if (/CELEBRACION|confeti|fiestaBox/.test(h)) { console.error("Quedó la celebración en la versión general"); process.exit(1); }
+
 /* 4. Comprobación: no debe quedar nada personal. */
 const resto = h.match(/Tu compañía \(36\)|compañía 36|fsy-consejero-v1/g);
 if (resto) { console.error("Quedó texto personal: " + [...new Set(resto)].join(", ")); process.exit(1); }
