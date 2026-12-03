@@ -156,7 +156,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 </style>
 </head>
 <body>
-<header><small class="ver" id="ver">v1.018</small><h1 id="h1">Mi semana FSY · consejero</h1><p class="cons" id="cons" hidden></p></header>
+<header><small class="ver" id="ver">v1.019</small><h1 id="h1">Mi semana FSY · consejero</h1><p class="cons" id="cons" hidden></p></header>
 <div class="bar">
   <div class="mode" role="group" aria-label="Vista"><button id="mC" aria-pressed="true">Consejero</button><button id="mP" aria-pressed="false">Participante</button></div>
   <nav class="days" id="days" role="tablist" aria-label="Días"></nav>
@@ -1485,19 +1485,18 @@ setInterval(()=>marcarAhora(false),60000);
 const MI_CIA = 36;
 requestAnimationFrame(mostrarConsejeros);
 /* CELEBRACION:INICIO (solo versión personal; el generador lo quita de la general)
-   Viernes 4 dic: mensaje del último día de trabajo pesado. Sábado 5 dic desde las 3:00 am: confeti de fondo.
-   Para probar: ?prueba=viernes o ?prueba=sabado en la URL. */
+   Sábado 5 dic (de 12:00 am a 11:59 pm): mensaje del último día + confeti de fondo. El viernes y desde el domingo no hay nada.
+   Para probar: ?prueba=sabado en la URL. */
 (function(){
   const prueba = (new URLSearchParams(location.search).get("prueba")||"").toLowerCase();
-  const ahora = new Date();
-  const esViernes = prueba==="viernes" || (ahora.getFullYear()===2026 && ahora.getMonth()===11 && ahora.getDate()===4);
-  const esSabado = prueba==="sabado" || prueba==="sábado" || ahora >= new Date(2026,11,5,3,0);
+  const hoy = new Date(), esSabado = prueba==="sabado" || prueba==="sábado" || (hoy >= new Date(2026,11,5,0,0) && hoy < new Date(2026,11,6,0,0)); // solo el sábado; desde el domingo, nada
+  if(!esSabado) return;
   const box = document.getElementById("fiestaBox");
-  if(prueba && box) box.innerHTML = '<span class="prueba">Modo prueba: '+(prueba.startsWith("s")?"sábado":"viernes")+'</span>';
-  if(esViernes && !esSabado && box){
-    box.insertAdjacentHTML("beforeend", '<div class="fiesta" role="note"><span class="estrella" aria-hidden="true">✨</span><div><b>¡Hoy es el último día de trabajo pesado!</b><p>Gracias por todo lo que has dado esta semana. Cada joven de tu compañía se lleva algo de ti. Termina con todo el corazón.</p></div><button class="cerrar" aria-label="Cerrar mensaje" onclick="this.parentNode.remove()">✕</button></div>');
+  if(box){
+    if(prueba) box.innerHTML = '<span class="prueba">Modo prueba: sábado</span>';
+    box.insertAdjacentHTML("beforeend", '<div class="fiesta" role="note"><span class="estrella" aria-hidden="true">✨</span><div><b>¡Hoy es el último día!</b><p>Gracias por todo lo que has dado esta semana. Tanto los jóvenes como tus compañeros se llevan una parte de ti. Terminemos con todo el corazón.</p></div><button class="cerrar" aria-label="Cerrar mensaje" onclick="this.parentNode.remove()">✕</button></div>');
   }
-  if(esSabado) confeti();
+  confeti();
   function confeti(){
     const c = document.getElementById("confeti"); if(!c) return; c.hidden = false;
     const ctx = c.getContext("2d"), dpr = Math.min(window.devicePixelRatio||1, 2);
