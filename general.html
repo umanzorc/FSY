@@ -98,7 +98,17 @@ header{position:relative}
 .dirr a{font-size:20px;text-decoration:none;min-width:36px;text-align:center}
 .dirg label{display:block;margin:6px 0;font-weight:600}
 @media(max-width:420px){.dirr{grid-template-columns:minmax(0,1fr) 116px auto}}
-
+/* CELEBRACION:INICIO (sábado; en la general sin modo prueba) */
+.fiesta{position:fixed;left:12px;right:12px;bottom:14px;max-width:520px;margin:0 auto;z-index:8;display:flex;gap:12px;align-items:flex-start;padding:14px 44px 14px 16px;border-radius:14px;background:var(--sand);color:var(--ink);border-left:4px solid var(--coral);box-shadow:0 10px 30px rgba(0,0,0,.18);animation:aparece .6s ease-out}
+.fiesta .cerrar{position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--mute);font-size:18px}
+.fiesta b{font-family:Archivo,sans-serif;font-size:17px;display:block;margin-bottom:2px}
+.fiesta p{margin:0}
+.fiesta .estrella{font-size:22px;line-height:1.2}
+.prueba{position:fixed;top:6px;left:10px;z-index:8;display:inline-block;margin:0;background:var(--bg);font-size:12px;font-weight:700;color:var(--mute);border:1px dashed var(--line);border-radius:8px;padding:2px 8px}
+#confeti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+@keyframes aparece{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.fiesta{animation:none}}
+/* CELEBRACION:FIN */
 .ver{position:absolute;top:6px;right:10px;font-size:11px;color:#c9d6ec;opacity:.8;letter-spacing:.02em}
 /* Con una actividad abierta, la página de atrás no se desplaza. */
 body:has(.shade.on){overflow:hidden}
@@ -149,13 +159,19 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 </style>
 </head>
 <body>
-<header><small class="ver" id="ver">v1.025</small><h1 id="h1">Mi semana FSY · consejero</h1><p class="cons" id="cons" hidden></p></header>
+<header><small class="ver" id="ver">v1.026</small><h1 id="h1">Mi semana FSY · consejero</h1><p class="cons" id="cons" hidden></p></header>
 <div class="bar">
   <label class="comp">Compañía <select id="comp" aria-label="Tu compañía"><option value="">Elige</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option></select></label>
   <div class="mode" role="group" aria-label="Vista"><button id="mC" aria-pressed="true">Consejero</button><button id="mP" aria-pressed="false">Participante</button></div>
   <nav class="days" id="days" role="tablist" aria-label="Días"></nav>
 </div>
+<!-- CELEBRACION:INICIO -->
+<canvas id="confeti" aria-hidden="true" hidden></canvas>
+<!-- CELEBRACION:FIN -->
 <main>
+<!-- CELEBRACION:INICIO -->
+<div id="fiestaBox"></div>
+<!-- CELEBRACION:FIN -->
   <div class="top">
     <div><h2 id="dayTitle"></h2><p class="theme" id="dayTheme"></p></div>
     <div class="legend" id="legend"><span><i class="dot" style="background:var(--coral)"></i>Tú diriges</span><span><i class="dot" style="background:#d8c9a8"></i>Tú apoyas</span><span><i class="dot" style="background:var(--line)"></i>General</span></div>
@@ -1524,7 +1540,38 @@ setInterval(()=>marcarAhora(false),60000);
    Android: calendario de Google de la compañía, creado y actualizado por tools/calendarios.gs (cambios al momento). */
 const MI_CIA = COMP;
 requestAnimationFrame(mostrarConsejeros);
-
+/* CELEBRACION:INICIO (en la general va sin modo prueba)
+   Sábado 5 dic (de 12:00 am a 11:59 pm): mensaje del último día + confeti de fondo. El viernes y desde el domingo no hay nada.
+   Para probar: ?prueba=sabado en la URL. */
+(function(){
+  const prueba = ""; // la versión general no tiene modo prueba
+  const hoy = new Date(), esSabado = prueba==="sabado" || prueba==="sábado" || (hoy >= new Date(2026,11,5,0,0) && hoy < new Date(2026,11,6,0,0)); // solo el sábado; desde el domingo, nada
+  if(!esSabado) return;
+  const box = document.getElementById("fiestaBox");
+  if(box){
+    if(prueba) box.innerHTML = '<span class="prueba">Modo prueba: sábado</span>';
+    box.insertAdjacentHTML("beforeend", '<div class="fiesta" role="note"><span class="estrella" aria-hidden="true">✨</span><div><b>¡Hoy es el último día!</b><p>Gracias por todo lo que has dado esta semana. Tanto los jóvenes como tus compañeros se llevan una parte de ti. Terminemos con todo el corazón.</p></div><button class="cerrar" aria-label="Cerrar mensaje" onclick="this.parentNode.remove()">✕</button></div>');
+  }
+  confeti();
+  function confeti(){
+    const c = document.getElementById("confeti"); if(!c) return; c.hidden = false;
+    const ctx = c.getContext("2d"), dpr = Math.min(window.devicePixelRatio||1, 2);
+    const colores = ["#d9553f","#f2b134","#1d3a6b","#5fd3a2","#9cc0ff","#f3ead9"];
+    let W, H, piezas = [];
+    const tam = () => { W = c.clientWidth; H = c.clientHeight; c.width = W*dpr; c.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); };
+    tam(); addEventListener("resize", tam);
+    const nueva = y => ({x:Math.random()*W, y:y??-20, w:6+Math.random()*6, h:3+Math.random()*4, r:Math.random()*Math.PI,
+      vr:(Math.random()-.5)*.08, vy:.4+Math.random()*.9, vx:(Math.random()-.5)*.4, col:colores[Math.floor(Math.random()*colores.length)]});
+    const N = Math.round(Math.min(70, W*H/12000));
+    for(let i=0;i<N;i++) piezas.push(nueva(Math.random()*H));
+    const dibujar = () => { ctx.clearRect(0,0,W,H); ctx.globalAlpha = .55;
+      for(const p of piezas){ ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r); ctx.fillStyle=p.col; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore(); } };
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches){ dibujar(); return; } // sin movimiento: confeti quieto
+    (function paso(){ for(const p of piezas){ p.y+=p.vy; p.x+=p.vx+Math.sin(p.y/40)*.3; p.r+=p.vr; if(p.y>H+20) Object.assign(p, nueva()); }
+      dibujar(); requestAnimationFrame(paso); })();
+  }
+})();
+/* CELEBRACION:FIN */
 const BASE_PAGES = "umanzorc.github.io/FSY/";
 function calPanel(){
   const n = MI_CIA;

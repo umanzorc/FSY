@@ -54,7 +54,7 @@ El dueño (Carlos) es desarrollador .NET/Blazor con experiencia; quiere respuest
 - El texto acepta `**negrita**` y `*cursiva*` y pasa por `md()`, que escapa el HTML primero.
 
 ## Interfaz
-- **Celebración (solo versión personal, compañía 36)**: bloques entre marcas `CELEBRACION:INICIO/FIN` (CSS, HTML y JS) que `generar-general.js` elimina (y falla si queda rastro). **Solo el sábado 5 dic, de 12:00 am a 11:59 pm**: tarjeta fija abajo “¡Hoy es el último día!” (con ✕) + confeti suave de fondo. Viernes y desde el domingo: nada. Prueba: `?prueba=sabado` en la URL personal.
+- **Celebración del sábado (ambas versiones desde v1.026)**: bloques entre marcas `CELEBRACION:INICIO/FIN`. La general la incluye pero el generador desactiva el modo prueba (`const prueba = ""`). **Solo el sábado 5 dic, de 12:00 am a 11:59 pm**: tarjeta fija abajo “¡Hoy es el último día!” (con ✕) + confeti suave de fondo. Viernes y desde el domingo: nada. Prueba: `?prueba=sabado` solo en la URL personal.
 - **Consejeros de la compañía** (`CONSEJEROS`, de la carpeta, 36 parejas): se muestran bajo el título (`#cons`), compañía `MI_CIA`.
 - **Directorio de consejeros** (botón dentro de Recursos, `dirPanel()`): 6 grupos de 6 compañías; por grupo: coordinadores, consejero auxiliar (nombre y teléfono); por compañía: teléfono de cada consejero con botón para llamar. Se guarda al cambiar. Sección “Administrador” (contraseña verificada en el servidor) para fijar/liberar el directorio; fijado = solo lectura y el servidor rechaza cambios. La carpeta no dice qué coordinadores atienden a qué grupo.
 - **Traslados** (`TRASLADOS`, del Excel oficial): se inyectan en `DAYS` (kind gen, `tr:true`) y en `PDAYS` (días 1–5) y cada día se ordena por hora (`ordenarDia`). Van también a los calendarios (5292 eventos).
@@ -163,3 +163,4 @@ El dueño (Carlos) es desarrollador .NET/Blazor con experiencia; quiere respuest
 - 2026-12-04 — v1.023: el mensaje del contador sigue hasta la 1:00 am del sábado y dice “¡Qué Dios nos ampare!” (con tilde, a pedido de Carlos). Republicado (versión 31 del artifact).
 - 2026-12-04 — v1.024: la cuenta regresiva “Antes del motín” también sale en la versión general (ya no va dentro de las marcas CELEBRACION). La celebración del sábado sigue solo en la personal. Republicado (versión 32 del artifact).
 - 2026-12-04 — v1.025: Carlos pidió quitar por completo la cuenta regresiva “Antes del motín” (de la personal y la general). La celebración del sábado sigue solo en la personal. Republicado (versión 33 del artifact).
+- 2026-12-04 — v1.026: la celebración del sábado (mensaje + confeti) ahora también en la versión general, sin modo prueba. Probado en la general: viernes nada, sábado sí, domingo nada, `?prueba` ignorado. Republicado (versión 34 del artifact).
