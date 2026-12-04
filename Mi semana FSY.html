@@ -158,7 +158,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 </style>
 </head>
 <body>
-<header><small class="ver" id="ver">v1.021</small><h1 id="h1">Mi semana FSY · consejero</h1><p class="cons" id="cons" hidden></p></header>
+<header><small class="ver" id="ver">v1.022</small><h1 id="h1">Mi semana FSY · consejero</h1><p class="cons" id="cons" hidden></p></header>
 <div class="bar">
 <!-- CELEBRACION:INICIO -->
   <div class="cuenta" id="cuenta" role="timer" aria-live="off" hidden></div>
@@ -1489,10 +1489,10 @@ setInterval(()=>marcarAhora(false),60000);
    Android: calendario de Google de la compañía, creado y actualizado por tools/calendarios.gs (cambios al momento). */
 const MI_CIA = 36;
 requestAnimationFrame(mostrarConsejeros);
-/* CELEBRACION:INICIO Cuenta regresiva del viernes 4 dic hasta las 10:00 am (“Antes del motín”).
+/* CELEBRACION:INICIO Cuenta regresiva del viernes 4 dic hasta las 10:00 pm (“Antes del motín”).
    Al llegar a cero se queda en 00:00:00 con “¡Que Dios nos ampare!” el resto del viernes. */
 (function(){
-  const fin = new Date(2026,11,4,10,0,0), el = document.getElementById("cuenta"); if(!el) return;
+  const fin = new Date(2026,11,4,22,0,0), el = document.getElementById("cuenta"); if(!el) return;
   const dos = n => String(n).padStart(2,"0");
   function tic(){
     const ahora = new Date();
