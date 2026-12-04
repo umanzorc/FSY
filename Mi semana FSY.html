@@ -106,9 +106,6 @@ header{position:relative}
 @keyframes aparece{from{opacity:0;transform:translateY(8px)}}
 @media (prefers-reduced-motion:reduce){.fiesta{animation:none}}
 /* CELEBRACION:FIN */
-/* Cuenta regresiva del viernes (todas las versiones) */
-.cuenta{flex:1 1 100%;text-align:center;color:#fff;font-weight:700;font-size:15px;padding:2px 0 0}
-.cuenta b{font-family:Archivo,sans-serif;font-size:20px;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:#ffd7cf;margin-right:6px}
 .ver{position:absolute;top:6px;right:10px;font-size:11px;color:#c9d6ec;opacity:.8;letter-spacing:.02em}
 /* Con una actividad abierta, la página de atrás no se desplaza. */
 body:has(.shade.on){overflow:hidden}
@@ -159,9 +156,8 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 </style>
 </head>
 <body>
-<header><small class="ver" id="ver">v1.024</small><h1 id="h1">Mi semana FSY · consejero</h1><p class="cons" id="cons" hidden></p></header>
+<header><small class="ver" id="ver">v1.025</small><h1 id="h1">Mi semana FSY · consejero</h1><p class="cons" id="cons" hidden></p></header>
 <div class="bar">
-  <div class="cuenta" id="cuenta" role="timer" aria-live="off" hidden></div>
   <div class="mode" role="group" aria-label="Vista"><button id="mC" aria-pressed="true">Consejero</button><button id="mP" aria-pressed="false">Participante</button></div>
   <nav class="days" id="days" role="tablist" aria-label="Días"></nav>
 </div>
@@ -1488,21 +1484,6 @@ setInterval(()=>marcarAhora(false),60000);
    Android: calendario de Google de la compañía, creado y actualizado por tools/calendarios.gs (cambios al momento). */
 const MI_CIA = 36;
 requestAnimationFrame(mostrarConsejeros);
-/* Cuenta regresiva (todas las versiones) del viernes 4 dic hasta las 10:00 pm (“Antes del motín”).
-   Al llegar a cero se queda en 00:00:00 con “¡Que Dios nos ampare!” hasta la 1:00 am del sábado. */
-(function(){
-  const fin = new Date(2026,11,4,22,0,0), el = document.getElementById("cuenta"); if(!el) return;
-  const dos = n => String(n).padStart(2,"0");
-  function tic(){
-    const ahora = new Date();
-    if(ahora < new Date(2026,11,4,0,0) || ahora >= new Date(2026,11,5,1,0)){ el.hidden = true; return false; } // viernes hasta la 1:00 am del sábado
-    const s = Math.max(0, Math.floor((fin - ahora)/1000));
-    el.innerHTML = "<b>"+dos(Math.floor(s/3600))+":"+dos(Math.floor(s/60)%60)+":"+dos(s%60)+"</b>Antes del motín"+(s===0?" · ¡Qué Dios nos ampare!":"");
-    el.hidden = false; return true;
-  }
-  if(tic()){ const t = setInterval(()=>{ if(!tic()) clearInterval(t); }, 1000); }
-})();
-/* fin de la cuenta regresiva */
 /* CELEBRACION:INICIO (solo versión personal; el generador lo quita de la general)
    Sábado 5 dic (de 12:00 am a 11:59 pm): mensaje del último día + confeti de fondo. El viernes y desde el domingo no hay nada.
    Para probar: ?prueba=sabado en la URL. */
