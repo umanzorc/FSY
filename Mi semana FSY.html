@@ -158,7 +158,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 </style>
 </head>
 <body>
-<header><small class="ver" id="ver">v1.020</small><h1 id="h1">Mi semana FSY · consejero</h1><p class="cons" id="cons" hidden></p></header>
+<header><small class="ver" id="ver">v1.021</small><h1 id="h1">Mi semana FSY · consejero</h1><p class="cons" id="cons" hidden></p></header>
 <div class="bar">
 <!-- CELEBRACION:INICIO -->
   <div class="cuenta" id="cuenta" role="timer" aria-live="off" hidden></div>
@@ -1489,16 +1489,17 @@ setInterval(()=>marcarAhora(false),60000);
    Android: calendario de Google de la compañía, creado y actualizado por tools/calendarios.gs (cambios al momento). */
 const MI_CIA = 36;
 requestAnimationFrame(mostrarConsejeros);
-/* CELEBRACION:INICIO Cuenta regresiva del viernes 4 dic hasta las 10:00 am (“Antes de perder el control”). */
+/* CELEBRACION:INICIO Cuenta regresiva del viernes 4 dic hasta las 10:00 am (“Antes del motín”).
+   Al llegar a cero se queda en 00:00:00 con “¡Que Dios nos ampare!” el resto del viernes. */
 (function(){
   const fin = new Date(2026,11,4,10,0,0), el = document.getElementById("cuenta"); if(!el) return;
   const dos = n => String(n).padStart(2,"0");
   function tic(){
-    const ahora = new Date(), ms = fin - ahora;
-    if(ahora.getDate()!==4 || ahora.getMonth()!==11 || ms<=0){ el.hidden = true; return false; }
-    const s = Math.floor(ms/1000);
-    el.innerHTML = "<b>"+dos(Math.floor(s/3600))+":"+dos(Math.floor(s/60)%60)+":"+dos(s%60)+"</b>Antes de perder el control";
-    el.hidden = false; return true;
+    const ahora = new Date();
+    if(ahora.getFullYear()!==2026 || ahora.getMonth()!==11 || ahora.getDate()!==4){ el.hidden = true; return false; }
+    const s = Math.max(0, Math.floor((fin - ahora)/1000));
+    el.innerHTML = "<b>"+dos(Math.floor(s/3600))+":"+dos(Math.floor(s/60)%60)+":"+dos(s%60)+"</b>Antes del motín"+(s===0?" · ¡Que Dios nos ampare!":"");
+    el.hidden = false; return s>0;
   }
   if(tic()){ const t = setInterval(()=>{ if(!tic()) clearInterval(t); }, 1000); }
 })();
