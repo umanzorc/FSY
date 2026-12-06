@@ -159,7 +159,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 </style>
 </head>
 <body>
-<header><small class="ver" id="ver">v1.026</small><h1 id="h1">Mi semana FSY · consejero</h1><p class="cons" id="cons" hidden></p></header>
+<header><small class="ver" id="ver">v1.027</small><h1 id="h1">Mi semana FSY · consejero</h1><p class="cons" id="cons" hidden></p></header>
 <div class="bar">
   <label class="comp">Compañía <select id="comp" aria-label="Tu compañía"><option value="">Elige</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option></select></label>
   <div class="mode" role="group" aria-label="Vista"><button id="mC" aria-pressed="true">Consejero</button><button id="mP" aria-pressed="false">Participante</button></div>
@@ -1073,7 +1073,8 @@ if(COMP){
    y se resalta la actividad que está ocurriendo ahora; se actualiza cada minuto. */
 const INICIO = new Date(2026,10,29);
 const toMin = t => { const m=/(\d{1,2}):(\d{2})\s*(am|pm)/i.exec(t||""); if(!m) return null; let x=(+m[1])%12; if(m[3].toLowerCase()==="pm") x+=12; return x*60+(+m[2]); };
-function hoyKey(off){ const n=new Date(), d=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-INICIO)/864e5)+(off||0); return d>=0&&d<=6? "d"+d : null; }
+/* Cada semana se reinicia: domingo = Día 0 … sábado = Día 6 (INICIO solo lo usan los calendarios del teléfono). */
+function hoyKey(off){ return "d"+((new Date().getDay()+(off||0))%7); }
 function marcarAhora(scroll){
   document.querySelectorAll(".days .today").forEach(b=>b.classList.remove("today"));
   const hk=hoyKey(); if(!hk) return;
@@ -1541,11 +1542,11 @@ setInterval(()=>marcarAhora(false),60000);
 const MI_CIA = COMP;
 requestAnimationFrame(mostrarConsejeros);
 /* CELEBRACION:INICIO (en la general va sin modo prueba)
-   Sábado 5 dic (de 12:00 am a 11:59 pm): mensaje del último día + confeti de fondo. El viernes y desde el domingo no hay nada.
+   Cada sábado (de 12:00 am a 11:59 pm): mensaje del último día + confeti de fondo. Los demás días no hay nada.
    Para probar: ?prueba=sabado en la URL. */
 (function(){
   const prueba = ""; // la versión general no tiene modo prueba
-  const hoy = new Date(), esSabado = prueba==="sabado" || prueba==="sábado" || (hoy >= new Date(2026,11,5,0,0) && hoy < new Date(2026,11,6,0,0)); // solo el sábado; desde el domingo, nada
+  const hoy = new Date(), esSabado = prueba==="sabado" || prueba==="sábado" || hoy.getDay()===6; // todos los sábados (último día de la semana)
   if(!esSabado) return;
   const box = document.getElementById("fiestaBox");
   if(box){
