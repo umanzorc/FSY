@@ -49,10 +49,10 @@ add('BREAK("d4-bf","6:00 am"),', T("d4-temple", "6:00 am", "compañías 14 y 32 
 add('BREAK("d5-bf","6:00 am"),', T("d5-temple", "6:00 am", "compañías 17 y 34 de 6:00 a 7:00 am · 18 y 35 de 7:00 a 8:00 am · 36 de 8:00 a 9:00 am", AM));
 
 /* 3. Almacenamiento y manifiesto propios. */
-R('const KEY = "fsy-consejero-v1";', 'const KEY = "fsy-general-v1-c"+COMP;');
+R('const KEY = "fsy-consejero-v1" + SES.suf;', 'const KEY = "fsy-general-v1-c"+COMP + SES.suf;');
 /* Misma hoja que la versión personal: la conexión viene del enlace "Copiar enlace de la versión general".
    Cada compañía guarda sus datos con el prefijo "c<N>/" y usa la clave general, que no puede leer los datos de la versión personal. */
-R('const SK = "fsy-sync", CONNK = "fsy-sync-conn", PFX = "", CP = "",', 'const SK = "fsy-general-sync-c"+COMP, CONNK = "fsy-general-conn", PFX = "c"+COMP+"/", CP = COMP,');
+R('const SK = "fsy-sync" + SES.suf, CONNK = "fsy-sync-conn", PFX = "", CP = "",', 'const SK = "fsy-general-sync-c"+COMP + SES.suf, CONNK = "fsy-general-conn", PFX = "c"+COMP+"/", CP = COMP,');
 R('const syncOn = () => !!(SY.url && SY.k);', 'const syncOn = () => !!(SY.url && SY.k && COMP);');
 R('m.href="manifest.webmanifest"', 'm.href="manifest-general.webmanifest"');
 R('/* Antepone líneas (p. ej. el lugar de la compañía 36) al "what" de una actividad. */', '/* Antepone líneas (p. ej. lugares por compañía) al "what" de una actividad. */');

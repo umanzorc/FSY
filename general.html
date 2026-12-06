@@ -159,7 +159,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 </style>
 </head>
 <body>
-<header><small class="ver" id="ver">v1.027</small><h1 id="h1">Mi semana FSY · consejero</h1><p class="cons" id="cons" hidden></p></header>
+<header><small class="ver" id="ver">v1.028</small><h1 id="h1">Mi semana FSY · consejero</h1><p class="cons" id="cons" hidden></p></header>
 <div class="bar">
   <label class="comp">Compañía <select id="comp" aria-label="Tu compañía"><option value="">Elige</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option></select></label>
   <div class="mode" role="group" aria-label="Vista"><button id="mC" aria-pressed="true">Consejero</button><button id="mP" aria-pressed="false">Participante</button></div>
@@ -1119,7 +1119,23 @@ for(const [k,lista] of Object.entries(TRASLADOS)){
 }
 
 /* ---------- Estado y base de datos ---------- */
-const KEY = "fsy-general-v1-c"+COMP;
+/* ---------- Sesiones (una por semana) ----------
+   Cada sesión guarda sus notas, elecciones y casillas aparte (en el teléfono y en la hoja).
+   SPS Este usa las claves de siempre (sin prefijo) y quedan como archivo; Centro y Oeste llevan prefijo.
+   Cambia sola el domingo. ?sesion=este|centro|oeste abre otra sesión (para consultar o recuperar sus notas). */
+const SESIONES = [
+ {id:"este",  nombre:"SPS Este",   desde:new Date(2026,10,29), ns:""},
+ {id:"centro",nombre:"SPS Centro", desde:new Date(2026,11,6),  ns:"centro/"},
+ {id:"oeste", nombre:"SPS Oeste",  desde:new Date(2026,11,13), ns:"oeste/"}];
+const SES = (()=>{ const q=(new URLSearchParams(location.search).get("sesion")||"").toLowerCase();
+  return SESIONES.find(x=>x.id===q) || [...SESIONES].reverse().find(x=>x.desde<=new Date()) || SESIONES[0]; })();
+SES.suf = SES.ns ? "-"+SES.id : "";
+/* Lo escrito con las claves viejas desde que empezó Centro (6 dic) se pasa a Centro. */
+const LEGADO_DESDE = SES.id==="centro" ? SES.desde.getTime() : 0;
+const NS_OTRAS = SESIONES.map(x=>x.ns).filter(n=>n && n!==SES.ns);
+{ const v=document.getElementById("ver"); if(v) v.textContent+=" · "+SES.nombre; }
+
+const KEY = "fsy-general-v1-c"+COMP + SES.suf;
 let S = {choices:{},custom:{},notes:{},done:{},general:"",fields:{}};
 let mode = (()=>{try{return localStorage.getItem('fsy-mode')||'c'}catch(e){return 'c'}})();
 const diaGuardado = (()=>{ try{ const d=sessionStorage.getItem("fsy-dia"); sessionStorage.removeItem("fsy-dia"); return d; }catch(e){ return null; } })();
@@ -1150,7 +1166,7 @@ async function connect(){
     const db = await claude.use("db"), user = await claude.use("user");
     if(!db || !user){ clearTimeout(kill); status("Guardado en este navegador (base de datos no disponible aquí)."); return; }
     const id = await user.id();
-    dbRef = db.collection("data/users/"+id).doc("plan");
+    dbRef = db.collection("data/users/"+id).doc("plan"+SES.suf);
     const snap = await dbRef.get();
     clearTimeout(kill);
     const d = snap && (typeof snap.data==="function" ? snap.data() : (snap.data ?? snap));
@@ -1163,7 +1179,7 @@ async function connect(){
    Cada dato es una fila {key, value, updated, by}. Gana el cambio más reciente por clave,
    así dos personas pueden editar a la vez sin pisarse lo que no tocaron. */
 /* PFX: prefijo de las claves en la hoja. La versión personal usa "" y la general "c<N>/" (la 36 usa ""). */
-const SK = "fsy-general-sync-c"+COMP, CONNK = "fsy-general-conn", PFX = "c"+COMP+"/", CP = COMP, SEC = ["choices","custom","notes","done","fields"];
+const SK = "fsy-general-sync-c"+COMP + SES.suf, CONNK = "fsy-general-conn", PFX = "c"+COMP+"/", CP = COMP, SEC = ["choices","custom","notes","done","fields"];
 /* La URL y la clave nunca se guardan ni viajan en texto legible (se ofuscan). No es cifrado fuerte:
    la protección real es que la clave general solo da acceso a los datos de compañías "c<N>/". */
 const OB = "fsy-anda-conmigo-2026";
@@ -1193,7 +1209,7 @@ function syncMark(){
 }
 async function push(){
   const keys=Object.keys(SY.dirty); if(!syncOn()||!keys.length) return;
-  const f=flat(), rows=keys.map(k=>({key:PFX+k,value:k in f?f[k]:"null",updated:SY.ts[k]||Date.now(),by:SY.by||""}));
+  const f=flat(), rows=keys.map(k=>({key:PFX+SES.ns+k,value:k in f?f[k]:"null",updated:SY.ts[k]||Date.now(),by:SY.by||""}));
   try{
     const r=await fetch(SY.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({k:SY.k,c:CP,rows})});
     const j=await r.json(); if(j.error) throw new Error(j.error);
@@ -1211,12 +1227,16 @@ async function pull(){
       if(mc){ try{ CALS[mc[1]]=JSON.parse(row.value); localStorage.setItem("fsy-cals",JSON.stringify(CALS)); }catch(e){} return; }
       let k=String(row.key); const up=Number(row.updated)||0;
       if(PFX){ if(!k.startsWith(PFX)) return; k=k.slice(PFX.length); } else if(/^c\d+\//.test(k)) return;
+      let legado=false;
+      if(SES.ns && k.startsWith(SES.ns)) k=k.slice(SES.ns.length);
+      else if(NS_OTRAS.some(n=>k.startsWith(n))) return;
+      else if(SES.ns){ if(!LEGADO_DESDE || up<LEGADO_DESDE) return; legado=true; }
       if(!k || up<=(SY.ts[k]||0) || SY.dirty[k]) return;
       let v; try{ v=JSON.parse(row.value); }catch(e){ return; }
       if(k==="general") S.general=v||"";
       else { const i=k.indexOf("/"), s=k.slice(0,i), id=k.slice(i+1); if(!SEC.includes(s)) return;
         S[s]=S[s]||{}; if(v===null) delete S[s][id]; else S[s][id]=v; }
-      SY.ts[k]=up; changed=true;
+      SY.ts[k]=up; if(legado) SY.dirty[k]=1; changed=true;
     });
     if(changed){ lastFlat=flat(); sySave(); try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){}
       if(!$("#shade").classList.contains("on")) render(); }
