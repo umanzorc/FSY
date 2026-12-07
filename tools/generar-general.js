@@ -69,11 +69,11 @@ R('<button class="btn" id="bSync" hidden>Sincronizar</button>', '<button class="
 /* 3c. Sincronizar oculto: la conexión llega por el enlace. */
 
 /* 3d. Selector de compañía (se guarda en el teléfono, aparte por sesión; solo las compañías de la sesión) y horario según la compañía. */
-R('<div class="mode" role="group" aria-label="Vista">', '<label class="comp">Compañía <select id="comp" aria-label="Tu compañía"><option value="">Elige</option>'+Array.from({length:36},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+'</option>').join("")+'</select></label>\n  <div class="mode" role="group" aria-label="Vista">');
+R('<div class="mode" role="group" aria-label="Vista">', '<label class="comp">Compañía <select id="comp" aria-label="Tu compañía"><option value="">Elige</option>'+Array.from({length:36},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+'</option>').join("")+'<option value="99">99 (pruebas)</option></select></label>\n  <div class="mode" role="group" aria-label="Vista">');
 R('.bar .mode{margin-bottom:10px}', '.bar .mode{margin-bottom:10px}\n.comp{display:flex;gap:8px;align-items:center;margin-bottom:10px;color:#dfe8f7;font-weight:700}\n.comp select{min-height:44px;border:0;border-radius:10px;padding:6px 10px;font:700 16px "Source Sans 3",sans-serif;background:#fff;color:#1d3a6b}');
 const AU = '[[1,4,"Salón General"],[5,8,"Cafetería"],[9,12,"Auditorio"],[13,16,"Sala de Conferencia"],[17,20,"Cancha de Juegos"],[21,24,"Aula 1, Edificio 5"],[25,28,"Aula 2, Edificio 5"],[29,32,"Aula 3, Edificio 5"],[33,36,"Aula 4, Edificio 5"]]';
 R('/* ---------- Día y hora actuales ----------', `/* ---------- Compañía elegida (versión general) ---------- */
-const COMP = (()=>{ try{ const n=+localStorage.getItem("fsy-general-company"+SES.suf); return n>=1&&n<=SES.cias? n : 0; }catch(e){ return 0; } })();
+const COMP = (()=>{ try{ const n=+localStorage.getItem("fsy-general-company"+SES.suf); return (n>=1&&n<=SES.cias)||n===99? n : 0; /* 99 = compañía de pruebas */ }catch(e){ return 0; } })();
 const TEMPLO = {"d1-temple":[["7:30 pm","8:30 pm",[1,19]],["8:30 pm","9:30 pm",[2,20]],["9:30 pm","10:30 pm",[3,21]]],
  "d2-temple":[["6:00 am","7:00 am",[4,22]],["7:00 am","8:00 am",[5,23]],["8:00 am","9:00 am",[6,24]]],
  "d2-temple2":[["8:30 pm","9:30 pm",[7,25]],["9:30 pm","10:30 pm",[8,26]]],
@@ -99,8 +99,9 @@ if(COMP){
 }
 
 /* ---------- Día y hora actuales ----------`);
-R('connect().finally(syncStart);', 'connect().finally(syncStart);\n[...$("#comp").options].forEach(o=>{ if(+o.value>SES.cias) o.remove(); });\n$("#comp").value = COMP||"";\n$("#comp").addEventListener("change",e=>{ try{ localStorage.setItem("fsy-general-company"+SES.suf,e.target.value); sessionStorage.setItem("fsy-dia",cur); }catch(_){} location.reload(); });\nif(!COMP && SY.url) status("Elige tu compañía arriba para sincronizar con la hoja.");');
-R('"Mi semana FSY · consejero" : "Semana FSY · participante"', '(COMP?"Compañía "+COMP+" · consejero":"Semana FSY · consejero") : "Semana FSY · participante"');
+R('connect().finally(syncStart);', 'connect().finally(syncStart);\n[...$("#comp").options].forEach(o=>{ if(+o.value>SES.cias && o.value!=="99") o.remove(); });\n$("#comp").value = COMP||"";\n$("#comp").addEventListener("change",e=>{ try{ localStorage.setItem("fsy-general-company"+SES.suf,e.target.value); sessionStorage.setItem("fsy-dia",cur); }catch(_){} location.reload(); });\nif(!COMP && SY.url) status("Elige tu compañía arriba para sincronizar con la hoja.");');
+R('$("#h1").textContent = "Compañía 36";', '$("#h1").textContent = COMP? "Compañía "+COMP : "Elige tu compañía";');
+R('<h1 id="h1">Compañía 36</h1>', '<h1 id="h1">Elige tu compañía</h1>');
 
 /* 3e. El calendario usa la compañía elegida. */
 R('const MI_CIA = 36;', 'const MI_CIA = COMP;');

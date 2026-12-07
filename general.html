@@ -71,7 +71,16 @@ main{max-width:1000px;margin:0 auto;padding:22px max(4vw,14px) 60px}
 .ia{display:inline-block;vertical-align:2px;background:#6d4fc9;color:#fff;font:700 11px "Source Sans 3",sans-serif;padding:1px 7px;border-radius:10px;letter-spacing:.03em}
 .req{margin:-4px 0 8px;font-size:14px;color:var(--mute)}
 .req.ob{color:var(--coral);font-weight:700}
-.has-note .sub::after{content:" · con notas";color:var(--coral)}
+.ico{display:inline-block;vertical-align:-2px;margin-left:6px;color:var(--mute);line-height:0}
+.ico svg{width:14px;height:14px}
+/* Botón flotante: ir a la actividad de ahora */
+#bAhora{position:fixed;right:16px;bottom:16px;z-index:7;width:52px;height:52px;border-radius:50%;border:0;background:var(--deep);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.3);display:grid;place-items:center;cursor:pointer}
+#bAhora svg{width:26px;height:26px}
+body:has(.fiesta) #bAhora{bottom:170px}
+.row.foco{animation:foco 2.2s ease-out}
+@keyframes foco{0%,35%{background:color-mix(in srgb,var(--coral) 45%,transparent);outline:3px solid var(--coral);outline-offset:-3px}100%{outline-color:transparent}}
+@media (prefers-reduced-motion:reduce){.row.foco{animation:none;outline:3px solid var(--coral);outline-offset:-3px}}
+.noshare{margin:22px 0 90px;text-align:center;font-weight:700;font-size:14px;color:var(--mute);letter-spacing:.02em}
 .row.now{background:color-mix(in srgb,var(--coral) 16%,transparent);box-shadow:inset 6px 0 0 var(--coral)}
 .nowtag{display:inline-block;margin-top:4px;background:var(--coral);color:#fff;font:700 12px "Source Sans 3",sans-serif;padding:2px 8px;border-radius:20px;animation:latido 1.6s ease-in-out infinite}
 @keyframes latido{50%{opacity:.55}}
@@ -159,9 +168,9 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 </style>
 </head>
 <body>
-<header><small class="ver" id="ver">v1.029</small><h1 id="h1">Mi semana FSY · consejero</h1><p class="cons" id="cons" hidden></p></header>
+<header><small class="ver" id="ver">v1.030</small><h1 id="h1">Elige tu compañía</h1><p class="cons" id="cons" hidden></p></header>
 <div class="bar">
-  <label class="comp">Compañía <select id="comp" aria-label="Tu compañía"><option value="">Elige</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option></select></label>
+  <label class="comp">Compañía <select id="comp" aria-label="Tu compañía"><option value="">Elige</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option><option value="99">99 (pruebas)</option></select></label>
   <div class="mode" role="group" aria-label="Vista"><button id="mC" aria-pressed="true">Consejero</button><button id="mP" aria-pressed="false">Participante</button></div>
   <nav class="days" id="days" role="tablist" aria-label="Días"></nav>
 </div>
@@ -180,7 +189,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
   <ul class="list" id="list"></ul>
   <div class="tools" id="ctools">
     <button class="btn pri" id="bSum" hidden>Ver mi plan completo</button>
-    <button class="btn pri" id="bCal">Agregar a mi calendario</button>
+    <button class="btn pri" id="bCal" hidden>Agregar a mi calendario</button>
     <button class="btn" id="bRec">Recursos para líderes</button>
     <button class="btn" id="bAlert">Activar alertas</button>
     <button class="btn" id="bGen">Notas generales</button>
@@ -188,7 +197,9 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
     <button class="btn" id="bSync" hidden>Sincronizar</button>
   </div>
   <p class="status" id="status">Cargando tus datos…</p>
+  <p class="noshare">No compartir con los jóvenes</p>
 </main>
+<button id="bAhora" type="button" title="Ir a la actividad de ahora" aria-label="Ir a la actividad de ahora"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button>
 <div class="shade" id="shade" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mT" id="modal"></div></div>
 
 <script>
@@ -1109,7 +1120,7 @@ if(SES.horario==="centro"){
 }
 
 /* ---------- Compañía elegida (versión general) ---------- */
-const COMP = (()=>{ try{ const n=+localStorage.getItem("fsy-general-company"+SES.suf); return n>=1&&n<=SES.cias? n : 0; }catch(e){ return 0; } })();
+const COMP = (()=>{ try{ const n=+localStorage.getItem("fsy-general-company"+SES.suf); return (n>=1&&n<=SES.cias)||n===99? n : 0; /* 99 = compañía de pruebas */ }catch(e){ return 0; } })();
 const TEMPLO = {"d1-temple":[["7:30 pm","8:30 pm",[1,19]],["8:30 pm","9:30 pm",[2,20]],["9:30 pm","10:30 pm",[3,21]]],
  "d2-temple":[["6:00 am","7:00 am",[4,22]],["7:00 am","8:00 am",[5,23]],["8:00 am","9:00 am",[6,24]]],
  "d2-temple2":[["8:30 pm","9:30 pm",[7,25]],["9:30 pm","10:30 pm",[8,26]]],
@@ -1348,10 +1359,13 @@ function renderP(){
    : `<li class="empty">${day.key==="dm1"?"Día de prueba: usa la vista Consejero.":"El Día 0 es solo para el personal: los participantes llegan el lunes."}</li>`;
   marcarAhora();
 }
+/* Íconos pequeños en la lista: tiene notas / tiene una opción elegida. */
+const ICO_NOTA = '<span class="ico" title="Tiene notas" aria-label="Tiene notas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/><path d="M8 13h4M8 17h7"/><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L13 14l-4 1 1-4z"/></svg></span>';
+const ICO_ELEGIDA = '<span class="ico" title="Tiene una opción elegida" aria-label="Tiene una opción elegida"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m8 12 3 3 5-6"/></svg></span>';
 function render(){
   document.body.classList.toggle("pview",mode==="p");
   $("#mC").setAttribute("aria-pressed",mode==="c"); $("#mP").setAttribute("aria-pressed",mode==="p");
-  $("#h1").textContent = mode==="c"? (COMP?"Compañía "+COMP+" · consejero":"Semana FSY · consejero") : "Semana FSY · participante";
+  $("#h1").textContent = COMP? "Compañía "+COMP : "Elige tu compañía";
   ["#legend","#prog","#ctools"].forEach(s=>$(s).hidden = mode==="p");
   if(mode==="p"){ $("#days").innerHTML = DAYS.map(d=>`<button role="tab" aria-selected="${d.key===cur}" data-day="${d.key}"><b>${d.name}</b><small>${d.dow}</small></button>`).join(""); renderP(); return; }
   $("#days").innerHTML = DAYS.map(d=>`<button role="tab" aria-selected="${d.key===cur}" data-day="${d.key}"><b>${d.name}</b><small>${d.dow}</small></button>`).join("");
@@ -1365,7 +1379,8 @@ function render(){
     const ch = (S.choices[a.id]||[]).length, cls=[a.kind,S.done[a.id]?"done":"",S.notes[a.id]?"has-note":""].join(" ");
     const fl = a.fields? a.fields.items.filter(i=>(S.fields[i.id]||"").trim()).length : 0;
     const sub = [a.d, a.opts? (ch? ch+" elegida(s)" : REQ[a.id]? "falta elegir (obligatorio)" : "opcional") : "", a.fields? fl+" de "+a.fields.items.length+" asignados" : ""].filter(Boolean).join(" · ");
-    return `<li><button class="row ${cls}" data-id="${a.id}"><span class="time">${esc(a.t)}<small>${esc(a.d||"")}</small></span><span><span class="ttl">${esc(a.title)}${a.ia?" "+IA:""}</span><br><span class="sub">${esc(sub)}</span></span><span class="tag">${lbl[a.kind]}</span></button></li>`;
+    const ico = (S.notes[a.id]&&String(S.notes[a.id]).trim()? ICO_NOTA : "") + (ch? ICO_ELEGIDA : "");
+    return `<li><button class="row ${cls}" data-id="${a.id}"><span class="time">${esc(a.t)}<small>${esc(a.d||"")}</small></span><span><span class="ttl">${esc(a.title)}${a.ia?" "+IA:""}${ico}</span><br><span class="sub">${esc(sub)}</span></span><span class="tag">${lbl[a.kind]}</span></button></li>`;
   }).join("");
   marcarAhora();
 }
@@ -1559,7 +1574,7 @@ const CONSEJEROS = SES.horario==="centro" ? CONSEJEROS_CENTRO : CONSEJEROS_ESTE;
 function mostrarConsejeros(){ const n=MI_CIA, c=CONSEJEROS[n], el=$("#cons"); if(!el) return;
   const ca = SES.horario==="centro" && n<=SES.cias ? (CA_CENTRO.find(x=>n>=x[0]&&n<=x[1])||[])[2] : "";
   const t = [c? "Consejeros: "+c[0]+" y "+c[1] : "", ca? "CA: "+ca : ""].filter(Boolean).join(" · ");
-  if(n && t){ el.textContent="Compañía "+n+" · "+t; el.hidden=false; } else el.hidden=true; }
+  if(n && t){ el.textContent=t; el.hidden=false; } else el.hidden=true; }
 
 /* ---------- Directorio: teléfonos de consejeros, coordinadores y consejero auxiliar por grupo de 6 compañías ----------
    Se guarda en la hoja (tools/directorio.gs). Cualquiera puede editar hasta que el administrador lo fija. */
@@ -1637,10 +1652,18 @@ $("#bGen").addEventListener("click",()=>panel("Notas generales",`<textarea id="g
 $("#bData").addEventListener("click",()=>panel("Exportar / importar datos",`<textarea id="json" style="min-height:220px;font-family:monospace;font-size:14px">${esc(JSON.stringify(S,null,2))}</textarea><p id="jerr" class="sub" style="color:var(--coral)"></p><div class="tools" style="margin-top:8px"><button class="btn pri" id="copyJ">Copiar JSON</button><button class="btn" id="loadJ">Importar lo pegado</button></div>`));
 
 connect().finally(syncStart);
-[...$("#comp").options].forEach(o=>{ if(+o.value>SES.cias) o.remove(); });
+[...$("#comp").options].forEach(o=>{ if(+o.value>SES.cias && o.value!=="99") o.remove(); });
 $("#comp").value = COMP||"";
 $("#comp").addEventListener("change",e=>{ try{ localStorage.setItem("fsy-general-company"+SES.suf,e.target.value); sessionStorage.setItem("fsy-dia",cur); }catch(_){} location.reload(); });
 if(!COMP && SY.url) status("Elige tu compañía arriba para sincronizar con la hoja.");
+/* Botón flotante: va al día de hoy y a la actividad de ahora (la última que ya empezó; si ninguna, la primera del día) y la resalta un momento. */
+$("#bAhora").addEventListener("click",()=>{
+  const hk=hoyKey(); if(cur!==hk){ cur=hk; render(); }
+  const tb=document.querySelector(`[data-day="${hk}"]`); if(tb) tb.scrollIntoView({inline:"center",block:"nearest"});
+  const f=document.querySelector("#list .row.now")||document.querySelector("#list .row"); if(!f) return;
+  f.scrollIntoView({behavior:"smooth",block:"center"});
+  f.classList.remove("foco"); void f.offsetWidth; f.classList.add("foco"); setTimeout(()=>f.classList.remove("foco"),2300);
+});
 requestAnimationFrame(()=>marcarAhora(true));
 setInterval(()=>marcarAhora(false),60000);
 
