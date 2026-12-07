@@ -28,8 +28,9 @@ header{background:var(--deep);color:#fff;padding:clamp(22px,4vw,44px) max(5vw,16
 .bar{position:sticky;top:0;z-index:5;background:var(--deep);padding:10px max(5vw,16px) 0;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;box-shadow:0 6px 14px rgba(0,0,0,.18)}
 .bar .days{flex:1 1 360px}
 .bar .mode{margin-bottom:10px}
-.comp{display:flex;gap:8px;align-items:center;margin-bottom:10px;color:#dfe8f7;font-weight:700}
-.comp select{min-height:44px;border:0;border-radius:10px;padding:6px 10px;font:700 16px "Source Sans 3",sans-serif;background:#fff;color:#1d3a6b}
+.comp{display:flex;gap:clamp(4px,1.6vw,8px);align-items:center;margin-bottom:10px;color:#dfe8f7;font-weight:700;font-size:clamp(13px,3.7vw,16px);flex:0 1 auto;min-width:0}
+.fila .comp{margin-bottom:0}
+.comp select{min-height:clamp(36px,10vw,44px);border:0;border-radius:10px;padding:clamp(4px,1vw,6px) clamp(4px,1.8vw,10px);font:700 clamp(13px,3.8vw,16px) "Source Sans 3",sans-serif;background:#fff;color:#1d3a6b;min-width:0}
 header h1{font-size:clamp(28px,5vw,46px);font-weight:800}
 header p{margin:6px 0 18px;color:#c9d6ec;max-width:62ch}
 .hrow{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:18px}
@@ -37,6 +38,11 @@ header p{margin:6px 0 18px;color:#c9d6ec;max-width:62ch}
 .mode{display:flex;background:rgba(255,255,255,.12);border-radius:12px;padding:4px}
 .mode button{border:0;background:none;color:#dfe8f7;border-radius:9px;padding:8px 16px;min-height:44px;font-weight:700}
 .mode button[aria-pressed=true]{background:#fff;color:#1d3a6b}
+/* Compañía y Consejero/Participante en una sola fila: tamaño actual como máximo, más pequeño en pantallas angostas. */
+.fila{display:flex;flex-wrap:nowrap;align-items:center;gap:clamp(6px,2.4vw,16px);margin-bottom:10px;max-width:100%;min-width:0}
+.bar .fila .mode{margin-bottom:0}
+.fila .mode{flex:0 1 auto;min-width:0;padding:clamp(3px,.8vw,4px)}
+.fila .mode button{padding:clamp(6px,1.6vw,8px) clamp(8px,3.2vw,16px);min-height:clamp(36px,10vw,44px);font-size:clamp(13px,3.7vw,16px);white-space:nowrap}
 .part .tag{background:light-dark(#e3ecf8,#22365a);color:var(--ink)}
 .pview .row:hover{background:light-dark(#eef3fa,#182a47)}
 .lnk{margin-top:14px;width:100%;border:1px solid var(--deep);background:none;color:inherit;border-radius:12px;padding:12px;min-height:48px;font-weight:700}
@@ -168,10 +174,10 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 </style>
 </head>
 <body>
-<header><small class="ver" id="ver">v1.030</small><h1 id="h1">Elige tu compañía</h1><p class="cons" id="cons" hidden></p></header>
+<header><small class="ver" id="ver">v1.031</small><h1 id="h1">Elige tu compañía</h1><p class="cons" id="cons" hidden></p></header>
 <div class="bar">
-  <label class="comp">Compañía <select id="comp" aria-label="Tu compañía"><option value="">Elige</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option><option value="99">99 (pruebas)</option></select></label>
-  <div class="mode" role="group" aria-label="Vista"><button id="mC" aria-pressed="true">Consejero</button><button id="mP" aria-pressed="false">Participante</button></div>
+  <div class="fila"><label class="comp">Compañía <select id="comp" aria-label="Tu compañía"><option value="">Elige</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option><option value="99">99 prueba</option></select></label>
+  <div class="mode" role="group" aria-label="Vista"><button id="mC" aria-pressed="true">Consejero</button><button id="mP" aria-pressed="false">Participante</button></div></div>
   <nav class="days" id="days" role="tablist" aria-label="Días"></nav>
 </div>
 <!-- CELEBRACION:INICIO -->
@@ -191,7 +197,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
     <button class="btn pri" id="bSum" hidden>Ver mi plan completo</button>
     <button class="btn pri" id="bCal" hidden>Agregar a mi calendario</button>
     <button class="btn" id="bRec">Recursos para líderes</button>
-    <button class="btn" id="bAlert">Activar alertas</button>
+    <button class="btn" id="bAlert">Activar alertas (Experimental)</button>
     <button class="btn" id="bGen">Notas generales</button>
     <button class="btn" id="bData" hidden>Exportar / importar datos</button>
     <button class="btn" id="bSync" hidden>Sincronizar</button>
@@ -1740,7 +1746,7 @@ $("#bCal").addEventListener("click",async ()=>{
 $("#modal").addEventListener("click",async e=>{ const b=e.target.closest("[data-copy]"); if(!b) return; const t=b.dataset.copy, m=$("#cpMsg");
   try{ await navigator.clipboard.writeText(t); if(m) m.textContent="Copiado."; }catch(_){ if(m) m.textContent=t; } });
 
-/* ---------- Alertas: 5 minutos antes y al empezar cada actividad ----------
+/* ---------- Alertas (experimental): solo 5 minutos antes de que TERMINE cada actividad ----------
    Funcionan mientras la app está abierta o en segundo plano reciente. Con la app cerrada,
    Android y iPhone pueden retrasarlas o no mostrarlas (no hay servidor de notificaciones). */
 const ALK = "fsy-alertas";
@@ -1759,16 +1765,18 @@ function programarAlertas(){
     const day = DAYS.find(d=>d.key===hoyKey(off)); if(!day) return;
     const acts = day.acts.map(a=>({a,m:toMin(a.t)})).filter(x=>x.m!==null);
     acts.forEach(x=>{
-      const sig = acts.find(y=>y.m>x.m), ini = base + off*864e5 + x.m*6e4;
+      const sig = acts.find(y=>y.m>x.m);
+      /* Fin: hora de "luces", si no la duración ("1 h 20 min"), si no el inicio de la siguiente. */
+      const luces = /luces (d{1,2}:d{2}s*[ap]m)/.exec(x.a.d||""), h=/(d+)s*h/.exec(x.a.d||""), mi=/(d+)s*min/.exec(x.a.d||"");
+      const fin = luces ? toMin(luces[1]) : (h||mi) ? x.m+(h?+h[1]*60:0)+(mi?+mi[1]:0) : sig ? sig.m : null;
+      if(fin===null || fin-x.m<=5) return;
+      const cuando = base + off*864e5 + (fin-5)*6e4, ms = cuando-Date.now(); if(ms<0 || ms>36*36e5) return;
       const desp = sig ? " · Después: "+sig.a.title+" ("+sig.a.t+")" : "";
-      [[ini-5*6e4,"En 5 min: "+x.a.title],[ini,"Ahora: "+x.a.title]].forEach(([cuando,tit])=>{
-        const ms = cuando-Date.now(); if(ms<0 || ms>36*36e5) return;
-        alertas.push(setTimeout(()=>avisar(tit, x.a.t+desp), ms));
-      });
+      alertas.push(setTimeout(()=>avisar("Termina en 5 min: "+x.a.title, "Termina a las "+(n=>((n/60|0)%12||12)+":"+String(n%60).padStart(2,"0")+(n>=720&&n<1440?" pm":" am"))(fin)+desp), ms));
     });
   });
 }
-function botonAlertas(){ const b=$("#bAlert"); if(b) b.textContent = alertOn() && "Notification" in window && Notification.permission==="granted" ? "Alertas activadas ✓" : "Activar alertas"; }
+function botonAlertas(){ const b=$("#bAlert"); if(b) b.textContent = alertOn() && "Notification" in window && Notification.permission==="granted" ? "Alertas activadas ✓ (Experimental)" : "Activar alertas (Experimental)"; }
 $("#bAlert").addEventListener("click", async ()=>{
   if(!("Notification" in window)){
     panel("Alertas", "<p>Este navegador no permite notificaciones.</p><p><b>iPhone:</b> abre la página en Safari, toca <b>Compartir → Agregar a inicio</b> y abre la app desde ese ícono (iOS 16.4 o más nuevo). Luego vuelve a tocar “Activar alertas”.</p>"); return; }
@@ -1777,7 +1785,7 @@ $("#bAlert").addEventListener("click", async ()=>{
   if(p!=="granted"){ panel("Alertas", "<p>No se dio permiso para notificaciones. Actívalo en los ajustes del navegador para este sitio y vuelve a intentarlo.</p>"); botonAlertas(); return; }
   try{ localStorage.setItem(ALK,"1"); }catch(e){}
   programarAlertas(); botonAlertas();
-  avisar("Alertas activadas", "Te avisaré 5 minutos antes y al empezar cada actividad, con la que sigue.");
+  avisar("Alertas activadas", "Te avisaré 5 minutos antes de que termine cada actividad, con la que sigue.");
   status("Alertas activadas. Mantén la app abierta o en segundo plano para recibirlas.");
 });
 botonAlertas(); programarAlertas();
