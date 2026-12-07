@@ -159,7 +159,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 </style>
 </head>
 <body>
-<header><small class="ver" id="ver">v1.028</small><h1 id="h1">Mi semana FSY · consejero</h1><p class="cons" id="cons" hidden></p></header>
+<header><small class="ver" id="ver">v1.029</small><h1 id="h1">Mi semana FSY · consejero</h1><p class="cons" id="cons" hidden></p></header>
 <div class="bar">
   <label class="comp">Compañía <select id="comp" aria-label="Tu compañía"><option value="">Elige</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option></select></label>
   <div class="mode" role="group" aria-label="Vista"><button id="mC" aria-pressed="true">Consejero</button><button id="mP" aria-pressed="false">Participante</button></div>
@@ -181,7 +181,6 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
   <div class="tools" id="ctools">
     <button class="btn pri" id="bSum" hidden>Ver mi plan completo</button>
     <button class="btn pri" id="bCal">Agregar a mi calendario</button>
-    <button class="btn" id="bMapa">Mapa del colegio</button>
     <button class="btn" id="bRec">Recursos para líderes</button>
     <button class="btn" id="bAlert">Activar alertas</button>
     <button class="btn" id="bGen">Notas generales</button>
@@ -1042,8 +1041,75 @@ const MMAP = {"d0-rooms":"L_rooms","d0-tour":"L_tour","d0-orient":"L_orientc","d
 const MHOR = {"l":{"d0":"pág. 29","d1":"págs. 41–42","d2":"págs. 83–84","d3":"págs. 104–105","d4":"págs. 121–122","d5":"págs. 129–130"},"p":{"d3":"pág. 48","d4":"pág. 65","d5":"pág. 99"}};
 /* MANUAL:FIN */
 
+/* ---------- Sesiones (una por semana) ----------
+   Cada sesión tiene su horario y guarda sus notas, elecciones y casillas aparte (en el teléfono y en la hoja).
+   SPS Este usa las claves de siempre (sin prefijo) y quedan como archivo; Centro y Oeste llevan prefijo.
+   Cambia sola el domingo. ?sesion=este|centro|oeste abre otra sesión (para consultar o recuperar sus notas).
+   horario: qué horario usa (Oeste usa el de Centro hasta tener el suyo). cias: cuántas compañías tiene. */
+const SESIONES = [
+ {id:"este",  nombre:"SPS Este",   desde:new Date(2026,10,29), ns:"",        horario:"este",   cias:36},
+ {id:"centro",nombre:"SPS Centro", desde:new Date(2026,11,6),  ns:"centro/", horario:"centro", cias:32},
+ {id:"oeste", nombre:"SPS Oeste",  desde:new Date(2026,11,13), ns:"oeste/",  horario:"centro", cias:32}];
+const SES = (()=>{ const q=(new URLSearchParams(location.search).get("sesion")||"").toLowerCase();
+  return SESIONES.find(x=>x.id===q) || [...SESIONES].reverse().find(x=>x.desde<=new Date()) || SESIONES[0]; })();
+SES.suf = SES.ns ? "-"+SES.id : "";
+const INICIO = SES.desde;
+
+/* ---------- Horario de SPS Centro (HORARIO_OFICIAL_FSYSPSCENTRO2026.pdf) ----------
+   Se aplica sobre el de SPS Este: cambia horas, quita y agrega actividades, y quita lo que solo era de Este
+   (salones por compañía, coordinadores, temas de fiesta, visitas al templo). */
+if(SES.horario==="centro"){
+  const SRC = "**Horario de la sesión SPS Centro.**";
+  const aseo = (id,t,d,title,l) => ({id,t,d,title,kind:"gen",ses:true,what:[SRC+" "+l,"En el Tiempo para meditar el consejero no se baña (manual de líderes, pág. 74)."]});
+  const CAMBIOS = {
+   "d0-rooms":{t:"1:45 pm",d:"30 min"}, "d0-tour":{t:"2:25 pm"}, "d0-orient":{t:"3:30 pm"}, "d0-group":{t:"4:00 pm"},
+   "d0-devo":{t:"4:45 pm",title:"Devocional del matrimonio director de sesión"}, "d0-dinner":{t:"5:55 pm",d:"55 min"},
+   "d0-plan":{t:"8:00 pm"}, "d0-name":{t:"8:00 pm"},
+   "d1-reg":{mas:["**Llegada por estaca:** San Pedro Sula 8:00 · Fesitranh 8:30 · El Carmen 9:00 · Satélite 9:30 · Choloma 10:00 · El Progreso 10:30 am."]},
+   "p1-arr":{mas:["**Llegada por estaca:** San Pedro Sula 8:00 · Fesitranh 8:30 · El Carmen 9:00 · Satélite 9:30 · Choloma 10:00 · El Progreso 10:30 am."]},
+   "d2-live":{t:"10:10 am"}, "p2-live":{t:"10:10 am"}, "d2-love":{t:"11:05 am"}, "p2-love":{t:"11:05 am"},
+   "d3-meet":{t:"5:00 am"},
+   "d4-rev":{t:"3:55 pm",d:"15 min",cambia:[/Según el horario de la sesión es a las 3:50 pm, antes de la comida\./,"Según el horario de la sesión es a las 3:55 pm, antes del tiempo libre."]},
+   "p4-rev":{t:"3:55 pm",d:"15 min"},
+   "d4-rr":{t:"9:20 pm",title:"Reflexiona y repasa / Noche de compromisos"}, "p4-rr":{t:"9:20 pm",title:"Reflexiona y repasa / Noche de compromisos"},
+   "d4-medit":{t:"9:50 pm",d:"30 min"}, "p4-med":{t:"9:50 pm",d:"30 min"},
+   "d4-lights":{t:"10:20 pm",d:"luces 11:00 pm"}, "p4-l":{t:"10:20 pm"},
+   "d5-photo":{quita:/^\*\*Tu compañía/,antes:[SRC+" Foto por compañía de 4:30 a 5:30 pm en la entrada. Pregunta a tu coordinador auxiliar el turno de tu compañía."]},
+   "p5-photo":{what:["Foto con toda la compañía y su estandarte, entre 4:30 y 5:30 pm (en la entrada)."]},
+   "d5-lights":{t:"10:30 pm",d:"luces 11:00 pm"}, "p5-l":{t:"10:30 pm"}};
+  const QUITAR = /^(d1-wake|d2-wake|d3-wake|d4-wake|d5-wake|d3-class|d3-rehe|p3-class|p3-rehe|d4-dinner|p4-dinner|d4-snack|p4-snack|d5-temple|d\d-temple\d?)$/;
+  const NUEVAS = {
+   d0:[{id:"d0-pp",t:"7:00 pm",d:"60 min",title:"Devocional de la Primera Presidencia",kind:"support",ses:true,what:[SRC+" En las carpas, con toda la sesión.","Siéntate con los demás consejeros y toma notas."]}],
+   d1:[aseo("d1-aseo","5:00 am","60 min","Aseo personal","Aseo personal de 5:00 a 6:00 am (todos).")],
+   d2:[aseo("d2-aseo","4:00 am","50 min","Aseo personal para líderes","Aseo personal para líderes de 4:00 a 4:50 am (duchas).")],
+   d3:[aseo("d3-aseo","4:00 am","50 min","Aseo personal para líderes","Aseo personal para líderes de 4:00 a 4:50 am."),
+       {id:"d3-doctrina",t:"2:10 pm",d:"2 h",title:"Actividad: Dominio de la Doctrina",kind:"support",ses:true,what:[SRC+" La dirigen los coordinadores auxiliares en el área verde.","Acompaña a tu compañía todo el tiempo y ayúdalos a participar."]}],
+   d4:[aseo("d4-aseo","4:00 am","50 min","Aseo personal para líderes","Aseo personal para líderes de 4:00 a 4:50 am."),
+       {id:"d4-libre",t:"4:10 pm",d:"80 min",title:"Tiempo libre o juegos / merienda",kind:"support",ses:true,what:[SRC+" En el punto de reunión de la compañía.","Los participantes del coro meriendan primero y pasan al salón a prepararse.","Quédate con tu compañía."]}],
+   d5:[aseo("d5-aseo","4:00 am","50 min","Aseo personal para líderes","Aseo personal para líderes de 4:00 a 4:50 am.")],
+   p3:[{id:"p3-doctrina",t:"2:10 pm",d:"2 h",title:"Actividad: Dominio de la Doctrina",link:"d3-doctrina",expect:["Actividad con los coordinadores auxiliares en el área verde, con su compañía."]}],
+   p4:[{id:"p4-libre",t:"4:10 pm",d:"80 min",title:"Tiempo libre o juegos / merienda",link:"d4-libre",expect:["Con su compañía en el punto de reunión. Los del coro meriendan primero y pasan al salón a prepararse."]}]};
+  /* Lo que solo era de SPS Este: salones por compañía, coordinadores con nombre, temas de fiesta, autoridad visitante. */
+  const limpiar = l => typeof l!=="string" ? l : l.replace(/Tema: \*\*(Vaqueros|Navidad)\*\*\.\s*/,"").replace(/\s*Coordinan [^.]*\./,"");
+  const fuera = l => typeof l==="string" && (/^\*\*(Tu compañía \(|Lugar por compañía|Salón por compañía|Turnos:)/.test(l) || /^Autoridad visitante/.test(l) || !limpiar(l).trim());
+  const ajustar = a => { const c=CAMBIOS[a.id]||{}; const b={...a};
+    ["what","expect","prep"].forEach(k=>{ if(!b[k]) return; let w=b[k];
+      if(c.quita) w=w.filter(l=>!c.quita.test(l));
+      w=w.filter(l=>!fuera(l)).map(limpiar);
+      if(c.cambia) w=w.map(l=>typeof l==="string"? l.replace(c.cambia[0],c.cambia[1]) : l);
+      b[k]=w; });
+    if(c.what) b[b.expect?"expect":"what"]=c.what;
+    if(c.antes) b.what=c.antes.concat(b.what||[]);
+    if(c.mas) b[b.expect?"expect":"what"]=(b[b.expect?"expect":"what"]||[]).concat(c.mas);
+    ["t","d","title"].forEach(k=>{ if(c[k]) b[k]=c[k]; });
+    return b; };
+  DAYS.concat(PDAYS).forEach(day=>{
+    const pk = (PDAYS.includes(day)?"p":"d")+day.key.slice(1);
+    day.acts = day.acts.filter(a=>!QUITAR.test(a.id)).map(ajustar).concat(NUEVAS[pk]||[]); });
+}
+
 /* ---------- Compañía elegida (versión general) ---------- */
-const COMP = (()=>{ try{ const n=+localStorage.getItem("fsy-general-company"); return n>=1&&n<=36? n : 0; }catch(e){ return 0; } })();
+const COMP = (()=>{ try{ const n=+localStorage.getItem("fsy-general-company"+SES.suf); return n>=1&&n<=SES.cias? n : 0; }catch(e){ return 0; } })();
 const TEMPLO = {"d1-temple":[["7:30 pm","8:30 pm",[1,19]],["8:30 pm","9:30 pm",[2,20]],["9:30 pm","10:30 pm",[3,21]]],
  "d2-temple":[["6:00 am","7:00 am",[4,22]],["7:00 am","8:00 am",[5,23]],["8:00 am","9:00 am",[6,24]]],
  "d2-temple2":[["8:30 pm","9:30 pm",[7,25]],["9:30 pm","10:30 pm",[8,26]]],
@@ -1071,7 +1137,6 @@ if(COMP){
 /* ---------- Día y hora actuales ----------
    La sesión empieza el domingo 29 de noviembre de 2026 (Día 0). Al abrir la app se muestra el día de hoy
    y se resalta la actividad que está ocurriendo ahora; se actualiza cada minuto. */
-const INICIO = new Date(2026,10,29);
 const toMin = t => { const m=/(\d{1,2}):(\d{2})\s*(am|pm)/i.exec(t||""); if(!m) return null; let x=(+m[1])%12; if(m[3].toLowerCase()==="pm") x+=12; return x*60+(+m[2]); };
 /* Cada semana se reinicia: domingo = Día 0 … sábado = Día 6 (INICIO solo lo usan los calendarios del teléfono). */
 function hoyKey(off){ return "d"+((new Date().getDay()+(off||0))%7); }
@@ -1091,7 +1156,7 @@ function marcarAhora(scroll){
 
 /* ---------- Traslados y transiciones (Horario oficial FSY 2026, hoja de cálculo de la sesión) ----------
    Se agregan a cada día y se ordena todo por hora. [hora, duración, título, nota opcional] */
-const TRASLADOS = {
+const TRASLADOS_ESTE = {
  d0:[["1:30 pm","30 min","Traslado al salón general"],["3:00 pm","10 min","Traslado al punto de reunión"],["4:00 pm","10 min","Traslado al salón general"],
      ["5:25 pm","10 min","Traslado al comedor"],["6:50 pm","10 min","Traslado al salón general"],["8:50 pm","10 min","Traslado a las áreas de dormir"]],
  d1:[["7:00 am","10 min","Traslado a la reunión matutina"],["7:50 am","10 min","Traslado a recibir a los participantes"],["11:15 am","15 min","Traslado al comedor"],
@@ -1109,6 +1174,23 @@ const TRASLADOS = {
  d5:[["7:45 am","10 min","Traslado al Estudio del Evangelio"],["9:15 am","15 min","Traslado al devocional matutino"],["10:20 am","20 min","Traslado a la actividad de la guía Para la Fortaleza de la Juventud"],
      ["11:40 am","15 min","Traslado al comedor"],["1:15 pm","15 min","Traslado al Espectáculo de Variedades"],["8:50 pm","10 min","Llamado a la reverencia"],
      ["9:30 pm","10 min","División por compañías"],["10:10 pm","20 min","Traslado al área de dormitorios"]]};
+/* SPS Centro (HORARIO_OFICIAL_FSYSPSCENTRO2026.pdf) */
+const TRASLADOS_CENTRO = {
+ d0:[["1:30 pm","15 min","Traslado al salón general"],["2:15 pm","10 min","Traslado al punto de reunión"],["3:15 pm","15 min","Traslado al salón general"],
+     ["5:45 pm","10 min","Traslado al comedor"],["6:50 pm","10 min","Traslado al salón general"]],
+ d1:TRASLADOS_ESTE.d1,
+ d2:[["7:45 am","10 min","Traslado al punto de reunión de compañía"],["8:50 am","10 min","Traslado al devocional matutino"],["10:00 am","10 min","Tiempo de estirarse y prepararse para la siguiente actividad"],
+     ["11:50 am","10 min","Traslado al comedor"],["1:20 pm","10 min","Traslado a clase"],["3:00 pm","15 min","Traslado a la preparación del estandarte y versos cantados"],
+     ["4:15 pm","15 min","Traslado a clases de baile / ensayos"],["5:15 pm","15 min","Traslado al comedor"],["6:50 pm","10 min","Traslado a la fiesta"],["8:15 pm","15 min","Traslado al área de dormitorios"]],
+ d3:[["7:45 am","15 min","Traslado al Estudio del Evangelio"],["8:50 am","10 min","Traslado al devocional matutino"],["10:00 am","20 min","Distribución para la actividad deportiva"],
+     ["2:00 pm","10 min","Traslado a Dominio de la Doctrina"],["4:10 pm","15 min","Traslado a estandartes y versos cantados"],
+     ["6:10 pm","15 min","Traslado a la cena y karaoke"],["7:45 pm","10 min","Traslado al área de dormitorios"]],
+ d4:[["7:45 am","15 min","Traslado al Estudio del Evangelio"],["8:50 am","10 min","Traslado al devocional matutino"],["10:00 am","10 min","Transición a la actividad de Hombres y Mujeres Jóvenes"],
+     ["11:40 am","20 min","Encuentro de compañía y traslado al comedor"],["1:20 pm","10 min","Traslado a clase"],["2:30 pm","10 min","Traslado a la siguiente clase"],
+     ["3:40 pm","15 min","Tiempo de estirarse"],["5:30 pm","30 min","Traslado al programa musical"],["7:30 pm","30 min","Merienda 2 y traslado a la reunión de testimonios"],
+     ["9:00 pm","20 min","Traslado al área de dormitorios"]],
+ d5:TRASLADOS_ESTE.d5};
+const TRASLADOS = SES.horario==="centro" ? TRASLADOS_CENTRO : TRASLADOS_ESTE;
 const ordenarDia = acts => acts.map((a,i)=>({a,i,m:toMin(a.t)??-1})).sort((x,y)=>x.m-y.m||x.i-y.i).map(x=>x.a);
 for(const [k,lista] of Object.entries(TRASLADOS)){
   const nuevo = (i,[t,d,title,nota]) => ({id:k+"-tr"+(i+1),t,d,title,tr:true});
@@ -1119,20 +1201,6 @@ for(const [k,lista] of Object.entries(TRASLADOS)){
 }
 
 /* ---------- Estado y base de datos ---------- */
-/* ---------- Sesiones (una por semana) ----------
-   Cada sesión guarda sus notas, elecciones y casillas aparte (en el teléfono y en la hoja).
-   SPS Este usa las claves de siempre (sin prefijo) y quedan como archivo; Centro y Oeste llevan prefijo.
-   Cambia sola el domingo. ?sesion=este|centro|oeste abre otra sesión (para consultar o recuperar sus notas). */
-const SESIONES = [
- {id:"este",  nombre:"SPS Este",   desde:new Date(2026,10,29), ns:""},
- {id:"centro",nombre:"SPS Centro", desde:new Date(2026,11,6),  ns:"centro/"},
- {id:"oeste", nombre:"SPS Oeste",  desde:new Date(2026,11,13), ns:"oeste/"}];
-const SES = (()=>{ const q=(new URLSearchParams(location.search).get("sesion")||"").toLowerCase();
-  return SESIONES.find(x=>x.id===q) || [...SESIONES].reverse().find(x=>x.desde<=new Date()) || SESIONES[0]; })();
-SES.suf = SES.ns ? "-"+SES.id : "";
-/* Lo escrito con las claves viejas desde que empezó Centro (6 dic) se pasa a Centro. */
-const LEGADO_DESDE = SES.id==="centro" ? SES.desde.getTime() : 0;
-const NS_OTRAS = SESIONES.map(x=>x.ns).filter(n=>n && n!==SES.ns);
 { const v=document.getElementById("ver"); if(v) v.textContent+=" · "+SES.nombre; }
 
 const KEY = "fsy-general-v1-c"+COMP + SES.suf;
@@ -1342,11 +1410,11 @@ function tabs(first,second){
   return `<div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="g">${first}</button><button role="tab" aria-selected="false" data-tab="m">${second}</button></div>`;
 }
 /* Actividades que vienen del horario de la sesión (carpeta FSY Este 2026) y no del manual. */
-const SOLO_SESION = /-wake$|-temple|-tr\d+$|^d4-snack$|^p4-snack$|^d6-|^p6-/;
+const SOLO_SESION = /-wake$|-aseo$|^[dp]0-pp$|^[dp]3-doctrina$|^[dp]4-libre$|-temple|-tr\d+$|^d4-snack$|^p4-snack$|^d6-|^p6-/;
 function manualHTML(id){
   const s=MSEC[MMAP[id]];
   if(/-wake$/.test(id)) return `<p class="src">Sugerencia de la IA: ni el manual ni el horario de la sesión dan hora para levantarse. El manual solo dice que el consejero no se baña en el Tiempo para meditar (manual de líderes, pág. 74) y que los coordinadores auxiliares reparten las duchas (pág. 85).</p>`;
-  if(!s && SOLO_SESION.test(id)) return `<p class="src">Esta actividad viene del horario de la sesión FSY Este 2026; no está en el manual.</p>`;
+  if(!s && SOLO_SESION.test(id)) return `<p class="src">Esta actividad viene del horario de la sesión ${SES.nombre}; no está en el manual.</p>`;
   const d0 = id==="d0-lights" ? `<div class="box"><b>Nota:</b> esta parte del manual aplica del Día 1 al Día 5. El Día 0 todavía no hay jóvenes.</div>` : "";
   if(s && d0) return d0+`<p class="src">Texto original del Manual para líderes${s.pg?" · "+esc(s.pg):""}</p><div class="mtext">${fmt(s.t)}</div>`;
   if(!s){ const p=id[0]==="p", h=(MHOR[p?"p":"l"]||{})["d"+id[1]];
@@ -1454,7 +1522,7 @@ const RECURSOS = [
  ["Manual para el participante","PDF · 17 MB","https://umanzorc.github.io/FSY/Manuals/1794400896917_MANUAL%20FSY%202026%20Participantes_FSY_1.pdf"],
  ["Line Dance","Carpeta de Google Drive","https://drive.google.com/drive/folders/1laLlHOSz9A4RH6J5AQCh9Km8X5IQmiC5"]];
 /* ---------- Consejeros por compañía (carpeta FSY Este 2026, “Compañerismo de consejeros”) ---------- */
-const CONSEJEROS = {
+const CONSEJEROS_ESTE = {
  1:["Kenyn Alejandro Guzman Alvarado","Sofia Elizabeth Ferrera Aguilar"],2:["Jessuar Adonis Guerrero Zelaya","Yosselin Marizeth Fuentes Dominguez"],
  3:["Wilson Adalberto Abrego Sorto","Laura Elena Rivera Vallecio"],4:["Ulises Daniel Garcia Medina","Valerie Lloveth Roque Torres"],
  5:["Angelo Jesus Lozano Fonseca","Bryana Alessandra Lopez Romero"],6:["Ian Patrick Steer Montoya","Elisa Maria Duarte Jordan"],
@@ -1473,8 +1541,25 @@ const CONSEJEROS = {
  31:["Marco Antonio Aguilar Vallecillo","Marjorie Nohemy Vegas Hernandez"],32:["Dani Josue Elvir","Victoria Alejandra Antunez Rivera"],
  33:["Issac Jafet Brizuela Sandoval","Daniela Alejandra Moran Arias"],34:["Elton Joel Danos Stichel","Jenny Alejandra Funez Gomez"],
  35:["Eddy Israel Turcios Amador","Gennesis Xiomara Flores Alonso"],36:["Carlos Andres Umanzor Irias","Alma Gabriela Barahona Santos"]};
+/* SPS Centro (“Compañerismos FSY Centro SPS2026”). Las compañías 31 y 32 aún no tienen consejeros. */
+const CONSEJEROS_CENTRO = {
+ 1:["Kessler Lagos","Briana Rivera"],2:["Jean Carlo Zuniga","Nathalia Dominguez"],3:["Mahonri Flores","Dayana Hernandez"],4:["Kristyan Toledo","Andrea Zuniga"],
+ 5:["Moroni Rapalo","Elibeth Ramos"],6:["Joselt Discua","Aglae Butto"],7:["David Thomas","Emmily Villanueva"],8:["Yankel Galeano","Angela Alvarado"],
+ 9:["Greldin Sarmiento","Laura Muñoz"],10:["Josue Ramirez","Gabriela Ramos"],11:["Keneth Mencia","Elizabeth Fiallos"],12:["Nixon Izaguirre","Alejandra Nuñez"],
+ 13:["Jose Roberto Aguilar","Nancy Caceres"],14:["Anthony Rivera","Blanca Fernadez"],15:["Marvin Jimenez","Nohelia Quiroz"],16:["German Carias","Ana Valeria"],
+ 17:["Jose Sosa","Ruby Duarte"],18:["Kevin Aguilar","Marbelynn Ponce"],19:["Ian Sosa","Laura Sofia"],20:["Kenneth Pellecer","Ilsa Tejeda"],
+ 21:["Ricardo Gutierrez","Maykelin Oro"],22:["Erlin Ramos","Celeste Romero"],23:["Jonathan Gomez","Alexandra Aguilar"],24:["Angelo Jesus Andino","Idania Nones"],
+ 25:["Jose Bartolo Amador","Hna. Turcios"],26:["Cristhorfer Velasquez","Greisy Galeas"],27:["Anthony Reyes","Nicolle Zuniga"],28:["Anwar Figueroa","Jennifer Diaz"],
+ 29:["Jenfer Gonzalez","Lindsey Turcio"],30:["Jonathan Gomez","Susan Medina"]};
+/* Coordinadores auxiliares (CA) de SPS Centro: [desde, hasta, nombres]. */
+const CA_CENTRO = [[1,4,"Alex Avila y Layla Pereira"],[5,8,"Ricardo Caballero y Sara Hernandez"],[9,12,"Fabiell Flores y Valeria Cruz"],
+ [13,16,"Mario Ponce y Zully Perez"],[17,20,"Gabriel Monzon y Claudia Rapalo"],[21,24,"Luis Garcia y Mercedes Medrano"],[25,28,"Joao Pereira y Jarellys Sanchez"],
+ [29,29,"Ricardo Caballero y Sara Hernandez"],[30,30,"Fabiell Flores y Valeria Cruz"],[31,31,"Joao Pereira y Jarellys Sanchez"],[32,32,"Luis Garcia y Mercedes Medrano"]];
+const CONSEJEROS = SES.horario==="centro" ? CONSEJEROS_CENTRO : CONSEJEROS_ESTE;
 function mostrarConsejeros(){ const n=MI_CIA, c=CONSEJEROS[n], el=$("#cons"); if(!el) return;
-  if(c){ el.textContent="Compañía "+n+" · Consejeros: "+c[0]+" y "+c[1]; el.hidden=false; } else el.hidden=true; }
+  const ca = SES.horario==="centro" && n<=SES.cias ? (CA_CENTRO.find(x=>n>=x[0]&&n<=x[1])||[])[2] : "";
+  const t = [c? "Consejeros: "+c[0]+" y "+c[1] : "", ca? "CA: "+ca : ""].filter(Boolean).join(" · ");
+  if(n && t){ el.textContent="Compañía "+n+" · "+t; el.hidden=false; } else el.hidden=true; }
 
 /* ---------- Directorio: teléfonos de consejeros, coordinadores y consejero auxiliar por grupo de 6 compañías ----------
    Se guarda en la hoja (tools/directorio.gs). Cualquiera puede editar hasta que el administrador lo fija. */
@@ -1522,10 +1607,12 @@ $("#modal").addEventListener("click",async e=>{
 
 $("#bRec").addEventListener("click",()=>panel("Recursos para líderes",
   RECURSOS.map(([t,d,u])=>`<a class="lnk" style="display:block;text-decoration:none;text-align:left" href="${u}" target="_blank" rel="noopener"><b>${esc(t)}</b><br><span class="sub">${esc(d)}</span></a>`).join("")
-  +`<button class="sbtn" id="dirAbrir" style="margin-top:12px">Directorio de consejeros</button>`
+  +`<button class="sbtn" id="mapaAbrir" style="margin-top:12px">Mapa del colegio</button>`
+  +(SES.horario==="este"?`<button class="sbtn" id="dirAbrir" style="margin-top:12px">Directorio de consejeros</button>`:"")
   +`<p class="sub">Los manuales se abren en el lector de PDF del teléfono; el del participante es pesado, ábrelo con buena señal.</p>`));
 /* Plano del colegio (de la carpeta de la sesión FSY Este 2026). */
-$("#bMapa").addEventListener("click",()=>panel("Mapa del colegio",`<a href="img/mapa.jpg" target="_blank" rel="noopener"><img src="img/mapa.jpg" alt="Plano del colegio: edificios 1 a 5, auditorio, cafetería, patio, canchas y estacionamientos" style="display:block;width:100%;height:auto;border-radius:12px;margin-top:14px;background:#fff"></a><p class="sub">Toca la imagen para abrirla en grande y hacer zoom.</p>`));
+const mapaPanel = ()=>panel("Mapa del colegio",`<a href="img/mapa.jpg" target="_blank" rel="noopener"><img src="img/mapa.jpg" alt="Plano del colegio: edificios 1 a 5, auditorio, cafetería, patio, canchas y estacionamientos" style="display:block;width:100%;height:auto;border-radius:12px;margin-top:14px;background:#fff"></a><p class="sub">Toca la imagen para abrirla en grande y hacer zoom.</p>`);
+$("#modal").addEventListener("click",e=>{ if(e.target.id==="mapaAbrir") mapaPanel(); });
 $("#bSync").addEventListener("click",syncPanel);
 $("#modal").addEventListener("click",async e=>{
   if(e.target.id==="sySave"){
@@ -1550,8 +1637,9 @@ $("#bGen").addEventListener("click",()=>panel("Notas generales",`<textarea id="g
 $("#bData").addEventListener("click",()=>panel("Exportar / importar datos",`<textarea id="json" style="min-height:220px;font-family:monospace;font-size:14px">${esc(JSON.stringify(S,null,2))}</textarea><p id="jerr" class="sub" style="color:var(--coral)"></p><div class="tools" style="margin-top:8px"><button class="btn pri" id="copyJ">Copiar JSON</button><button class="btn" id="loadJ">Importar lo pegado</button></div>`));
 
 connect().finally(syncStart);
+[...$("#comp").options].forEach(o=>{ if(+o.value>SES.cias) o.remove(); });
 $("#comp").value = COMP||"";
-$("#comp").addEventListener("change",e=>{ try{ localStorage.setItem("fsy-general-company",e.target.value); sessionStorage.setItem("fsy-dia",cur); }catch(_){} location.reload(); });
+$("#comp").addEventListener("change",e=>{ try{ localStorage.setItem("fsy-general-company"+SES.suf,e.target.value); sessionStorage.setItem("fsy-dia",cur); }catch(_){} location.reload(); });
 if(!COMP && SY.url) status("Elige tu compañía arriba para sincronizar con la hoja.");
 requestAnimationFrame(()=>marcarAhora(true));
 setInterval(()=>marcarAhora(false),60000);
