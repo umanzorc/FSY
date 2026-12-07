@@ -114,7 +114,7 @@ R('const prueba = (new URLSearchParams(location.search).get("prueba")||"").toLow
    La compañía elegida se guarda por sesión ("fsy-general-company" + sufijo de la sesión). */
 R('const PANTALLA_SESION = false;', 'const PANTALLA_SESION = !new URLSearchParams(location.search).get("sesion");');
 R('<header><small class="ver" id="ver">', `<div id="regiones" hidden><div class="reg-in"><p class="reg-t">Mi semana FSY</p><p class="reg-s">Elige tu sesión</p>
-<a class="reg-b" href="?sesion=este">SPS-ESTE</a><a class="reg-b" href="?sesion=centro">SPS-CENTRO</a><a class="reg-b" href="?sesion=oeste">SPS-OESTE</a></div></div>
+<a class="reg-b" href="?sesion=este" data-ses="este">SPS-ESTE</a><a class="reg-b" href="?sesion=centro" data-ses="centro">SPS-CENTRO</a><a class="reg-b" href="?sesion=oeste" data-ses="oeste">SPS-OESTE</a></div></div>
 <header><small class="ver" id="ver">`);
 R('<p class="cons" id="cons" hidden></p></header>', '<p class="cons" id="cons" hidden></p><a class="reg-cambiar" id="bRegion" href="general.html">Cambiar región</a></header>');
 R('header{position:relative}', `header{position:relative}
@@ -125,8 +125,12 @@ body.en-regiones{overflow:hidden}
 .reg-t{margin:0;font:800 15px Archivo,sans-serif;color:var(--mute);letter-spacing:.04em}
 .reg-s{margin:0 0 6px;color:var(--mute)}
 .reg-b{display:block;padding:18px;border-radius:14px;background:var(--deep);color:#fff;font:800 20px Archivo,sans-serif;letter-spacing:.05em;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.reg-act{display:block;margin-top:4px;font:600 13px "Source Sans 3",sans-serif;letter-spacing:0;opacity:.9}
 .reg-cambiar{display:inline-block;margin:4px 0 14px;color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:10px;padding:6px 12px;font-weight:700;font-size:14px;text-decoration:none}`);
-R('if(!PANTALLA_SESION) connect().finally(syncStart);', `if(PANTALLA_SESION){ $("#regiones").hidden=false; document.body.classList.add("en-regiones"); document.title="Elige tu sesión · FSY"; }
+R('if(!PANTALLA_SESION) connect().finally(syncStart);', `if(PANTALLA_SESION){ $("#regiones").hidden=false; document.body.classList.add("en-regiones"); document.title="Elige tu sesión · FSY";
+  /* "(semana actual)" solo en la sesión cuya semana (domingo a sábado) incluye hoy; después de la última, en ninguna. */
+  const ahora=new Date(), act=SESIONES.find(x=>ahora>=x.desde && ahora<new Date(x.desde.getFullYear(),x.desde.getMonth(),x.desde.getDate()+7));
+  if(act){ const b=document.querySelector('.reg-b[data-ses="'+act.id+'"]'); if(b) b.insertAdjacentHTML("beforeend",'<span class="reg-act">(semana actual)</span>'); } }
 if(!PANTALLA_SESION) connect().finally(syncStart);`);
 
 /* 4. Comprobación: no debe quedar nada personal. */

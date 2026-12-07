@@ -111,6 +111,7 @@ body.en-regiones{overflow:hidden}
 .reg-t{margin:0;font:800 15px Archivo,sans-serif;color:var(--mute);letter-spacing:.04em}
 .reg-s{margin:0 0 6px;color:var(--mute)}
 .reg-b{display:block;padding:18px;border-radius:14px;background:var(--deep);color:#fff;font:800 20px Archivo,sans-serif;letter-spacing:.05em;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.reg-act{display:block;margin-top:4px;font:600 13px "Source Sans 3",sans-serif;letter-spacing:0;opacity:.9}
 .reg-cambiar{display:inline-block;margin:4px 0 14px;color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:10px;padding:6px 12px;font-weight:700;font-size:14px;text-decoration:none}
 .cons{margin:6px 0 14px;color:#dfe8f7;font-size:15px}
 .dir h4{margin-top:22px}
@@ -183,8 +184,8 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 </head>
 <body>
 <div id="regiones" hidden><div class="reg-in"><p class="reg-t">Mi semana FSY</p><p class="reg-s">Elige tu sesión</p>
-<a class="reg-b" href="?sesion=este">SPS-ESTE</a><a class="reg-b" href="?sesion=centro">SPS-CENTRO</a><a class="reg-b" href="?sesion=oeste">SPS-OESTE</a></div></div>
-<header><small class="ver" id="ver">v1.034</small><h1 id="h1">Elige tu compañía</h1><p class="cons" id="cons" hidden></p><a class="reg-cambiar" id="bRegion" href="general.html">Cambiar región</a></header>
+<a class="reg-b" href="?sesion=este" data-ses="este">SPS-ESTE</a><a class="reg-b" href="?sesion=centro" data-ses="centro">SPS-CENTRO</a><a class="reg-b" href="?sesion=oeste" data-ses="oeste">SPS-OESTE</a></div></div>
+<header><small class="ver" id="ver">v1.035</small><h1 id="h1">Elige tu compañía</h1><p class="cons" id="cons" hidden></p><a class="reg-cambiar" id="bRegion" href="general.html">Cambiar región</a></header>
 <div class="bar">
   <div class="fila"><label class="comp">Compañía <select id="comp" aria-label="Tu compañía"><option value="">Elige</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option><option value="99">99 prueba</option></select></label>
   <div class="mode" role="group" aria-label="Vista"><button id="mC" aria-pressed="true">Consejero</button><button id="mP" aria-pressed="false">Participante</button></div></div>
@@ -1678,7 +1679,10 @@ if(/github\.io$/.test(location.hostname)){
 $("#bGen").addEventListener("click",()=>panel("Notas generales",`<textarea id="gen" style="min-height:260px">${esc(S.general||"")}</textarea>`));
 $("#bData").addEventListener("click",()=>panel("Exportar / importar datos",`<textarea id="json" style="min-height:220px;font-family:monospace;font-size:14px">${esc(JSON.stringify(S,null,2))}</textarea><p id="jerr" class="sub" style="color:var(--coral)"></p><div class="tools" style="margin-top:8px"><button class="btn pri" id="copyJ">Copiar JSON</button><button class="btn" id="loadJ">Importar lo pegado</button></div>`));
 
-if(PANTALLA_SESION){ $("#regiones").hidden=false; document.body.classList.add("en-regiones"); document.title="Elige tu sesión · FSY"; }
+if(PANTALLA_SESION){ $("#regiones").hidden=false; document.body.classList.add("en-regiones"); document.title="Elige tu sesión · FSY";
+  /* "(semana actual)" solo en la sesión cuya semana (domingo a sábado) incluye hoy; después de la última, en ninguna. */
+  const ahora=new Date(), act=SESIONES.find(x=>ahora>=x.desde && ahora<new Date(x.desde.getFullYear(),x.desde.getMonth(),x.desde.getDate()+7));
+  if(act){ const b=document.querySelector('.reg-b[data-ses="'+act.id+'"]'); if(b) b.insertAdjacentHTML("beforeend",'<span class="reg-act">(semana actual)</span>'); } }
 if(!PANTALLA_SESION) connect().finally(syncStart);
 [...$("#comp").options].forEach(o=>{ if(+o.value>SES.cias && o.value!=="99") o.remove(); });
 $("#comp").value = COMP||"";
