@@ -104,6 +104,14 @@ body:has(.fiesta) #bAhora{bottom:170px}
 @keyframes pop{from{transform:translateY(12px);opacity:0}}
 .mh{background:var(--deep);color:#fff;padding:20px 22px;border-radius:16px 16px 0 0;position:sticky;top:-4vh;z-index:3}
 header{position:relative}
+#regiones{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:24px 16px}
+#regiones[hidden]{display:none}
+body.en-regiones{overflow:hidden}
+.reg-in{width:min(360px,100%);display:grid;gap:14px;text-align:center}
+.reg-t{margin:0;font:800 15px Archivo,sans-serif;color:var(--mute);letter-spacing:.04em}
+.reg-s{margin:0 0 6px;color:var(--mute)}
+.reg-b{display:block;padding:18px;border-radius:14px;background:var(--deep);color:#fff;font:800 20px Archivo,sans-serif;letter-spacing:.05em;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.reg-cambiar{display:inline-block;margin:4px 0 14px;color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:10px;padding:6px 12px;font-weight:700;font-size:14px;text-decoration:none}
 .cons{margin:6px 0 14px;color:#dfe8f7;font-size:15px}
 .dir h4{margin-top:22px}
 .dirc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
@@ -174,7 +182,9 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 </style>
 </head>
 <body>
-<header><small class="ver" id="ver">v1.031</small><h1 id="h1">Elige tu compañía</h1><p class="cons" id="cons" hidden></p></header>
+<div id="regiones" hidden><div class="reg-in"><p class="reg-t">Mi semana FSY</p><p class="reg-s">Elige tu sesión</p>
+<a class="reg-b" href="?sesion=este">SPS-ESTE</a><a class="reg-b" href="?sesion=centro">SPS-CENTRO</a><a class="reg-b" href="?sesion=oeste">SPS-OESTE</a></div></div>
+<header><small class="ver" id="ver">v1.032</small><h1 id="h1">Elige tu compañía</h1><p class="cons" id="cons" hidden></p><a class="reg-cambiar" id="bRegion" href="general.html">Cambiar región</a></header>
 <div class="bar">
   <div class="fila"><label class="comp">Compañía <select id="comp" aria-label="Tu compañía"><option value="">Elige</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option><option value="99">99 prueba</option></select></label>
   <div class="mode" role="group" aria-label="Vista"><button id="mC" aria-pressed="true">Consejero</button><button id="mP" aria-pressed="false">Participante</button></div></div>
@@ -1070,6 +1080,8 @@ const SESIONES = [
 const SES = (()=>{ const q=(new URLSearchParams(location.search).get("sesion")||"").toLowerCase();
   return SESIONES.find(x=>x.id===q) || [...SESIONES].reverse().find(x=>x.desde<=new Date()) || SESIONES[0]; })();
 SES.suf = SES.ns ? "-"+SES.id : "";
+/* Pantalla para elegir sesión (solo la versión general, cuando la URL no trae ?sesion=): la app no carga datos ni alertas. */
+const PANTALLA_SESION = !new URLSearchParams(location.search).get("sesion");
 const INICIO = SES.desde;
 
 /* ---------- Horario de SPS Centro (HORARIO_OFICIAL_FSYSPSCENTRO2026.pdf) ----------
@@ -1299,7 +1311,7 @@ async function push(){
     const r=await fetch(SY.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({k:SY.k,c:CP,rows})});
     const j=await r.json(); if(j.error) throw new Error(j.error);
     keys.forEach(k=>delete SY.dirty[k]); sySave(); status("Sincronizado · "+new Date().toLocaleTimeString());
-  }catch(e){ status("Sin conexión con la hoja compartida: se guardó en este teléfono y se enviará después."); }
+  }catch(e){ status("Sin conexión con la base de datos: se guardó en este teléfono y se enviará al reconectarse."); }
 }
 async function pull(){
   if(!syncOn()||pulling) return; pulling=true;
@@ -1327,7 +1339,7 @@ async function pull(){
       if(!$("#shade").classList.contains("on")) render(); }
     status("Sincronizado · "+new Date().toLocaleTimeString());
     push();
-  }catch(e){ status(e.message==="clave"? "La clave de sincronización no es correcta." : "Sin conexión con la hoja compartida: se guarda en este teléfono."); }
+  }catch(e){ status(e.message==="clave"? "La clave de sincronización no es correcta." : "Sin conexión con la base de datos: se guardará en este teléfono y se enviará al reconectarse."); }
   finally{ pulling=false; }
 }
 function syncFromHash(){
@@ -1657,7 +1669,8 @@ if(/github\.io$/.test(location.hostname)){
 $("#bGen").addEventListener("click",()=>panel("Notas generales",`<textarea id="gen" style="min-height:260px">${esc(S.general||"")}</textarea>`));
 $("#bData").addEventListener("click",()=>panel("Exportar / importar datos",`<textarea id="json" style="min-height:220px;font-family:monospace;font-size:14px">${esc(JSON.stringify(S,null,2))}</textarea><p id="jerr" class="sub" style="color:var(--coral)"></p><div class="tools" style="margin-top:8px"><button class="btn pri" id="copyJ">Copiar JSON</button><button class="btn" id="loadJ">Importar lo pegado</button></div>`));
 
-connect().finally(syncStart);
+if(PANTALLA_SESION){ $("#regiones").hidden=false; document.body.classList.add("en-regiones"); document.title="Elige tu sesión · FSY"; }
+if(!PANTALLA_SESION) connect().finally(syncStart);
 [...$("#comp").options].forEach(o=>{ if(+o.value>SES.cias && o.value!=="99") o.remove(); });
 $("#comp").value = COMP||"";
 $("#comp").addEventListener("change",e=>{ try{ localStorage.setItem("fsy-general-company"+SES.suf,e.target.value); sessionStorage.setItem("fsy-dia",cur); }catch(_){} location.reload(); });
@@ -1758,6 +1771,7 @@ async function avisar(title, body){
   try{ new Notification(title,opt); }catch(e){}
 }
 function programarAlertas(){
+  if(PANTALLA_SESION) return;
   alertas.forEach(clearTimeout); alertas = [];
   if(!alertOn() || !("Notification" in window) || Notification.permission!=="granted") return;
   const n = new Date(), base = new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime();

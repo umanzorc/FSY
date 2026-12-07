@@ -170,7 +170,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 </style>
 </head>
 <body>
-<header><small class="ver" id="ver">v1.031</small><h1 id="h1">Compañía 36</h1><p class="cons" id="cons" hidden></p></header>
+<header><small class="ver" id="ver">v1.032</small><h1 id="h1">Compañía 36</h1><p class="cons" id="cons" hidden></p></header>
 <div class="bar">
   <div class="fila"><div class="mode" role="group" aria-label="Vista"><button id="mC" aria-pressed="true">Consejero</button><button id="mP" aria-pressed="false">Participante</button></div></div>
   <nav class="days" id="days" role="tablist" aria-label="Días"></nav>
@@ -1042,6 +1042,8 @@ const SESIONES = [
 const SES = (()=>{ const q=(new URLSearchParams(location.search).get("sesion")||"").toLowerCase();
   return SESIONES.find(x=>x.id===q) || [...SESIONES].reverse().find(x=>x.desde<=new Date()) || SESIONES[0]; })();
 SES.suf = SES.ns ? "-"+SES.id : "";
+/* Pantalla para elegir sesión (solo la versión general, cuando la URL no trae ?sesion=): la app no carga datos ni alertas. */
+const PANTALLA_SESION = false;
 const INICIO = SES.desde;
 
 /* ---------- Horario de SPS Centro (HORARIO_OFICIAL_FSYSPSCENTRO2026.pdf) ----------
@@ -1245,7 +1247,7 @@ async function push(){
     const r=await fetch(SY.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({k:SY.k,c:CP,rows})});
     const j=await r.json(); if(j.error) throw new Error(j.error);
     keys.forEach(k=>delete SY.dirty[k]); sySave(); status("Sincronizado · "+new Date().toLocaleTimeString());
-  }catch(e){ status("Sin conexión con la hoja compartida: se guardó en este teléfono y se enviará después."); }
+  }catch(e){ status("Sin conexión con la base de datos: se guardó en este teléfono y se enviará al reconectarse."); }
 }
 async function pull(){
   if(!syncOn()||pulling) return; pulling=true;
@@ -1273,7 +1275,7 @@ async function pull(){
       if(!$("#shade").classList.contains("on")) render(); }
     status("Sincronizado · "+new Date().toLocaleTimeString());
     push();
-  }catch(e){ status(e.message==="clave"? "La clave de sincronización no es correcta." : "Sin conexión con la hoja compartida: se guarda en este teléfono."); }
+  }catch(e){ status(e.message==="clave"? "La clave de sincronización no es correcta." : "Sin conexión con la base de datos: se guardará en este teléfono y se enviará al reconectarse."); }
   finally{ pulling=false; }
 }
 function syncFromHash(){
@@ -1603,7 +1605,7 @@ if(/github\.io$/.test(location.hostname)){
 $("#bGen").addEventListener("click",()=>panel("Notas generales",`<textarea id="gen" style="min-height:260px">${esc(S.general||"")}</textarea>`));
 $("#bData").addEventListener("click",()=>panel("Exportar / importar datos",`<textarea id="json" style="min-height:220px;font-family:monospace;font-size:14px">${esc(JSON.stringify(S,null,2))}</textarea><p id="jerr" class="sub" style="color:var(--coral)"></p><div class="tools" style="margin-top:8px"><button class="btn pri" id="copyJ">Copiar JSON</button><button class="btn" id="loadJ">Importar lo pegado</button></div>`));
 
-connect().finally(syncStart);
+if(!PANTALLA_SESION) connect().finally(syncStart);
 /* Botón flotante: va al día de hoy y a la actividad de ahora (la última que ya empezó; si ninguna, la primera del día) y la resalta un momento. */
 $("#bAhora").addEventListener("click",()=>{
   const hk=hoyKey(); if(cur!==hk){ cur=hk; render(); }
@@ -1700,6 +1702,7 @@ async function avisar(title, body){
   try{ new Notification(title,opt); }catch(e){}
 }
 function programarAlertas(){
+  if(PANTALLA_SESION) return;
   alertas.forEach(clearTimeout); alertas = [];
   if(!alertOn() || !("Notification" in window) || Notification.permission!=="granted") return;
   const n = new Date(), base = new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime();

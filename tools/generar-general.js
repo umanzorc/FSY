@@ -99,7 +99,7 @@ if(COMP){
 }
 
 /* ---------- Día y hora actuales ----------`);
-R('connect().finally(syncStart);', 'connect().finally(syncStart);\n[...$("#comp").options].forEach(o=>{ if(+o.value>SES.cias && o.value!=="99") o.remove(); });\n$("#comp").value = COMP||"";\n$("#comp").addEventListener("change",e=>{ try{ localStorage.setItem("fsy-general-company"+SES.suf,e.target.value); sessionStorage.setItem("fsy-dia",cur); }catch(_){} location.reload(); });\nif(!COMP && SY.url) status("Elige tu compañía arriba para sincronizar con la hoja.");');
+R('if(!PANTALLA_SESION) connect().finally(syncStart);', 'if(!PANTALLA_SESION) connect().finally(syncStart);\n[...$("#comp").options].forEach(o=>{ if(+o.value>SES.cias && o.value!=="99") o.remove(); });\n$("#comp").value = COMP||"";\n$("#comp").addEventListener("change",e=>{ try{ localStorage.setItem("fsy-general-company"+SES.suf,e.target.value); sessionStorage.setItem("fsy-dia",cur); }catch(_){} location.reload(); });\nif(!COMP && SY.url) status("Elige tu compañía arriba para sincronizar con la hoja.");');
 R('$("#h1").textContent = "Compañía 36";', '$("#h1").textContent = COMP? "Compañía "+COMP : "Elige tu compañía";');
 R('<h1 id="h1">Compañía 36</h1>', '<h1 id="h1">Elige tu compañía</h1>');
 
@@ -108,6 +108,26 @@ R('const MI_CIA = 36;', 'const MI_CIA = COMP;');
 
 /* 3f. La celebración del sábado también va en la general (versión oficial), pero SIN el modo prueba (?prueba=…). */
 R('const prueba = (new URLSearchParams(location.search).get("prueba")||"").toLowerCase();', 'const prueba = ""; // la versión general no tiene modo prueba');
+
+/* 3g. Las 3 sesiones conviven: sin ?sesion= en la URL se muestra una pantalla con un botón por sesión
+   (cada botón abre general.html?sesion=<id>). "Cambiar región" (en el encabezado, solo se ve arriba del todo) vuelve a esa pantalla.
+   La compañía elegida se guarda por sesión ("fsy-general-company" + sufijo de la sesión). */
+R('const PANTALLA_SESION = false;', 'const PANTALLA_SESION = !new URLSearchParams(location.search).get("sesion");');
+R('<header><small class="ver" id="ver">', `<div id="regiones" hidden><div class="reg-in"><p class="reg-t">Mi semana FSY</p><p class="reg-s">Elige tu sesión</p>
+<a class="reg-b" href="?sesion=este">SPS-ESTE</a><a class="reg-b" href="?sesion=centro">SPS-CENTRO</a><a class="reg-b" href="?sesion=oeste">SPS-OESTE</a></div></div>
+<header><small class="ver" id="ver">`);
+R('<p class="cons" id="cons" hidden></p></header>', '<p class="cons" id="cons" hidden></p><a class="reg-cambiar" id="bRegion" href="general.html">Cambiar región</a></header>');
+R('header{position:relative}', `header{position:relative}
+#regiones{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:24px 16px}
+#regiones[hidden]{display:none}
+body.en-regiones{overflow:hidden}
+.reg-in{width:min(360px,100%);display:grid;gap:14px;text-align:center}
+.reg-t{margin:0;font:800 15px Archivo,sans-serif;color:var(--mute);letter-spacing:.04em}
+.reg-s{margin:0 0 6px;color:var(--mute)}
+.reg-b{display:block;padding:18px;border-radius:14px;background:var(--deep);color:#fff;font:800 20px Archivo,sans-serif;letter-spacing:.05em;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.reg-cambiar{display:inline-block;margin:4px 0 14px;color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:10px;padding:6px 12px;font-weight:700;font-size:14px;text-decoration:none}`);
+R('if(!PANTALLA_SESION) connect().finally(syncStart);', `if(PANTALLA_SESION){ $("#regiones").hidden=false; document.body.classList.add("en-regiones"); document.title="Elige tu sesión · FSY"; }
+if(!PANTALLA_SESION) connect().finally(syncStart);`);
 
 /* 4. Comprobación: no debe quedar nada personal. */
 const resto = h.match(/Tu compañía \(36\)|compañía 36|fsy-consejero-v1/g);
