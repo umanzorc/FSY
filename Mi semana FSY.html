@@ -170,7 +170,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 </style>
 </head>
 <body>
-<header><small class="ver" id="ver">v1.033</small><h1 id="h1">Compañía 36</h1><p class="cons" id="cons" hidden></p></header>
+<header><small class="ver" id="ver">v1.034</small><h1 id="h1">Compañía 36</h1><p class="cons" id="cons" hidden></p></header>
 <div class="bar">
   <div class="fila"><div class="mode" role="group" aria-label="Vista"><button id="mC" aria-pressed="true">Consejero</button><button id="mP" aria-pressed="false">Participante</button></div></div>
   <nav class="days" id="days" role="tablist" aria-label="Días"></nav>
@@ -1528,25 +1528,30 @@ const CONSEJEROS_CENTRO = {
 const CA_CENTRO = [[1,4,"Alex Avila y Layla Pereira"],[5,8,"Ricardo Caballero y Sara Hernandez"],[9,12,"Fabiell Flores y Valeria Cruz"],
  [13,16,"Mario Ponce y Zully Perez"],[17,20,"Gabriel Monzon y Claudia Rapalo"],[21,24,"Luis Garcia y Mercedes Medrano"],[25,28,"Joao Pereira y Jarellys Sanchez"],
  [29,29,"Ricardo Caballero y Sara Hernandez"],[30,30,"Fabiell Flores y Valeria Cruz"],[31,31,"Joao Pereira y Jarellys Sanchez"],[32,32,"Luis Garcia y Mercedes Medrano"]];
-const CONSEJEROS = SES.horario==="centro" ? CONSEJEROS_CENTRO : CONSEJEROS_ESTE;
+const CONSEJEROS = SES.id==="centro" ? CONSEJEROS_CENTRO : SES.id==="este" ? CONSEJEROS_ESTE : {};
 function mostrarConsejeros(){ const n=MI_CIA, c=CONSEJEROS[n], el=$("#cons"); if(!el) return;
-  const ca = SES.horario==="centro" && n<=SES.cias ? (CA_CENTRO.find(x=>n>=x[0]&&n<=x[1])||[])[2] : "";
+  const ca = SES.id==="centro" && n<=SES.cias ? (CA_CENTRO.find(x=>n>=x[0]&&n<=x[1])||[])[2] : "";
   const t = [c? "Consejeros: "+c[0]+" y "+c[1] : "", ca? "CA: "+ca : ""].filter(Boolean).join(" · ");
   if(n && t){ el.textContent=t; el.hidden=false; } else el.hidden=true; }
 
-/* ---------- Directorio: teléfonos de consejeros, coordinadores y consejero auxiliar por grupo de 6 compañías ----------
+/* ---------- Directorio POR SESIÓN: teléfonos de consejeros, coordinadores y consejero auxiliar por grupo (Este: grupos de 6; Centro y Oeste: de 4) ----------
    Se guarda en la hoja (tools/directorio.gs). Cualquiera puede editar hasta que el administrador lo fija. */
 let DIR = {rows:{}, lock:false}, ADMIN = "";
-const GRUPOS = [1,2,3,4,5,6].map(g=>[g,(g-1)*6+1,g*6]);
+const TAM_GRUPO = SES.id==="este" ? 6 : 4, DIRK = "fsy-dir"+SES.suf;
+const GRUPOS = Array.from({length:Math.ceil(SES.cias/TAM_GRUPO)},(_,i)=>[i+1,i*TAM_GRUPO+1,Math.min((i+1)*TAM_GRUPO,SES.cias)]);
+/* Nombres para mostrar (si la sesión no tiene la lista, dice Consejero / Consejera). */
+const nombreCons = (n,i) => (CONSEJEROS[n]&&CONSEJEROS[n][i]) || (i? "Consejera" : "Consejero");
+/* Coordinadores auxiliares conocidos del grupo (solo Centro), como sugerencia en el campo. */
+const caGrupo = (a,b) => SES.id==="centro" ? [...new Set(CA_CENTRO.filter(x=>x[0]<=b&&x[1]>=a).map(x=>x[2]))].join(" · ") : "";
 async function dirCargar(){
-  try{ const r=await fetch(SY.url+"?accion=dir&k="+encodeURIComponent(SY.k)+"&t="+Date.now()); const j=await r.json();
-    if(!j.error){ DIR={rows:j.rows||{},lock:!!j.lock}; try{ localStorage.setItem("fsy-dir",JSON.stringify(DIR)); }catch(e){} return true; } }catch(e){}
-  try{ const d=JSON.parse(localStorage.getItem("fsy-dir")); if(d) DIR=d; }catch(e){}
+  try{ const r=await fetch(SY.url+"?accion=dir&ses="+SES.id+"&k="+encodeURIComponent(SY.k)+"&t="+Date.now()); const j=await r.json();
+    if(!j.error){ DIR={rows:j.rows||{},lock:!!j.lock}; try{ localStorage.setItem(DIRK,JSON.stringify(DIR)); }catch(e){} return true; } }catch(e){}
+  try{ const d=JSON.parse(localStorage.getItem(DIRK)); if(d) DIR=d; }catch(e){}
   return false;
 }
 async function dirEnviar(key,value){
   const m=$("#dirMsg");
-  try{ const r=await fetch(SY.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({accion:"dir",k:SY.k,by:SY.by||"",rows:[{key,value}]})});
+  try{ const r=await fetch(SY.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({accion:"dir",ses:SES.id,k:SY.k,by:SY.by||"",rows:[{key,value}]})});
     const j=await r.json();
     if(j.error==="bloqueado"){ DIR.lock=true; if(m) m.textContent="El directorio está fijado por el administrador: no se guardó."; dirPanel(); return; }
     if(j.error) throw 0; DIR.rows[key]=value; if(m) m.textContent="Guardado · "+new Date().toLocaleTimeString();
@@ -1556,11 +1561,11 @@ function dirPanel(){
   const v=k=>esc(DIR.rows[k]||""), dis=DIR.lock?" disabled":"";
   const tel=(k,nombre)=>{ const t=(DIR.rows[k]||"").replace(/[^\d+]/g,"");
     return `<div class="dirr"><span>${esc(nombre)}</span><input type="tel" inputmode="tel" data-dir="${k}" value="${v(k)}" placeholder="Teléfono" aria-label="Teléfono de ${esc(nombre)}"${dis}>${t?`<a href="tel:${t}" aria-label="Llamar">📞</a>`:"<span></span>"}</div>`; };
-  const html = GRUPOS.map(([g,a,b])=>`<h4>Grupo ${g} · compañías ${a}–${b}</h4>
+  const html = GRUPOS.map(([g,a,b])=>`<h4>Grupo ${g} · compañías ${a}–${b}</h4>${caGrupo(a,b)?`<p class="sub">CA: ${esc(caGrupo(a,b))}</p>`:""}
     <div class="dirg"><label>Coordinadores<input data-dir="dir/g/${g}/coord" value="${v("dir/g/"+g+"/coord")}" placeholder="Nombres de los coordinadores"${dis}></label>
     <label>Consejero auxiliar<input data-dir="dir/g/${g}/auxnom" value="${v("dir/g/"+g+"/auxnom")}" placeholder="Nombre"${dis}></label></div>
     ${tel("dir/g/"+g+"/auxtel","Teléfono del consejero auxiliar")}
-    ${Array.from({length:6},(_,i)=>a+i).map(n=>`<div class="dirc${n===MI_CIA?" mia":""}"><b>Compañía ${n}</b>${tel("dir/tel/"+n+"/h",CONSEJEROS[n][0])}${tel("dir/tel/"+n+"/m",CONSEJEROS[n][1])}</div>`).join("")}`).join("");
+    ${Array.from({length:b-a+1},(_,i)=>a+i).map(n=>`<div class="dirc${n===MI_CIA?" mia":""}"><b>Compañía ${n}</b>${tel("dir/tel/"+n+"/h",nombreCons(n,0))}${tel("dir/tel/"+n+"/m",nombreCons(n,1))}</div>`).join("")}`).join("");
   const admin = ADMIN ? `<button class="sbtn" id="dirLock">${DIR.lock?"Liberar el directorio (permitir cambios)":"Fijar el directorio (nadie más puede editar)"}</button>`
     : `<details style="margin-top:18px"><summary>Administrador</summary><div class="add"><input id="admPwd" type="password" autocomplete="off" placeholder="Contraseña"><button class="btn" id="admIn">Entrar</button></div></details>`;
   panel("Directorio de consejeros", `<div class="dir"><p class="sub" id="dirMsg">${DIR.lock?"🔒 Fijado por el administrador: solo lectura.":"Escribe un teléfono y se guarda solo."}</p>${html}${admin}</div>`);
@@ -1569,11 +1574,11 @@ $("#modal").addEventListener("change",e=>{ const k=e.target.dataset&&e.target.da
 $("#modal").addEventListener("click",async e=>{
   if(e.target.id==="dirAbrir"){ DIR.rows=DIR.rows||{}; dirPanel(); $("#dirMsg").textContent="Cargando…"; await dirCargar(); dirPanel(); }
   if(e.target.id==="admIn"){ const pwd=$("#admPwd").value;
-    try{ const j=await (await fetch(SY.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({accion:"admin",pwd})})).json();
+    try{ const j=await (await fetch(SY.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({accion:"admin",ses:SES.id,pwd})})).json();
       if(j.ok){ ADMIN=pwd; DIR.lock=!!j.lock; dirPanel(); $("#dirMsg").textContent="Sesión de administrador iniciada."; } else $("#dirMsg").textContent="Contraseña incorrecta."; }
     catch(_){ $("#dirMsg").textContent="No se pudo verificar (revisa tu conexión)."; } }
   if(e.target.id==="dirLock"){ const nuevo=!DIR.lock;
-    try{ const j=await (await fetch(SY.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({accion:"admin",pwd:ADMIN,lock:nuevo})})).json();
+    try{ const j=await (await fetch(SY.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({accion:"admin",ses:SES.id,pwd:ADMIN,lock:nuevo})})).json();
       if(j.ok){ DIR.lock=j.lock; await dirCargar(); dirPanel(); $("#dirMsg").textContent=DIR.lock?"🔒 Directorio fijado: nadie más puede editar.":"Directorio liberado: se puede editar."; } }
     catch(_){ $("#dirMsg").textContent="No se pudo cambiar (revisa tu conexión)."; } }
 });
@@ -1581,7 +1586,7 @@ $("#modal").addEventListener("click",async e=>{
 $("#bRec").addEventListener("click",()=>panel("Recursos para líderes",
   RECURSOS.map(([t,d,u])=>`<a class="lnk" style="display:block;text-decoration:none;text-align:left" href="${u}" target="_blank" rel="noopener"><b>${esc(t)}</b><br><span class="sub">${esc(d)}</span></a>`).join("")
   +`<button class="sbtn" id="mapaAbrir" style="margin-top:12px">Mapa del colegio</button>`
-  +(SES.horario==="este"?`<button class="sbtn" id="dirAbrir" style="margin-top:12px">Directorio de consejeros</button>`:"")
+  +`<button class="sbtn" id="dirAbrir" style="margin-top:12px">Directorio de consejeros</button>`
   +`<p class="sub">Los manuales se abren en el lector de PDF del teléfono; el del participante es pesado, ábrelo con buena señal.</p>`));
 /* Plano del colegio (de la carpeta de la sesión FSY Este 2026). */
 const mapaPanel = ()=>panel("Mapa del colegio",`<a href="img/mapa.jpg" target="_blank" rel="noopener"><img src="img/mapa.jpg" alt="Plano del colegio: edificios 1 a 5, auditorio, cafetería, patio, canchas y estacionamientos" style="display:block;width:100%;height:auto;border-radius:12px;margin-top:14px;background:#fff"></a><p class="sub">Toca la imagen para abrirla en grande y hacer zoom.</p>`);
