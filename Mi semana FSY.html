@@ -170,7 +170,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 </style>
 </head>
 <body>
-<header><small class="ver" id="ver">v1.032</small><h1 id="h1">Compañía 36</h1><p class="cons" id="cons" hidden></p></header>
+<header><small class="ver" id="ver">v1.033</small><h1 id="h1">Compañía 36</h1><p class="cons" id="cons" hidden></p></header>
 <div class="bar">
   <div class="fila"><div class="mode" role="group" aria-label="Vista"><button id="mC" aria-pressed="true">Consejero</button><button id="mP" aria-pressed="false">Participante</button></div></div>
   <nav class="days" id="days" role="tablist" aria-label="Días"></nav>
@@ -1042,6 +1042,10 @@ const SESIONES = [
 const SES = (()=>{ const q=(new URLSearchParams(location.search).get("sesion")||"").toLowerCase();
   return SESIONES.find(x=>x.id===q) || [...SESIONES].reverse().find(x=>x.desde<=new Date()) || SESIONES[0]; })();
 SES.suf = SES.ns ? "-"+SES.id : "";
+/* Sincronización: lo escrito con las claves viejas desde que empezó Centro (6 dic) se pasa a Centro;
+   las filas de las otras sesiones se ignoran. */
+const LEGADO_DESDE = SES.id==="centro" ? SES.desde.getTime() : 0;
+const NS_OTRAS = SESIONES.map(x=>x.ns).filter(n=>n && n!==SES.ns);
 /* Pantalla para elegir sesión (solo la versión general, cuando la URL no trae ?sesion=): la app no carga datos ni alertas. */
 const PANTALLA_SESION = false;
 const INICIO = SES.desde;
