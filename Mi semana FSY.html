@@ -99,7 +99,43 @@ body:has(.fiesta) #bAhora{bottom:170px}
 @keyframes pop{from{transform:translateY(12px);opacity:0}}
 .mh{background:var(--deep);color:#fff;padding:20px 22px;border-radius:16px 16px 0 0;position:sticky;top:-4vh;z-index:3}
 header{position:relative}
-.cons{margin:6px 0 14px;color:#dfe8f7;font-size:15px}
+.cons{margin:12px 0 18px;color:#dfe8f7;font-size:15px}
+/* Título y botón de menú en la misma fila */
+.tope{display:flex;align-items:center}
+.tope h1{min-width:0}
+/* Siempre visible: va en la barra fija (misma fila que la compañía y Consejero/Participante), pegado a la derecha. */
+.bmenu{flex:none;margin-left:auto;display:grid;place-items:center;width:clamp(38px,10.5vw,44px);height:clamp(38px,10.5vw,44px);border:0;border-radius:12px;background:rgba(255,255,255,.14);color:#fff}
+.bar .fila{width:100%}
+.bmenu svg{width:24px;height:24px}
+.bmenu:active{background:rgba(255,255,255,.26)}
+/* Consejera / Consejero: una línea cada uno; la letra se achica sola si no cabe (ajustarNombres) */
+.pareja{display:grid;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:11px 14px;font-size:17px;line-height:1.25}
+.pl{display:flex;align-items:baseline;gap:10px;white-space:nowrap;overflow:hidden}
+.et{flex:none;width:5.9em;font-size:.68em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9fb6d9}
+.pl b{color:#fff;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.cons .binfo{margin:10px 0 0}
+/* Menú lateral */
+.menu{position:fixed;top:0;right:0;bottom:0;z-index:30;width:min(320px,86vw);background:var(--card);color:var(--ink);box-shadow:-14px 0 40px rgba(0,0,0,.28);
+ display:flex;flex-direction:column;transform:translateX(100%);visibility:hidden;transition:transform .24s cubic-bezier(.2,.7,.3,1),visibility 0s .24s}
+.menu.abierto{transform:none;visibility:visible;transition:transform .24s cubic-bezier(.2,.7,.3,1)}
+.menu-fondo{position:fixed;inset:0;z-index:29;background:rgba(8,14,26,.5);opacity:0;pointer-events:none;transition:opacity .24s}
+.menu-fondo.on{opacity:1;pointer-events:auto}
+body:has(.menu.abierto){overflow:hidden}
+.menu-top{display:flex;align-items:center;justify-content:space-between;background:var(--deep);color:#fff;padding:14px 12px 14px 20px;min-height:72px}
+.menu-top b{font:800 21px Archivo,sans-serif}
+.menu-top .x{position:static}
+.menu-items{display:flex;flex-direction:column;gap:2px;padding:10px 8px;overflow:auto}
+.menu .mitem{display:flex;align-items:center;gap:12px;width:100%;margin:0;min-height:54px;padding:12px 14px;border:0;border-radius:12px;background:none;color:var(--ink);
+ font:600 16px/1.3 "Source Sans 3",sans-serif;text-align:left;text-decoration:none;white-space:normal;box-shadow:none}
+.menu .mitem[hidden]{display:none}
+.menu .mitem::after{content:"›";margin-left:auto;padding-left:8px;color:var(--mute);font-size:24px;line-height:1}
+.menu .mitem:hover,.menu .mitem:focus-visible{background:var(--sand)}
+.menu .mitem svg{width:20px;height:20px;flex:none;color:var(--coral)}
+.menu .bacc.on{background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.menu .bacc.on svg{color:var(--ok)}
+.menu-pie{margin-top:auto;padding:14px 22px 18px;border-top:1px solid var(--line)}
+.menu .ver{position:static;color:var(--mute);font-size:12.5px;opacity:1}
+@media (prefers-reduced-motion:reduce){.menu,.menu.abierto,.menu-fondo{transition:none}}
 .dir h4{margin-top:22px}
 .dirc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
 .dirc.mia{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 7%,transparent)}
@@ -181,7 +217,7 @@ header{position:relative}
 .pc small{color:var(--mute);font-size:13px;margin-bottom:4px}
 .foto{position:fixed;inset:0;z-index:20;background:rgba(6,10,18,.93);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;animation:aparece .2s ease-out}
 .foto figure{margin:auto;width:min(420px,100%);display:flex;flex-direction:column;gap:12px;color:#fff;text-align:center}
-.foto img{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain;border-radius:16px;background:#1b2537 center/cover no-repeat}
+.foto img{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain;border-radius:16px;background:none}
 .foto b{display:block;font:800 21px Archivo,sans-serif}
 .foto small{display:block;color:#c9d6ec;font-size:14px;margin-top:2px}
 .foto .acc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:4px}
@@ -317,9 +353,9 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 </style>
 </head>
 <body>
-<header><small class="ver" id="ver">v1.042</small><h1 id="h1">Compañía 36</h1><p class="cons" id="cons" hidden></p><button class="binfo bacc" id="bAcc" hidden></button></header>
+<header><small class="ver" id="ver">v1.044</small><div class="tope"><h1 id="h1">Compañía 36</h1></div><p class="cons" id="cons" hidden></p><button class="binfo bacc" id="bAcc" hidden></button></header>
 <div class="bar">
-  <div class="fila"><div class="mode" role="group" aria-label="Vista"><button id="mC" aria-pressed="true">Consejero</button><button id="mP" aria-pressed="false">Participante</button></div></div>
+  <div class="fila"><div class="mode" role="group" aria-label="Vista"><button id="mC" aria-pressed="true">Consejero</button><button id="mP" aria-pressed="false">Participante</button></div><button class="bmenu" id="bMenu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
   <nav class="days" id="days" role="tablist" aria-label="Días"></nav>
 </div>
 <!-- CELEBRACION:INICIO -->
@@ -1885,13 +1921,20 @@ function eqTodos(){ if(EQ_TODOS) return EQ_TODOS;
   return EQ_TODOS; }
 const CONSEJEROS = SES.id==="centro" ? CONSEJEROS_CENTRO : SES.id==="este" ? CONSEJEROS_ESTE
   : EQ ? Object.fromEntries(EQ.c.map((x,i)=>[i+1,[x[1].split("|")[0],x[2].split("|")[0]]])) : {};
+/* Bajo el título: “Consejera / Consejero”, una línea cada uno (sin los CA). En Oeste la lista va [ella, él]; en Este y Centro, [él, ella]. */
 function mostrarConsejeros(){ const n=MI_CIA, c=CONSEJEROS[n], el=$("#cons"); if(!el) return;
   const x = EQ && eqCia(n);
-  if(x){ el.innerHTML = `<span>Consejeros: ${esc(x.p[0].n)} y ${esc(x.p[1].n)} · CA: ${esc(x.ca[0].n)} y ${esc(x.ca[1].n)}</span><button class="binfo" id="bInfo" aria-label="Ver fotos y teléfonos de la compañía ${n}">${ICO_INFO}Fotos y teléfonos</button>`;
-    el.hidden=false; return; }
-  const ca = SES.id==="centro" && n<=SES.cias ? (CA_CENTRO.find(x=>n>=x[0]&&n<=x[1])||[])[2] : "";
-  const t = [c? "Consejeros: "+c[0]+" y "+c[1] : "", ca? "CA: "+ca : ""].filter(Boolean).join(" · ");
-  if(n && t){ el.textContent=t; el.hidden=false; } else el.hidden=true; }
+  const par = x ? [x.p[0].n, x.p[1].n] : c ? (SES.id==="oeste" ? [c[0],c[1]] : [c[1],c[0]]) : null;
+  if(!n || !par){ el.hidden=true; return; }
+  el.innerHTML = `<span class="pareja"><span class="pl"><span class="et">Consejera</span><b>${esc(par[0])}</b></span><span class="pl"><span class="et">Consejero</span><b>${esc(par[1])}</b></span></span>`
+    + (x? `<button class="binfo" id="bInfo" aria-label="Ver fotos y teléfonos de la compañía ${n}">${ICO_INFO}Fotos y teléfonos</button>` : "");
+  el.hidden=false; ajustarNombres(); }
+/* Cada nombre siempre en una sola línea: si alguno no cabe, se achica la letra de los dos (mínimo 12 px). */
+function ajustarNombres(){ const p=$("#cons .pareja"); if(!p) return; let fs=17; p.style.fontSize=fs+"px";
+  const sobra = () => [...p.querySelectorAll(".pl b")].some(b=>b.scrollWidth>b.clientWidth);
+  while(sobra() && fs>12){ fs-=0.5; p.style.fontSize=fs+"px"; } }
+window.addEventListener("resize",()=>ajustarNombres());
+if(document.fonts) document.fonts.ready.then(()=>ajustarNombres());
 
 /* ---------- Directorio POR SESIÓN: teléfonos de consejeros, coordinadores y consejero auxiliar por grupo (Este: grupos de 6; Centro y Oeste: de 4) ----------
    Se guarda en la hoja (tools/directorio.gs). Cualquiera puede editar hasta que el administrador lo fija. */
@@ -2069,7 +2112,7 @@ function eqFicha(n){ const x=eqCia(n); if(!x) return; openId=null;
    La caja de la foto tiene su tamaño desde el inicio, así el nombre y los botones no se mueven cuando termina de cargar. */
 function eqFoto(id){ let p = id==="dir" ? {n:EQ.dir.join(" y "), rol:"Matrimonio director de sesión", e:"", t:""} : eqTodos().find(x=>x.id===id); if(!p) return;
   const v=document.createElement("div"); v.className="foto"; v.id="foto"; v.setAttribute("role","dialog"); v.setAttribute("aria-modal","true"); v.setAttribute("aria-label","Foto de "+p.n);
-  v.innerHTML = `<button class="x" id="fotoX" aria-label="Cerrar foto">×</button><figure><img src="${FOTO(id)}" alt="${esc(p.n)}" decoding="async" width="${id==="dir"?760:480}" height="${id==="dir"?598:565}" style="aspect-ratio:${id==="dir"?"760/598":"480/565"};background-image:url(${id==="dir"?"":FOTO(id,1)})"><figcaption><b>${esc(p.n)}</b><small>${esc(p.rol)}${p.e?" · Estaca "+esc(p.e):""}</small>
+  v.innerHTML = `<button class="x" id="fotoX" aria-label="Cerrar foto">×</button><figure><img src="${FOTO(id)}" alt="${esc(p.n)}" decoding="async" width="${id==="dir"?760:480}" height="${id==="dir"?598:565}" style="aspect-ratio:${id==="dir"?"760/598":"480/565"}"><figcaption><b>${esc(p.n)}</b><small>${esc(p.rol)}${p.e?" · Estaca "+esc(p.e):""}</small>
     ${p.t?`<div class="acc">${eqWa(p)}<a class="call" href="tel:+504${p.t}">${ICO_TEL}Llamar</a></div>`
       : id!=="dir" && !ACC.rol ? `<div class="acc"><button class="wa lock" data-acc>${ICO_CANDADO}<span>Inicia sesión para ver el teléfono</span></button></div>`
       : id!=="dir" ? `<p class="sub" style="color:#c9d6ec">Sin teléfono en la lista.</p>` : ""}</figcaption></figure>`;
@@ -2137,6 +2180,27 @@ setInterval(()=>marcarAhora(false),60000);
    Android: calendario de Google de la compañía, creado y actualizado por tools/calendarios.gs (cambios al momento). */
 const MI_CIA = 36;
 requestAnimationFrame(mostrarConsejeros);
+/* ---------- Menú lateral (☰, se abre de derecha a izquierda): sesión, cambiar región, recursos, alertas y la versión ----------
+   Los botones se mueven aquí al cargar (conservan sus funciones). Usa un paso del historial: el “atrás” del teléfono lo cierra;
+   si un botón abre una ventana, esa ventana reutiliza el mismo paso. */
+(function(){
+  const fondo=document.createElement("div"); fondo.className="menu-fondo"; fondo.id="menuFondo";
+  const m=document.createElement("nav"); m.className="menu"; m.id="menu"; m.setAttribute("aria-label","Menú");
+  m.innerHTML=`<div class="menu-top"><b>Menú</b><button class="x" id="menuX" type="button" aria-label="Cerrar menú">×</button></div><div class="menu-items" id="menuItems"></div><div class="menu-pie" id="menuPie"></div>`;
+  document.body.append(fondo,m);
+  ["#bAcc","#bRegion","#bRec","#bAlert"].forEach(s=>{ const e=$(s); if(e){ e.classList.add("mitem"); $("#menuItems").appendChild(e); } });
+  const v=$("#ver"); if(v) $("#menuPie").appendChild(v);
+  const abierto = () => m.classList.contains("abierto");
+  const ver = on => { m.classList.toggle("abierto",on); fondo.classList.toggle("on",on); $("#bMenu").setAttribute("aria-expanded",on); };
+  $("#bMenu").addEventListener("click",()=>{ ver(true); history.pushState({modal:1,menu:1},""); setTimeout(()=>{ const f=m.querySelector(".mitem:not([hidden])"); if(f) f.focus(); },60); });
+  const cerrar = () => { if(abierto()) history.back(); };
+  fondo.addEventListener("click",cerrar); $("#menuX").addEventListener("click",cerrar);
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape" && abierto()) cerrar(); });
+  window.addEventListener("popstate",()=>{ if(abierto()){ ver(false); $("#bMenu").focus(); } });
+  /* Al tocar una opción: se cierra el menú; si la opción no abrió una ventana, se quita su paso del historial. */
+  $("#menuItems").addEventListener("click",e=>{ if(!e.target.closest(".mitem")) return;
+    setTimeout(()=>{ ver(false); if(!$("#shade").classList.contains("on") && history.state && history.state.menu) history.back(); },0); });
+})();
 requestAnimationFrame(()=>{ accPintar(); accRevisar(); });
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") accRevisar(); });
 /* CELEBRACION:INICIO (en la general va sin modo prueba)
