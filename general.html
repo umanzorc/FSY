@@ -122,6 +122,87 @@ body.en-regiones{overflow:hidden}
 .dirr a{font-size:20px;text-decoration:none;min-width:36px;text-align:center}
 .dirg label{display:block;margin:6px 0;font-weight:600}
 @media(max-width:420px){.dirr{grid-template-columns:minmax(0,1fr) 116px auto}}
+/* ---------- Equipo con fotos (SPS Oeste): ficha de la compañía, directorio y visor de fotos ---------- */
+.binfo{display:inline-flex;align-items:center;gap:5px;margin-left:8px;vertical-align:1px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:2px 11px 2px 7px;min-height:30px;font:700 13px "Source Sans 3",sans-serif;white-space:nowrap}
+.binfo svg{width:16px;height:16px}
+.eqtabs{display:flex;gap:4px;margin-top:14px;background:rgba(255,255,255,.12);border-radius:12px;padding:4px}
+.eqtabs button{flex:1;border:0;background:none;color:#dfe8f7;border-radius:9px;min-height:40px;font-weight:700;font-size:15px;padding:0 4px}
+.eqtabs button[aria-selected=true]{background:#fff;color:#1d3a6b}
+.eq{--av:48px}
+.eqq{display:flex;align-items:center;gap:8px;margin:14px 0 6px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg)}
+.eqq:focus-within{outline:3px solid var(--coral);outline-offset:1px}
+.eqq svg{width:18px;height:18px;color:var(--mute);flex:none}
+.eqq input{flex:1;border:0;background:none;min-height:46px;font-size:16px;outline:none;min-width:0}
+.eqn{margin:4px 0 0;color:var(--mute);font-size:13px}
+.av{flex:none;width:var(--av);height:var(--av);padding:0;border:0;border-radius:50%;overflow:hidden;background:var(--sand);box-shadow:0 0 0 2px var(--card),0 0 0 3px var(--line)}
+.av img{display:block;width:100%;height:100%;object-fit:cover}
+.av.big{--av:76px}
+.pr{display:grid;grid-template-columns:var(--av) minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:10px 0}
+.pr+.pr{border-top:1px solid var(--line)}
+.prn b{display:block;font-weight:700;line-height:1.25}
+.prn small,.tile small{display:block;color:var(--mute);font-size:13px;line-height:1.3}
+.wa{display:inline-flex;align-items:center;gap:6px;background:#0f7a3f;color:#fff;text-decoration:none;border-radius:999px;padding:6px 12px 6px 9px;min-height:36px;font-weight:700;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wa svg{width:18px;height:18px;flex:none}
+.wa.no{background:none;color:var(--mute);font-weight:600;padding:0;min-height:0}
+@media(max-width:440px){.pr{grid-template-columns:var(--av) minmax(0,1fr)}.pr .wa{grid-column:2;justify-self:start;margin-top:4px}}
+.nums{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:10px 0 4px}
+@media(min-width:640px){.nums{grid-template-columns:repeat(12,minmax(0,1fr))}}
+.nums button{min-height:42px;border:1px solid var(--line);background:var(--card);border-radius:10px;font:700 16px Archivo,sans-serif;color:var(--ink);padding:0}
+.nums button:nth-child(6n+4),.nums button:nth-child(6n+5),.nums button:nth-child(6n+6){background:var(--sand)}
+.nums button.mia{background:var(--coral);border-color:var(--coral);color:#fff}
+.grp{border:1px solid var(--line);border-radius:14px;margin:10px 0;background:var(--card);scroll-margin-top:150px}
+.grp[open]{border-color:color-mix(in srgb,var(--deep) 55%,var(--line))}
+.grp>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:10px 12px;cursor:pointer;min-height:62px}
+.grp>summary::-webkit-details-marker{display:none}
+.rng{flex:none;min-width:60px;text-align:center;background:var(--deep);color:#fff;border-radius:10px;padding:6px 8px;font:800 16px Archivo,sans-serif;white-space:nowrap}
+.grp.mia .rng{background:var(--coral)}
+.gsum{flex:1;min-width:0;line-height:1.3;font-weight:600}
+.gsum small{display:block;color:var(--mute);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.stk{display:flex;flex:none}
+.stk img{width:32px;height:32px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--card);background:var(--sand)}
+.stk img+img{margin-left:-10px}
+.chev{width:20px;height:20px;flex:none;color:var(--mute);transition:transform .2s}
+.grp[open] .chev{transform:rotate(180deg)}
+.gb{padding:0 12px 12px}
+.cabox{background:var(--sand);border-radius:12px;padding:0 12px;margin:0 0 6px}
+.cabox>p{margin:0;padding:10px 0 0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.cia{border-top:1px solid var(--line);margin-top:8px;padding-top:10px;scroll-margin-top:150px;border-radius:10px}
+.cabox+.cia{border-top:0}
+.ch{display:flex;align-items:center;gap:10px}
+.num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font:800 17px Archivo,sans-serif}
+.cia.mia .num{background:var(--coral)}
+.ch b{display:block;font:700 16px Archivo,sans-serif}
+.ch small{display:block;color:var(--mute);font-size:13px;line-height:1.3}
+.tu{margin-left:auto;flex:none;font-size:12px;font-weight:700;color:var(--coral);border:1px solid var(--coral);border-radius:999px;padding:1px 9px}
+.cia.foco{animation:foco 2.2s ease-out}
+.ir{display:block;margin:8px 0 2px;border:0;background:none;color:var(--coral);font-weight:700;padding:6px 0;min-height:40px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;border:1px solid var(--line);border-radius:14px;padding:14px 8px 12px}
+.tile b{line-height:1.2;margin-top:6px}
+.tile .wa{margin-top:6px}
+.dirf{margin:0;border-radius:16px;overflow:hidden;background:var(--sand)}
+.dirf button{display:block;width:100%;padding:0;border:0;background:none}
+.dirf img{display:block;width:100%;height:auto;aspect-ratio:760/598;object-fit:cover}
+.dirf figcaption{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 8px;padding:10px 12px;font-weight:700;text-align:center}
+.dirf figcaption span{color:var(--mute);font-weight:400}
+.lst{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));column-gap:22px}
+.lst .pr{border-top:1px solid var(--line)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.pc{margin:0;display:flex;flex-direction:column;gap:4px;text-align:center;align-items:center}
+.pc>button{display:block;padding:0;border:0;border-radius:14px;overflow:hidden;width:100%;aspect-ratio:4/5;background:var(--sand) center/cover no-repeat;margin-bottom:6px}
+.pc img{display:block;width:100%;height:100%;object-fit:cover}
+.pc b{line-height:1.2}
+.pc small{color:var(--mute);font-size:13px;margin-bottom:4px}
+.foto{position:fixed;inset:0;z-index:20;background:rgba(6,10,18,.93);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;animation:aparece .2s ease-out}
+.foto figure{margin:auto;width:min(420px,100%);display:flex;flex-direction:column;gap:12px;color:#fff;text-align:center}
+.foto img{display:block;width:100%;max-height:66vh;object-fit:contain;border-radius:16px;background:#1b2537 center/cover no-repeat}
+.foto b{display:block;font:800 21px Archivo,sans-serif}
+.foto small{display:block;color:#c9d6ec;font-size:14px;margin-top:2px}
+.foto .acc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:4px}
+.foto .wa{min-height:44px;font-size:16px;padding:8px 16px 8px 12px}
+.foto .call{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:700}
+.foto .call svg{width:18px;height:18px}
+@media (prefers-reduced-motion:reduce){.foto{animation:none}.chev{transition:none}.cia.foco{animation:none;outline:3px solid var(--coral)}}
 /* CELEBRACION:INICIO (sábado; en la general sin modo prueba) */
 .fiesta{position:fixed;left:12px;right:12px;bottom:14px;max-width:520px;margin:0 auto;z-index:8;display:flex;gap:12px;align-items:flex-start;padding:14px 44px 14px 16px;border-radius:14px;background:var(--sand);color:var(--ink);border-left:4px solid var(--coral);box-shadow:0 10px 30px rgba(0,0,0,.18);animation:aparece .6s ease-out}
 .fiesta .cerrar{position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--mute);font-size:18px}
@@ -185,7 +266,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 <body>
 <div id="regiones" hidden><div class="reg-in"><p class="reg-t">Mi semana FSY</p><p class="reg-s">Elige tu sesión</p>
 <a class="reg-b" href="?sesion=este" data-ses="este">SPS-ESTE</a><a class="reg-b" href="?sesion=centro" data-ses="centro">SPS-CENTRO</a><a class="reg-b" href="?sesion=oeste" data-ses="oeste">SPS-OESTE</a></div></div>
-<header><small class="ver" id="ver">v1.035</small><h1 id="h1">Elige tu compañía</h1><p class="cons" id="cons" hidden></p><a class="reg-cambiar" id="bRegion" href="general.html">Cambiar región</a></header>
+<header><small class="ver" id="ver">v1.037</small><h1 id="h1">Elige tu compañía</h1><p class="cons" id="cons" hidden></p><a class="reg-cambiar" id="bRegion" href="general.html">Cambiar región</a></header>
 <div class="bar">
   <div class="fila"><label class="comp">Compañía <select id="comp" aria-label="Tu compañía"><option value="">Elige</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option><option value="99">99 prueba</option></select></label>
   <div class="mode" role="group" aria-label="Vista"><button id="mC" aria-pressed="true">Consejero</button><button id="mP" aria-pressed="false">Participante</button></div></div>
@@ -1077,7 +1158,7 @@ const MHOR = {"l":{"d0":"pág. 29","d1":"págs. 41–42","d2":"págs. 83–84","
 const SESIONES = [
  {id:"este",  nombre:"SPS Este",   desde:new Date(2026,10,29), ns:"",        horario:"este",   cias:36},
  {id:"centro",nombre:"SPS Centro", desde:new Date(2026,11,6),  ns:"centro/", horario:"centro", cias:32},
- {id:"oeste", nombre:"SPS Oeste",  desde:new Date(2026,11,13), ns:"oeste/",  horario:"centro", cias:32}];
+ {id:"oeste", nombre:"SPS Oeste",  desde:new Date(2026,11,13), ns:"oeste/",  horario:"centro", cias:36}];
 const SES = (()=>{ const q=(new URLSearchParams(location.search).get("sesion")||"").toLowerCase();
   return SESIONES.find(x=>x.id===q) || [...SESIONES].reverse().find(x=>x.desde<=new Date()) || SESIONES[0]; })();
 SES.suf = SES.ns ? "-"+SES.id : "";
@@ -1487,7 +1568,7 @@ function cerrarModal(){ $("#shade").classList.remove("on"); $("#shade").setAttri
 /* Al abrir una actividad se agrega un paso al historial: el botón "atrás" del teléfono la cierra. */
 function abrirModal(){ $("#shade").classList.add("on"); $("#shade").setAttribute("aria-hidden","false"); if(!(history.state&&history.state.modal)) history.pushState({modal:1},""); }
 function close(){ if(history.state&&history.state.modal) history.back(); else cerrarModal(); }
-window.addEventListener("popstate",()=>{ if($("#shade").classList.contains("on")) cerrarModal(); });
+window.addEventListener("popstate",()=>{ if(eqFotoCerrar()) return; if($("#shade").classList.contains("on")) cerrarModal(); });
 
 function panel(title,html){
   openId=null;
@@ -1516,7 +1597,7 @@ $("#list").addEventListener("click",e=>{const b=e.target.closest("[data-id]"); i
 const setMode = m => { mode=m; try{localStorage.setItem("fsy-mode",m)}catch(e){} render(); };
 $("#mC").addEventListener("click",()=>setMode("c")); $("#mP").addEventListener("click",()=>setMode("p"));
 $("#shade").addEventListener("click",e=>{ if(e.target.id==="shade"||e.target.id==="close") close(); });
-document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&$("#shade").classList.contains("on")) close(); });
+document.addEventListener("keydown",e=>{ if(e.key!=="Escape") return; if($("#foto")) history.back(); else if($("#shade").classList.contains("on")) close(); });
 $("#modal").addEventListener("change",e=>{
   if(!openId) return; const a=find(openId);
   if(e.target.name==="opt"){
@@ -1593,8 +1674,86 @@ const CONSEJEROS_CENTRO = {
 const CA_CENTRO = [[1,4,"Alex Avila y Layla Pereira"],[5,8,"Ricardo Caballero y Sara Hernandez"],[9,12,"Fabiell Flores y Valeria Cruz"],
  [13,16,"Mario Ponce y Zully Perez"],[17,20,"Gabriel Monzon y Claudia Rapalo"],[21,24,"Luis Garcia y Mercedes Medrano"],[25,28,"Joao Pereira y Jarellys Sanchez"],
  [29,29,"Ricardo Caballero y Sara Hernandez"],[30,30,"Fabiell Flores y Valeria Cruz"],[31,31,"Joao Pereira y Jarellys Sanchez"],[32,32,"Luis Garcia y Mercedes Medrano"]];
-const CONSEJEROS = SES.id==="centro" ? CONSEJEROS_CENTRO : SES.id==="este" ? CONSEJEROS_ESTE : {};
+/* ---------- SPS Oeste: equipo con fotos (“Plantilla Compañerismos FSY”) ----------
+   Cada persona: "Nombre|teléfono (8 dígitos)|Estaca". Grupos de CA de 3 compañías (ca[0] = 1–3 … ca[11] = 34–36; ca[12] = CA de los ambulantes).
+   Fotos recortadas del PDF: img/oeste/<id>.webp (480 px) e img/oeste/t/<id>.webp (112 px, cara al centro).
+   No se piden hasta abrir la ficha o el directorio. ids: dir, k1–k4, a<g>a/b, c<n>a/b, m<j>. */
+const OESTE = {
+ dir:["Carolina Mejía de Sing","Miguel Sing"],
+ k:["Sandy Orellana|32716159|Villanueva","Jared Arita|93697596|Santa Rosa","Katerin Bardales|99354534|Potrerillos","Jairo Acebedo|93114272|Valle de Sula"],
+ ca:["Sarahi Reyes|92156385|Potrerillos;Gabriel Sanchez|89748707|Uyuca","Andrea Martínez|92116487|San Pedro Sula;Jeffrey Orellana|88592051|Merendón",
+  "Diana Garcia||Merendón;Joseph Hernandez|95063726|Potrerillos","Delia Carbajal|88267130|Danlí;Adonay Lopez|94824107|Villanueva",
+  "Lesly Montes|96391709|Santa Rosa de Copán;Harold Castillo|99022062|Villanueva","Emilin Izaguirre|89152442|Villanueva;Maynor Benitez|87889362|Potrerillos",
+  "Biviana Cano|97589752|Villanueva;David Ulloa|98148802|Merendón","Daniella Moncada|96242379|El Carmen;Gabriel Duron|31620317|Villanueva",
+  "Genesis Calderon|99468617|Merendón;Alex Avila|97292836|Choloma","María Valladares|98945833|Bulevar;Jonathan Roque|94050663|Guaymuras",
+  "Monika Gonzales|99681862|La Lima;Julio Ramírez|32538653|La Lima","Arlin Cardenas|88829118|Merendón;Emerson Macias|94092731|Uyuca",
+  "Deseret Rosales|93670461|Danlí;Jairo Fuentes|95743454|Villanueva"],
+ c:[["Moisés 1:39","Catharine Sarmiento|96646095|Potrerillos","Elton Danos|88553968|La Ceiba"],
+  ["Moisés 7:18","Lincy Lara|93091205|Santa Rosa de Copán","Nefy Cardenas|98044908|Merendón"],
+  ["Abraham 3:22–23","Ligia Avila|88149633|Tegucigalpa","Isaac Archaga|96583868|Villanueva"],
+  ["Génesis 1:26–27","Ana Hernandez|88724267|Villanueva","Eddy Israel Turcios|97616727|Miramar"],
+  ["Génesis 39:9","Eloísa Montoya Lopez|89448327|Guaymuras","Stiven Merlín Gutierres Cortes|92088851|La Esperanza"],
+  ["Éxodo 20:3–17","Fabiola Iveth Galdamez Rodríguez|97884900|La Lima","Kawry Helaman Aguilar Alvarado|94201068|La Esperanza"],
+  ["Josué 24:15","Karen Esterly Leiva Castillo|87646934|San Pedro Sula","Moroni Alberto Centeno Zepeda|99034314|Palermo"],
+  ["Proverbios 3:5–6","Debora Maricela Ramos Orellana|92020476|Fesitranh","Angel Xhoel Orellana Espinal|97623050|La Esperanza"],
+  ["Isaías 53:3–5","Astrid Caballero|32972972|Merendón","Erick Gonzales|94983413|Merendón"],
+  ["Malaquías 3:8–10","Andrea Abigaíl Corrales|96138856|Danlí","Fernando Avila Maldonado|89457381|Comayagüela"],
+  ["Mateo 5:14–16","Alison Montoya López|89876680|La Lima","Jonathan Isaac Gomez Rodriguez|93814117|Uyuca"],
+  ["Mateo 11:28–30","Naomi Posso Cartagena|89349786|La Esperanza","Angelo Lozano Fonseca|98256738|Uyuca"],
+  ["Mateo 22:36–39","Virginia Andino Valdez|89846744|Torocagua","Edis Humberto Reyes|99187680|Miramar"],
+  ["Lucas 24:36–39","Hermana Cacho|33791342|La Ceiba","Dany Garcia Pineda|98182933|Villanueva"],
+  ["Juan 3:5","Alessandra Sugeil Funez|32135826|Santa Rosa","Marvin Elias Servellon|33262015|Comayagua"],
+  ["Juan 7:17","Karol Corea Marroquin|93868839|Tegucigalpa","Joshuan Flores Hernandez|96549518|Potrerillos"],
+  ["Juan 17:3","Daniela Moncada Amador|99667424|La Esperanza","Nelson Octavio Benitez|98591717|Potrerillos"],
+  ["1 Corintios 6:19–20","Claudia Zelaya Hernandez|89020535|La Ceiba","Fredy Rodriguez Benitez|99433236|Potrerillos"],
+  ["Efesios 2:19–20","Andrea Moncada Chavez|94832333|La Ceiba","Daniel Ferrusca Castañeda|31751330|Potrerillos"],
+  ["Santiago 1:5–6","Jennifer Sarahi Diaz|87921606|San Pedro Sula","Orbin Garcia Hernandez|95436427|Merendón"],
+  ["1 Nefi 3:7","Gabriela Molina Sanchez|96366930|Fesitranh","Allan Navarro|99638110|Merendón"],
+  ["2 Nefi 2:25","Maria Leiva Martinez|98636557|Torocagua","Juan Carlos Paz|88981388|Merendón"],
+  ["2 Nefi 2:27","Kelly Castellón|94973235|Valle de Sula","Jose Luis Guardado|95355815|Olanchito"],
+  ["2 Nefi 32:3","Carmen Acosta Gonzalez|99215572|Villanueva","Julio Pineda Claros|89633858|Merendón"],
+  ["Mosíah 2:17","Emily Quintanilla Lemus|98739691|Merendón","David Montoya Tampan|92083623|Merendón"],
+  ["Mosíah 3:19","Brithany Mendoza Colindres|94739825|Villanueva","Josue Omar Turcios|95697454|Miramar"],
+  ["Alma 37:35","Elvia Castellanos Trochez|92029920|Villanueva","Kessler Johann Lagos|95767420|Villa Olímpica"],
+  ["Helamán 5:12","Sadia Castillo|98554905|Potrerillos","Jayson Alberto Arrazola Sierra|87586287|Country"],
+  ["Éter 12:27","Ashlee Gamez Lopez|33468618|Valle de Sula","Edgardo José Zavala Novoa|97360173|La Esperanza"],
+  ["Moroni 10:4–5","Lauren Cruz|31405425|Potrerillos","Erick Amador|97731421|Uyuca"],
+  ["José Smith—Historia 1:15–20","Allison Zelaya Rivas|98176237|Merendón","Raul Murillo|98059151|Comayagua"],
+  ["Doctrina y Convenios 1:37–38","Jahamara Martinez Reyes|89700076|Villanueva","Oscar Jared Cálix Vargas|93998955|Olanchito"],
+  ["Doctrina y Convenios 6:36","Nahomi Aguilar|88680625|Villanueva","Anthony Reyes|31872862|Valle de Sula"],
+  ["Doctrina y Convenios 8:2–3","Sofia Ferrera|32590968|Valle de Sula","Jose Luis Portillo Reyes|87656295|Comayagüela"],
+  ["Doctrina y Convenios 13:1","Tirsa Ramirez|95500164|San Pedro Sula","Harold Matute|32481336|Santa Rosa"],
+  ["Doctrina y Convenios 18:10–11","Ania Salinas|98400327|Villa Olímpica","Joao Paz|32329858|San Pedro Sula"]],
+ m:["Alma Sanabria Chavez|32216494|Villanueva","Keyra Barrios|93933957|Villanueva","Kimberly Mejia Rivera|33792739|Villanueva",
+  "Michelle Cortez|33854490|Santa Rosa","Andrea Nuñez|95294983|Santa Rosa","Ashly Lara|33836611|Santa Rosa","Gilberth David Andino|89145422|Torocagua",
+  "Fany Jimenez|92483522|Potrerillos","Arjanie Amador||Potrerillos","Elvia Alejandra Del Cid|95837273|Miramar",
+  "Nicole Morales|92364635|Villanueva","Astrid Corrales|99607314|Danlí","Blanca Fernandez|88333890|Merendón","Moroni Ferrusca|97015591|Potrerillos",
+  "Ada Gomez|92744339|Villanueva","Yansi Hernández|95392611|Valle de Sula","Angelica Zuniga Mazariegos|33603054|Comayagua","Moises Barahona Chavez|33835155|Satélite",
+  "Abi Interiano Moncada|92540113|San Pedro Sula","Yivelin Judith Galeas|32068169|La Lima","Thelma Nicolle Martinez|97361932|Santa Rosa","Julia Michelle Acosta|87863771|La Lima",
+  "Asley Daniela Fuentes|88017607|La Lima","Adriana Marisol Bonilla|88777186|Villa Olímpica","Alexandra Julissa Oliva|96381630|Santa Rosa","Victoria Alejandra Antunez|97025392|Miramar",
+  "Reina Matilde Hernandez|33631704|La Lima","Emmanuel Isaac Montoya|32189825|Miramar","Gennesis Xiomara Flores|97280551|La Ceiba","Karla Fabiola Castillo|92259322|La Lima",
+  "Eunice Mejia|88779260|Palermo","Delmys Arely Martinez|88293363|Merendón","Laura Daiveth Cruz|31471638|Olanchito","Daniela Alejandra Moran|93060767|Palermo",
+  "Yosari Hernandez Rodriguez||Palermo","Mariana Rosicela Rosales|98579510|La Lima"]};
+const EQ = SES.id==="oeste" ? OESTE : null;
+const eqPer = (s,id,rol) => { const [n,t,e]=s.split("|"); return {n,t,e,id,rol}; };
+const eqRango = g => g===13 ? "Ambulantes" : (3*g-2)+"–"+(3*g);
+const eqCA = g => EQ.ca[g-1].split(";").map((s,i)=>eqPer(s,"a"+g+"ab"[i], g===13 ? "CA de los consejeros ambulantes" : "CA · compañías "+eqRango(g)));
+function eqCia(n){ const x=EQ && n>=1 && EQ.c[n-1]; if(!x) return null; const g=Math.ceil(n/3);
+  return {n, g, esc:x[0], p:[1,2].map(i=>eqPer(x[i],"c"+n+"ab"[i-1],(i===1?"Consejera":"Consejero")+" · compañía "+n)), ca:eqCA(g)}; }
+/* Todas las personas, en el orden de la jerarquía (para buscar y para el visor de fotos). */
+let EQ_TODOS = null;
+function eqTodos(){ if(EQ_TODOS) return EQ_TODOS;
+  EQ_TODOS = [...EQ.k.map((s,i)=>eqPer(s,"k"+(i+1),"Coordinación de sesión"))];
+  for(let g=1; g<=13; g++) EQ_TODOS.push(...eqCA(g));
+  for(let n=1; n<=EQ.c.length; n++) EQ_TODOS.push(...eqCia(n).p);
+  EQ_TODOS.push(...EQ.m.map((s,j)=>eqPer(s,"m"+(j+1),"Consejero ambulante")));
+  return EQ_TODOS; }
+const CONSEJEROS = SES.id==="centro" ? CONSEJEROS_CENTRO : SES.id==="este" ? CONSEJEROS_ESTE
+  : EQ ? Object.fromEntries(EQ.c.map((x,i)=>[i+1,[x[1].split("|")[0],x[2].split("|")[0]]])) : {};
 function mostrarConsejeros(){ const n=MI_CIA, c=CONSEJEROS[n], el=$("#cons"); if(!el) return;
+  const x = EQ && eqCia(n);
+  if(x){ el.innerHTML = `<span>Consejeros: ${esc(x.p[0].n)} y ${esc(x.p[1].n)} · CA: ${esc(x.ca[0].n)} y ${esc(x.ca[1].n)}</span><button class="binfo" id="bInfo" aria-label="Ver fotos y teléfonos de la compañía ${n}">${ICO_INFO}Fotos y teléfonos</button>`;
+    el.hidden=false; return; }
   const ca = SES.id==="centro" && n<=SES.cias ? (CA_CENTRO.find(x=>n>=x[0]&&n<=x[1])||[])[2] : "";
   const t = [c? "Consejeros: "+c[0]+" y "+c[1] : "", ca? "CA: "+ca : ""].filter(Boolean).join(" · ");
   if(n && t){ el.textContent=t; el.hidden=false; } else el.hidden=true; }
@@ -1637,6 +1796,7 @@ function dirPanel(){
 }
 $("#modal").addEventListener("change",e=>{ const k=e.target.dataset&&e.target.dataset.dir; if(k) dirEnviar(k,e.target.value.trim()); });
 $("#modal").addEventListener("click",async e=>{
+  if(e.target.id==="dirAbrir" && EQ){ dirOeste(); return; }
   if(e.target.id==="dirAbrir"){ DIR.rows=DIR.rows||{}; dirPanel(); $("#dirMsg").textContent="Cargando…"; await dirCargar(); dirPanel(); }
   if(e.target.id==="admIn"){ const pwd=$("#admPwd").value;
     try{ const j=await (await fetch(SY.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({accion:"admin",ses:SES.id,pwd})})).json();
@@ -1648,11 +1808,88 @@ $("#modal").addEventListener("click",async e=>{
     catch(_){ $("#dirMsg").textContent="No se pudo cambiar (revisa tu conexión)."; } }
 });
 
+/* ---------- Equipo con fotos (SPS Oeste): ficha de la compañía, directorio por jerarquía y visor de fotos ---------- */
+const ICO_INFO = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 10.5v6M12 7.2v.1" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+const ICO_WA = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.1 7.4c.3 0 .5 0 .7.5l.8 1.9c.1.2 0 .5-.1.7l-.6.7c-.1.1-.2.3 0 .5.8 1.4 1.9 2.4 3.3 3.1.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.3.6-.2 1.1-1.2 1.9-2.3 1.9-3.7-.3-6.9-3.4-7.3-7.1 0-1.2.7-2.2 1.5-2.7z" fill="currentColor"/></svg>`;
+const ICO_TEL = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>`;
+const ICO_BUS = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+const ICO_CHEV = `<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const FOTO = (id,chica) => "img/oeste/"+(chica?"t/":"")+id+".webp";
+const telFmt = t => t.slice(0,4)+"-"+t.slice(4);
+const eqWa = p => p.t ? `<a class="wa" href="https://wa.me/504${p.t}" target="_blank" rel="noopener" aria-label="WhatsApp de ${esc(p.n)}, ${telFmt(p.t)}">${ICO_WA}<span>${telFmt(p.t)}</span></a>`
+  : `<span class="wa no">Sin teléfono en la lista</span>`;
+const eqAv = (p,big) => `<button class="av${big?" big":""}" data-foto="${p.id}" aria-label="Ver foto de ${esc(p.n)}"><img src="${FOTO(p.id,1)}" alt="" loading="lazy" decoding="async" width="112" height="112"></button>`;
+const eqPr = (p,rol) => `<div class="pr">${eqAv(p)}<div class="prn"><b>${esc(p.n)}</b><small>${rol?esc(p.rol)+" · ":""}${esc(p.e)}</small></div>${eqWa(p)}</div>`;
+const eqTile = p => `<div class="tile">${eqAv(p,1)}<b>${esc(p.n)}</b><small>${esc(p.e)}</small>${eqWa(p)}</div>`;
+const eqCiaHTML = (x,id) => `<div class="cia${x.n===MI_CIA?" mia":""}"${id?` id="cia-${x.n}"`:""}><div class="ch"><span class="num">${x.n}</span><div><b>Compañía ${x.n}</b><small>${esc(x.esc)}</small></div>${x.n===MI_CIA?`<span class="tu">Tu compañía</span>`:""}</div>${x.p.map(p=>eqPr(p)).join("")}</div>`;
+const eqStk = ps => `<span class="stk">${ps.map(p=>`<img src="${FOTO(p.id,1)}" alt="" loading="lazy" decoding="async" width="32" height="32">`).join("")}</span>`;
+/* Grupo de un CA: se dibuja cerrado; las compañías (y sus fotos) se agregan al abrirlo. */
+const eqGrupo = g => { const ca=eqCA(g), a=3*g-2, mia=MI_CIA>=a&&MI_CIA<=3*g;
+  return `<details class="grp${mia?" mia":""}" data-g="${g}"><summary><span class="rng">${eqRango(g)}</span><span class="gsum"><small>CA</small>${esc(ca[0].n)} y ${esc(ca[1].n)}</span>${eqStk(ca)}${ICO_CHEV}</summary><div class="gb"></div></details>`; };
+function eqLlenar(d){ const b=d.querySelector(".gb"); if(b.childElementCount) return; const g=+d.dataset.g;
+  if(d.dataset.ca){ b.innerHTML = eqCA(g).map(p=>eqPr(p)).join("") + (g<13?`<button class="ir" data-irg="${g}">Ver las compañías ${eqRango(g)} →</button>`:`<button class="ir" data-eqtab="m">Ver los consejeros ambulantes →</button>`); return; }
+  b.innerHTML = `<div class="cabox"><p>Consejeros auxiliares</p>${eqCA(g).map(p=>eqPr(p)).join("")}</div>` + [0,1,2].map(i=>eqCiaHTML(eqCia(3*g-2+i),1)).join(""); }
+const eqNorm = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
+let EQT = "l";
+function eqPintar(){ const B=$("#eqB"); if(!B) return; const q=eqNorm($("#eqQ").value||"");
+  if(q){ const n=+q;
+    if(/^\d+$/.test(q)){ const x=eqCia(n); B.innerHTML = x ? `<p class="eqn">Compañía ${n} · CA: ${esc(x.ca[0].n)} y ${esc(x.ca[1].n)}</p>`+eqCiaHTML(x) : `<p class="empty">No hay compañía ${n}: son de la 1 a la ${EQ.c.length}.</p>`; return; }
+    const r = eqTodos().filter(p=>eqNorm(p.n+" "+p.e).includes(q));
+    B.innerHTML = r.length ? `<p class="eqn">${r.length} ${r.length===1?"persona":"personas"}</p><div class="lst">${r.map(p=>eqPr(p,1)).join("")}</div>` : `<p class="empty">Nadie con “${esc(q)}”.</p>`; return; }
+  if(EQT==="l") B.innerHTML = `<h4>Matrimonio director de sesión</h4>
+    <figure class="dirf"><button data-foto="dir" aria-label="Ver foto del matrimonio director en grande"><img src="${FOTO("dir")}" alt="${esc(EQ.dir.join(" y "))}" loading="lazy" decoding="async" width="760" height="598"></button><figcaption>${esc(EQ.dir[0])}<span>y</span>${esc(EQ.dir[1])}</figcaption></figure>
+    <h4>Coordinadores de sesión</h4><div class="tiles">${eqTodos().slice(0,4).map(eqTile).join("")}</div>
+    <h4>Consejeros auxiliares (CA)</h4>${Array.from({length:13},(_,i)=>eqGrupo(i+1).replace('<details ','<details data-ca="1" ')).join("")}`;
+  if(EQT==="c") B.innerHTML = `<h4>Ir a la compañía</h4><div class="nums">${EQ.c.map((_,i)=>`<button data-ir="${i+1}" class="${i+1===MI_CIA?"mia":""}" aria-label="Compañía ${i+1}">${i+1}</button>`).join("")}</div>
+    <h4>Por consejero auxiliar</h4>${Array.from({length:12},(_,i)=>eqGrupo(i+1)).join("")}`;
+  if(EQT==="m") B.innerHTML = `<div class="cabox" style="margin-top:14px"><p>Sus consejeros auxiliares</p>${eqCA(13).map(p=>eqPr(p)).join("")}</div>
+    <h4>Consejeros ambulantes (${EQ.m.length})</h4><div class="lst">${eqTodos().filter(p=>p.id[0]==="m").sort((a,b)=>a.n.localeCompare(b.n,"es")).map(p=>eqPr(p)).join("")}</div>`;
+}
+function dirOeste(tab, ir){
+  openId=null; if(tab) EQT=tab;
+  $("#modal").innerHTML = `<div class="mh"><h3 id="mT">Directorio de consejeros</h3><p>${esc(SES.nombre)} · toca una foto para verla en grande</p><button class="x" id="close" aria-label="Cerrar">×</button>
+    <div class="eqtabs" role="tablist" aria-label="Secciones">${[["l","Líderes"],["c","Compañías"],["m","Ambulantes"]].map(([k,t])=>`<button role="tab" data-eqtab="${k}" aria-selected="${k===EQT}">${t}</button>`).join("")}</div></div>
+    <div class="mb eq"><label class="eqq">${ICO_BUS}<input id="eqQ" type="search" enterkeyhint="search" placeholder="Buscar nombre, estaca o número" autocomplete="off" aria-label="Buscar en el directorio"></label><div id="eqB"></div></div>`;
+  abrirModal(); $("#shade").scrollTop=0; eqPintar();
+  if(ir) eqIr(ir); else $("#close").focus();
+}
+function eqIr(n){ n=+n; const g=Math.ceil(n/3);
+  if(EQT!=="c"||$("#eqQ").value){ EQT="c"; $("#eqQ").value=""; $("#modal").querySelectorAll("[data-eqtab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.eqtab==="c")); eqPintar(); }
+  const d=$(`#eqB details[data-g="${g}"]`); if(!d) return; eqLlenar(d); d.open=true;
+  const el=$("#cia-"+n)||d; requestAnimationFrame(()=>{ el.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+    el.classList.remove("foco"); void el.offsetWidth; el.classList.add("foco"); }); }
+/* Ficha de la compañía (botón “Fotos y teléfonos” bajo el título). */
+function eqFicha(n){ const x=eqCia(n); if(!x) return; openId=null;
+  $("#modal").innerHTML = `<div class="mh"><h3 id="mT">Compañía ${n}</h3><p>${esc(SES.nombre)} · tus consejeros y tus CA</p><button class="x" id="close" aria-label="Cerrar">×</button></div>
+   <div class="mb eq"><div class="duo">${x.p.map(p=>`<figure class="pc"><button data-foto="${p.id}" aria-label="Ver foto de ${esc(p.n)} en grande" style="background-image:url(${FOTO(p.id,1)})"><img src="${FOTO(p.id)}" alt="${esc(p.n)}" decoding="async" width="480" height="565"></button><b>${esc(p.n)}</b><small>Estaca ${esc(p.e)}</small>${eqWa(p)}</figure>`).join("")}</div>
+   <div class="box"><b>Escritura asignada:</b> ${esc(x.esc)}</div>
+   <h4>Consejeros auxiliares · compañías ${eqRango(x.g)}</h4>${x.ca.map(p=>eqPr(p)).join("")}
+   <button class="sbtn" data-eqdir="${n}">Ver el directorio completo</button></div>`;
+  abrirModal(); $("#close").focus(); }
+/* Visor de una foto en grande: se abre encima; el botón “atrás” del teléfono lo cierra. */
+function eqFoto(id){ let p = id==="dir" ? {n:EQ.dir.join(" y "), rol:"Matrimonio director de sesión", e:"", t:""} : eqTodos().find(x=>x.id===id); if(!p) return;
+  const v=document.createElement("div"); v.className="foto"; v.id="foto"; v.setAttribute("role","dialog"); v.setAttribute("aria-modal","true"); v.setAttribute("aria-label","Foto de "+p.n);
+  v.innerHTML = `<button class="x" id="fotoX" aria-label="Cerrar foto">×</button><figure><img src="${FOTO(id)}" alt="${esc(p.n)}" decoding="async" style="background-image:url(${id==="dir"?"":FOTO(id,1)})"><figcaption><b>${esc(p.n)}</b><small>${esc(p.rol)}${p.e?" · Estaca "+esc(p.e):""}</small>
+    ${p.t?`<div class="acc">${eqWa(p)}<a class="call" href="tel:+504${p.t}">${ICO_TEL}Llamar</a></div>`:""}</figcaption></figure>`;
+  document.body.appendChild(v); history.pushState({modal:1,foto:1},""); $("#fotoX").focus(); }
+const eqFotoCerrar = () => { const v=$("#foto"); if(v){ v.remove(); return true; } return false; };
+document.addEventListener("click",e=>{ const v=$("#foto"); if(v && (e.target===v || e.target.closest("#fotoX"))) history.back(); });
+$("#cons").addEventListener("click",e=>{ if(e.target.closest("#bInfo")) eqFicha(MI_CIA); });
+$("#modal").addEventListener("click",e=>{ if(!EQ) return; const t=e.target.closest("[data-foto],[data-eqtab],[data-ir],[data-irg],[data-eqdir]"); if(!t) return;
+  if(t.dataset.foto) eqFoto(t.dataset.foto);
+  else if(t.dataset.eqtab){ if(!$("#eqB")) return; EQT=t.dataset.eqtab; $("#eqQ").value=""; $("#modal").querySelectorAll("[data-eqtab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.eqtab===EQT)); eqPintar(); $("#shade").scrollTop=0; }
+  else if(t.dataset.ir) eqIr(t.dataset.ir);
+  else if(t.dataset.irg) eqIr(3*t.dataset.irg-2);
+  else if(t.dataset.eqdir) dirOeste("c", t.dataset.eqdir); });
+$("#modal").addEventListener("input",e=>{ if(e.target.id==="eqQ") eqPintar(); });
+/* Un grupo a la vez: al abrir uno se cierran los demás (menos scroll); su contenido se dibuja al abrirlo. */
+$("#modal").addEventListener("toggle",e=>{ const d=e.target; if(!d.matches||!d.matches("details.grp")||!d.open) return; eqLlenar(d);
+  $("#eqB").querySelectorAll("details.grp[open]").forEach(o=>{ if(o!==d && !!o.dataset.ca===!!d.dataset.ca) o.open=false; }); }, true);
+
 $("#bRec").addEventListener("click",()=>panel("Recursos para líderes",
   RECURSOS.map(([t,d,u])=>`<a class="lnk" style="display:block;text-decoration:none;text-align:left" href="${u}" target="_blank" rel="noopener"><b>${esc(t)}</b><br><span class="sub">${esc(d)}</span></a>`).join("")
   +`<button class="sbtn" id="mapaAbrir" style="margin-top:12px">Mapa del colegio</button>`
-  +`<button class="sbtn" id="dirAbrir" style="margin-top:12px">Directorio de consejeros</button>`
-  +`<p class="sub">Los manuales se abren en el lector de PDF del teléfono; el del participante es pesado, ábrelo con buena señal.</p>`));
+  +`<button class="sbtn" id="dirAbrir" style="margin-top:12px">Directorio de consejeros</button>`));
 /* Plano del colegio (de la carpeta de la sesión FSY Este 2026). */
 const mapaPanel = ()=>panel("Mapa del colegio",`<a href="img/mapa.jpg" target="_blank" rel="noopener"><img src="img/mapa.jpg" alt="Plano del colegio: edificios 1 a 5, auditorio, cafetería, patio, canchas y estacionamientos" style="display:block;width:100%;height:auto;border-radius:12px;margin-top:14px;background:#fff"></a><p class="sub">Toca la imagen para abrirla en grande y hacer zoom.</p>`);
 $("#modal").addEventListener("click",e=>{ if(e.target.id==="mapaAbrir") mapaPanel(); });
