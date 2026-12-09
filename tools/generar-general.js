@@ -116,7 +116,7 @@ R('const PANTALLA_SESION = false;', 'const PANTALLA_SESION = !new URLSearchParam
 R('<header><small class="ver" id="ver">', `<div id="regiones" hidden><div class="reg-in"><p class="reg-t">Mi semana FSY</p><p class="reg-s">Elige tu sesión</p>
 <a class="reg-b" href="?sesion=este" data-ses="este">SPS-ESTE</a><a class="reg-b" href="?sesion=centro" data-ses="centro">SPS-CENTRO</a><a class="reg-b" href="?sesion=oeste" data-ses="oeste">SPS-OESTE</a></div></div>
 <header><small class="ver" id="ver">`);
-R('<p class="cons" id="cons" hidden></p></header>', '<p class="cons" id="cons" hidden></p><a class="reg-cambiar" id="bRegion" href="general.html">Cambiar región</a></header>');
+R('<p class="cons" id="cons" hidden></p><button class="binfo bacc" id="bAcc" hidden></button></header>', '<p class="cons" id="cons" hidden></p><button class="binfo bacc" id="bAcc" hidden></button><a class="reg-cambiar" id="bRegion" href="general.html">Cambiar región</a></header>');
 R('header{position:relative}', `header{position:relative}
 #regiones{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:24px 16px}
 #regiones[hidden]{display:none}

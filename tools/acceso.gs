@@ -1,0 +1,162 @@
+/**
+ * Mi semana FSY — acceso con contraseña de SPS Oeste (solo esa sesión).
+ * Va en el MISMO proyecto de Apps Script, como archivo aparte ("acceso").
+ * Lo llaman doGet/doPost de sincronizacion.gs.
+ *
+ * Pestaña "acceso" de la hoja (clave | valor). NUNCA se sube al repositorio:
+ *   pwd/super            superusuario (Carlos): ve todo, cambia de vista, ve y reinicia contraseñas
+ *   pwd/oeste/lectura    lectura general (ambulantes, líderes y CA): ve notas y teléfonos
+ *   pwd/oeste/c<N>       compañía N (1–36; 99 = pruebas): además escribe las notas de SU compañía
+ *   tel/oeste/<id>       teléfono (8 dígitos) de cada persona del directorio (ids como en img/oeste/)
+ *   priv/oeste/c<N>      "1" si la compañía N oculta sus notas (solo ella y el superusuario las ven)
+ * Las notas siguen en la pestaña "datos", con claves "c<N>/oeste/…".
+ * Las contraseñas son de 6 dígitos (la app solo deja escribir números). Se comparan sin espacios.
+ * Al reiniciar una contraseña, el teléfono que usaba la vieja pierde la sesión en su siguiente consulta.
+ */
+const ACC_SES = "oeste";
+const ACC_PWD = /^\d{6}$/;
+
+function accHoja_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName("acceso");
+  if (!sh) { sh = ss.insertSheet("acceso"); sh.getRange("A:B").setNumberFormat("@"); }
+  return sh;
+}
+function accMapa_() {
+  const sh = accHoja_(), n = sh.getLastRow(), m = {};
+  if (n) sh.getRange(1, 1, n, 2).getValues().forEach(r => { if (String(r[0])) m[String(r[0])] = String(r[1]); });
+  return m;
+}
+function accGuardar_(filas) { // filas: {clave: valor}
+  const sh = accHoja_(), n = sh.getLastRow(), datos = n ? sh.getRange(1, 1, n, 2).getValues() : [], idx = {}, nuevas = [];
+  datos.forEach((r, i) => { idx[String(r[0])] = i; });
+  Object.keys(filas).forEach(k => {
+    const v = String(filas[k]);
+    if (idx[k] === undefined) nuevas.push([k, v]); else sh.getRange(idx[k] + 1, 2).setValue(v);
+  });
+  if (nuevas.length) sh.getRange(sh.getLastRow() + 1, 1, nuevas.length, 2).setValues(nuevas);
+}
+const accNorm_ = s => String(s || "").trim().toLowerCase();
+
+/* Rol de una contraseña: {rol:"super"} | {rol:"lectura"} | {rol:"cia", cia:N} | null. */
+function accRol_(pwd, m) {
+  pwd = accNorm_(pwd); if (!pwd) return null;
+  m = m || accMapa_();
+  if (m["pwd/super"] && pwd === accNorm_(m["pwd/super"])) return { rol: "super" };
+  const P = "pwd/" + ACC_SES + "/";
+  for (const k in m) {
+    if (k.indexOf(P) !== 0 || pwd !== accNorm_(m[k])) continue;
+    const nombre = k.slice(P.length), c = /^c(\d+)$/.exec(nombre);
+    if (nombre === "lectura") return { rol: "lectura" };
+    if (c) return { rol: "cia", cia: Number(c[1]) };
+  }
+  return null;
+}
+const accPuedeLeer_ = (r, cia, m) => !!r && (r.rol === "super" || (r.rol === "cia" && r.cia === cia) || m["priv/" + ACC_SES + "/c" + cia] !== "1");
+const accPuedeEscribir_ = (r, cia) => !!r && (r.rol === "super" || (r.rol === "cia" && r.cia === cia));
+const accEsFilaOeste_ = key => /^c\d+\/oeste\//.test(key);
+const accCiaDeFila_ = key => Number(/^c(\d+)\//.exec(key)[1]);
+function accTels_(m) {
+  const P = "tel/" + ACC_SES + "/", t = {};
+  for (const k in m) if (k.indexOf(P) === 0 && m[k]) t[k.slice(P.length)] = m[k];
+  return t;
+}
+/* Contraseña nueva: 6 dígitos, distinta de todas las demás. */
+function accNueva_(m) {
+  const usadas = {}; for (const k in m) if (k.indexOf("pwd/") === 0) usadas[accNorm_(m[k])] = 1;
+  for (;;) { const p = String(100000 + Math.floor(Math.random() * 900000)); if (!usadas[p]) return p; }
+}
+/* Freno contra quien prueba números al azar. Lo cuenta el servidor (no el teléfono), así que no sirve
+   abrir una ventana de incógnito, borrar datos ni cambiar de teléfono:
+   ACC_MAX_FALLOS contraseñas equivocadas (contando todos los teléfonos) → nadie puede INICIAR sesión durante
+   ACC_ESPERA segundos (fijos: intentar durante la espera no la alarga). Al terminar, otra vez ACC_MAX_FALLOS intentos.
+   Los fallos sueltos se olvidan después de ACC_ESPERA sin fallar. Las sesiones ya abiertas siguen funcionando. */
+const ACC_MAX_FALLOS = 10, ACC_ESPERA = 1200;
+const accCache_ = () => CacheService.getScriptCache();
+const accFrenado_ = () => accCache_().get("acc-freno") === "1";
+function accFallo_() {
+  const c = accCache_(), n = Number(c.get("acc-fallos") || 0) + 1;
+  if (n >= ACC_MAX_FALLOS) { c.put("acc-freno", "1", ACC_ESPERA); c.remove("acc-fallos"); }
+  else c.put("acc-fallos", String(n), ACC_ESPERA);
+}
+function accRespuesta_(r, m) {
+  return { ok: true, rol: r.rol, cia: r.cia || 0, tels: accTels_(m), priv: r.rol === "cia" ? m["priv/" + ACC_SES + "/c" + r.cia] === "1" : false };
+}
+
+/* POST {accion:"acc-login"|"acc-check", pwd}           → {ok, rol, cia, tels, priv} | {error:"pwd"|"sesion"|"espera" (freno)}
+   POST {accion:"acc-priv", pwd, cia, priv:true|false}    → la compañía (o el superusuario) oculta o muestra sus notas
+   POST {accion:"acc-lista", pwd:super}                   → {claves:{lectura, c1…c36, c99}}
+   POST {accion:"acc-reset", pwd:super, rol:"lectura"|"c<N>"} → {ok, pwd} (contraseña nueva; la vieja deja de servir)
+   POST {accion:"acc-tels", pwd:super, tels:{id:"99998888"}} → actualiza teléfonos
+   POST {accion:"acc-set", pwd:super, claves:{super?, lectura?, c<N>?}} → fija contraseñas de 6 dígitos (todas distintas)
+   POST {accion:"acc-seed", k:CLAVE, filas:{…}}           → carga inicial; solo si todavía no hay superusuario */
+function accPost_(b) {
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const m = accMapa_();
+    if (b.accion === "acc-seed") {
+      if (b.k !== CLAVE) return json_({ error: "clave" });
+      if (m["pwd/super"]) return json_({ error: "ya" });
+      const f = b.filas || {}, ok = {};
+      Object.keys(f).forEach(k => { if (/^(pwd|tel|priv)\//.test(k)) ok[k] = String(f[k]); });
+      if (!ok["pwd/super"]) return json_({ error: "falta-super" });
+      accGuardar_(ok);
+      return json_({ ok: true, filas: Object.keys(ok).length });
+    }
+    if (b.accion === "acc-login") { // con el freno puesto no se dice si la contraseña sirve o no
+      if (accFrenado_()) return json_({ error: "espera" });
+      const r0 = accRol_(b.pwd, m);
+      if (!r0) { accFallo_(); return json_({ error: "pwd" }); }
+      return json_(accRespuesta_(r0, m));
+    }
+    const r = accRol_(b.pwd, m);
+    if (b.accion === "acc-check") return json_(r ? accRespuesta_(r, m) : { error: "sesion" });
+    if (!r) return json_({ error: "sesion" });
+    if (b.accion === "acc-priv") {
+      const c = Number(b.cia);
+      if (!accPuedeEscribir_(r, c)) return json_({ error: "permiso" });
+      accGuardar_({ ["priv/" + ACC_SES + "/c" + c]: b.priv ? "1" : "0" });
+      return json_({ ok: true, priv: !!b.priv });
+    }
+    if (r.rol !== "super") return json_({ error: "permiso" });
+    const P = "pwd/" + ACC_SES + "/";
+    if (b.accion === "acc-lista") {
+      const claves = {};
+      for (const k in m) if (k.indexOf(P) === 0) claves[k.slice(P.length)] = m[k];
+      return json_({ ok: true, claves: claves, privs: Object.keys(m).filter(k => k.indexOf("priv/" + ACC_SES + "/") === 0 && m[k] === "1").map(k => k.split("/").pop()) });
+    }
+    if (b.accion === "acc-reset") {
+      const rol = String(b.rol || "");
+      if (!/^(lectura|c\d{1,2})$/.test(rol)) return json_({ error: "rol" });
+      const nueva = accNueva_(m);
+      accGuardar_({ [P + rol]: nueva });
+      return json_({ ok: true, pwd: nueva });
+    }
+    if (b.accion === "acc-set") {
+      const c = b.claves || {}, f = {}, final = {};
+      for (const k in m) if (k.indexOf("pwd/") === 0) final[k] = accNorm_(m[k]);
+      for (const k in c) {
+        if (!/^(super|lectura|c\d{1,2})$/.test(k) || !ACC_PWD.test(String(c[k]))) return json_({ error: "formato", rol: k });
+        const fila = k === "super" ? "pwd/super" : P + k; f[fila] = String(c[k]); final[fila] = String(c[k]);
+      }
+      const vals = Object.keys(final).map(k => final[k]);
+      if (new Set(vals).size !== vals.length) return json_({ error: "repetidas" });
+      accGuardar_(f);
+      return json_({ ok: true, filas: Object.keys(f).length });
+    }
+    if (b.accion === "acc-tels") {
+      const f = {}; Object.keys(b.tels || {}).forEach(id => { if (/^[a-z0-9]+$/.test(id)) f["tel/" + ACC_SES + "/" + id] = String(b.tels[id]).replace(/\D/g, ""); });
+      accGuardar_(f);
+      return json_({ ok: true });
+    }
+    return json_({ error: "accion" });
+  } finally { lock.releaseLock(); }
+}
+
+/* Para doGet/doPost con la clave general: reglas de las filas "c<N>/oeste/…".
+   Devuelve null si la contraseña enviada ya no sirve (el teléfono debe cerrar la sesión). */
+function accContexto_(pwd) {
+  const m = accMapa_(), r = accRol_(pwd, m);
+  if (pwd && !r) return null;
+  return { m: m, r: r };
+}

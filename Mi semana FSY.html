@@ -49,7 +49,7 @@ header p{margin:6px 0 18px;color:#c9d6ec;max-width:62ch}
 .days button b{display:block;font-family:Archivo;font-size:18px}
 .days button small{font-size:13px}
 .days button[aria-selected=true]{background:var(--bg);color:var(--ink)}
-main{max-width:1000px;margin:0 auto;padding:22px max(4vw,14px) 60px}
+main{max-width:1000px;margin:0 auto;padding:22px max(4vw,14px) 80px} /* abajo: lo justo para que el botón flotante no tape el último texto */
 .top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;justify-content:space-between;margin-bottom:14px}
 .top h2{font-size:clamp(24px,3.4vw,32px)}
 .theme{color:var(--mute);margin:4px 0 0}
@@ -82,7 +82,6 @@ body:has(.fiesta) #bAhora{bottom:170px}
 .row.foco{animation:foco 2.2s ease-out}
 @keyframes foco{0%,35%{background:color-mix(in srgb,var(--coral) 45%,transparent);outline:3px solid var(--coral);outline-offset:-3px}100%{outline-color:transparent}}
 @media (prefers-reduced-motion:reduce){.row.foco{animation:none;outline:3px solid var(--coral);outline-offset:-3px}}
-.noshare{margin:22px 0 90px;text-align:center;font-weight:700;font-size:14px;color:var(--mute);letter-spacing:.02em}
 .row.now{background:color-mix(in srgb,var(--coral) 16%,transparent);box-shadow:inset 6px 0 0 var(--coral)}
 .nowtag{display:inline-block;margin-top:4px;background:var(--coral);color:#fff;font:700 12px "Source Sans 3",sans-serif;padding:2px 8px;border-radius:20px;animation:latido 1.6s ease-in-out infinite}
 @keyframes latido{50%{opacity:.55}}
@@ -121,7 +120,7 @@ header{position:relative}
 .eqq svg{width:18px;height:18px;color:var(--mute);flex:none}
 .eqq input{flex:1;border:0;background:none;min-height:46px;font-size:16px;outline:none;min-width:0}
 .eqn{margin:4px 0 0;color:var(--mute);font-size:13px}
-.av{flex:none;width:var(--av);height:var(--av);padding:0;border:0;border-radius:50%;overflow:hidden;background:var(--sand);box-shadow:0 0 0 2px var(--card),0 0 0 3px var(--line)}
+.av{display:block;flex:none;width:var(--av);height:var(--av);padding:0;border:0;border-radius:50%;overflow:hidden;background:var(--sand);box-shadow:0 0 0 2px var(--card),0 0 0 3px var(--line)}
 .av img{display:block;width:100%;height:100%;object-fit:cover}
 .av.big{--av:76px}
 .pr{display:grid;grid-template-columns:var(--av) minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:10px 0}
@@ -176,19 +175,86 @@ header{position:relative}
 .lst .pr{border-top:1px solid var(--line)}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
 .pc{margin:0;display:flex;flex-direction:column;gap:4px;text-align:center;align-items:center}
-.pc>button{display:block;padding:0;border:0;border-radius:14px;overflow:hidden;width:100%;aspect-ratio:4/5;background:var(--sand) center/cover no-repeat;margin-bottom:6px}
+.pc>.pcf{display:block;padding:0;border:0;border-radius:14px;overflow:hidden;width:100%;aspect-ratio:4/5;background:var(--sand) center/cover no-repeat;margin-bottom:6px}
 .pc img{display:block;width:100%;height:100%;object-fit:cover}
 .pc b{line-height:1.2}
 .pc small{color:var(--mute);font-size:13px;margin-bottom:4px}
 .foto{position:fixed;inset:0;z-index:20;background:rgba(6,10,18,.93);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;animation:aparece .2s ease-out}
 .foto figure{margin:auto;width:min(420px,100%);display:flex;flex-direction:column;gap:12px;color:#fff;text-align:center}
-.foto img{display:block;width:100%;max-height:66vh;object-fit:contain;border-radius:16px;background:#1b2537 center/cover no-repeat}
+.foto img{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain;border-radius:16px;background:#1b2537 center/cover no-repeat}
 .foto b{display:block;font:800 21px Archivo,sans-serif}
 .foto small{display:block;color:#c9d6ec;font-size:14px;margin-top:2px}
 .foto .acc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:4px}
 .foto .wa{min-height:44px;font-size:16px;padding:8px 16px 8px 12px}
 .foto .call{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:700}
 .foto .call svg{width:18px;height:18px}
+/* Toda la tarjeta abre el visor (el nombre es el botón; su ::after la cubre). */
+.pr,.tile,.pc{position:relative}
+.tile,.pc{border-radius:12px}
+.prb{all:unset;cursor:pointer;display:block;-webkit-tap-highlight-color:transparent}
+.prb::after{content:"";position:absolute;inset:0;border-radius:12px}
+.prb:focus-visible::after{outline:3px solid var(--coral);outline-offset:2px}
+.pr:hover,.tile:hover{background:color-mix(in srgb,var(--sand) 70%,transparent)}
+.pr:active,.tile:active,.pc:active{background:var(--sand)}
+.pr .wa,.tile .wa,.pc .wa{position:relative;z-index:1}
+.pr{margin:0 -8px;padding:10px 8px}
+.wa.lock{border:1px dashed var(--line);background:none;color:var(--mute);font:600 13px "Source Sans 3",sans-serif;cursor:pointer}
+.wa.lock svg{width:14px;height:14px}
+.foto .wa.lock{color:#fff;border-color:rgba(255,255,255,.5);font-size:15px}
+/* Sesión (SPS Oeste) */
+.bacc{display:flex;margin:-6px 0 14px;max-width:100%}
+.bacc.on{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25);color:#dfe8f7}
+.acc-aviso{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:14px}
+.acc-aviso svg{width:18px;height:18px;flex:none;color:var(--coral)}
+.acc-aviso span{flex:1 1 200px;font-weight:600}
+.vista{display:flex;flex-wrap:wrap;gap:8px}
+.vista .btn[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.clist{border-top:1px solid var(--line)}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.crow small{display:block;color:var(--mute);font-size:12.5px;line-height:1.3}
+.crow code{font:700 15px Consolas,ui-monospace,monospace;background:var(--sand);border-radius:8px;padding:4px 8px;user-select:all}
+.crow .btn{min-height:38px;padding:6px 10px;font-size:14px}
+.acc form{margin-top:12px}
+/* Compañías una por una (acordeón) */
+.ciad>summary .rng{min-width:46px;font-size:18px}
+.grp.marca{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 12%,var(--card))}
+.grp.marca .rng{background:var(--coral)}
+.nums button.marca{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 22%,var(--card))}
+.marcaley{margin:6px 0 0;font-size:14px;font-weight:700;color:var(--coral)}
+.grp>.gb{padding:0}
+.gbi{padding:0 12px 12px}
+.sect{margin:14px 0 2px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.esc{margin:4px 0 0;font-size:14px}
+.comp{margin:0;padding:2px 0 10px;font-size:13px;color:var(--mute)}
+.cia.sola{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
+/* Jóvenes: fondo rosado (señoritas) o azul (jóvenes), sin columna de sexo */
+.mb .jov{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.ciad .gsum{font-size:15px;line-height:1.25}
+.jov li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;position:relative}
+.jf{background:light-dark(#fde8f0,#40232f)}
+.jm{background:light-dark(#e3eefc,#1c3050)}
+.jn{flex:1;min-width:0}.jn b{display:block;line-height:1.25}.jn small{color:var(--mute);font-size:13px}
+.jov .wa{flex:none}
+.jir{all:unset;cursor:pointer;flex:1;min-width:0}.jir b{display:block}.jir small{color:var(--mute);font-size:13px}
+.jir::after{content:"";position:absolute;inset:0;border-radius:12px}
+.jir:focus-visible::after{outline:3px solid var(--coral);outline-offset:2px}
+.jflecha{color:var(--mute);font-weight:700}
+.jley{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;margin:6px 0 0;font-size:12.5px;color:var(--mute)}
+.jley i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:-6px;vertical-align:-2px}
+.jvac{margin:4px 0 0;color:var(--mute);font-style:italic}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Solo lectura: aviso y mensaje al tocar */
+.ro textarea[readonly],.ro input[readonly]{background:var(--sand);color:var(--mute)}
+.ro .opt,.ro .chk{opacity:.75}
+.acc-aviso.sacude{animation:sacude .4s}
+@keyframes sacude{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.toast{position:fixed;left:50%;bottom:20px;z-index:25;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.2s;display:flex;align-items:center;gap:10px;
+ width:max-content;max-width:calc(100% - 24px);background:#142033;color:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-weight:600}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast svg{width:18px;height:18px;flex:none;color:#ff8a73}
+.toast .btn{min-height:36px;padding:6px 12px;background:#fff;color:#1d3a6b;border:0;flex:none}
+@media (prefers-reduced-motion:reduce){.acc-aviso.sacude{animation:none}.toast{transition:none}}
+.pin{font:700 24px/1 Consolas,ui-monospace,monospace!important;letter-spacing:.35em;text-align:center;max-width:12ch}
 @media (prefers-reduced-motion:reduce){.foto{animation:none}.chev{transition:none}.cia.foco{animation:none;outline:3px solid var(--coral)}}
 /* CELEBRACION:INICIO (sábado; en la general sin modo prueba) */
 .fiesta{position:fixed;left:12px;right:12px;bottom:14px;max-width:520px;margin:0 auto;z-index:8;display:flex;gap:12px;align-items:flex-start;padding:14px 44px 14px 16px;border-radius:14px;background:var(--sand);color:var(--ink);border-left:4px solid var(--coral);box-shadow:0 10px 30px rgba(0,0,0,.18);animation:aparece .6s ease-out}
@@ -251,7 +317,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 </style>
 </head>
 <body>
-<header><small class="ver" id="ver">v1.037</small><h1 id="h1">Compañía 36</h1><p class="cons" id="cons" hidden></p></header>
+<header><small class="ver" id="ver">v1.042</small><h1 id="h1">Compañía 36</h1><p class="cons" id="cons" hidden></p><button class="binfo bacc" id="bAcc" hidden></button></header>
 <div class="bar">
   <div class="fila"><div class="mode" role="group" aria-label="Vista"><button id="mC" aria-pressed="true">Consejero</button><button id="mP" aria-pressed="false">Participante</button></div></div>
   <nav class="days" id="days" role="tablist" aria-label="Días"></nav>
@@ -279,7 +345,6 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
     <button class="btn" id="bSync" hidden>Sincronizar</button>
   </div>
   <p class="status" id="status">Cargando tus datos…</p>
-  <p class="noshare">No compartir con los jóvenes</p>
 </main>
 <button id="bAhora" type="button" title="Ir a la actividad de ahora" aria-label="Ir a la actividad de ahora"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button>
 <div class="shade" id="shade" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mT" id="modal"></div></div>
@@ -1265,8 +1330,9 @@ const status = m => { $("#status").textContent = m; };
 const allActs = () => DAYS.flatMap(d=>d.acts.map(a=>({...a,day:d})));
 const find = id => allActs().find(a=>a.id===id);
 
-function local(){ try{ const v = localStorage.getItem(KEY); if(v) S = {...S,...JSON.parse(v)}; }catch(e){} }
+function local(){ if(NOTAS_LOGIN && !ACC.rol) return; try{ const v = localStorage.getItem(KEY); if(v) S = {...S,...JSON.parse(v)}; }catch(e){} }
 function save(){
+  if(!notasEditables()) return; // SPS Oeste: sin permiso de escribir esta compañía
   try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){}
   syncMark();
   clearTimeout(timer);
@@ -1326,19 +1392,20 @@ function syncMark(){
   if(syncOn()){ clearTimeout(pushT); pushT=setTimeout(push,1500); }
 }
 async function push(){
-  const keys=Object.keys(SY.dirty); if(!syncOn()||!keys.length) return;
+  const keys=Object.keys(SY.dirty); if(!syncOn()||!keys.length||!notasEditables()) return;
   const f=flat(), rows=keys.map(k=>({key:PFX+SES.ns+k,value:k in f?f[k]:"null",updated:SY.ts[k]||Date.now(),by:SY.by||""}));
   try{
-    const r=await fetch(SY.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({k:SY.k,c:CP,rows})});
-    const j=await r.json(); if(j.error) throw new Error(j.error);
+    const r=await fetch(SY.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({k:SY.k,c:CP,rows,...(NOTAS_LOGIN?{p:ACC.pwd||""}:{})})});
+    const j=await r.json(); if(j.error==="sesion"){ accPerdida(); return; } if(j.error) throw new Error(j.error);
     keys.forEach(k=>delete SY.dirty[k]); sySave(); status("Sincronizado · "+new Date().toLocaleTimeString());
   }catch(e){ status("Sin conexión con la base de datos: se guardó en este teléfono y se enviará al reconectarse."); }
 }
 async function pull(){
-  if(!syncOn()||pulling) return; pulling=true;
+  if(!syncOn()||pulling||(NOTAS_LOGIN&&!ACC.rol)) return; pulling=true;
   try{
-    const r=await fetch(SY.url+"?k="+encodeURIComponent(SY.k)+(CP?"&cia="+CP:"")+"&t="+Date.now()); const j=await r.json();
+    const r=await fetch(SY.url+"?k="+encodeURIComponent(SY.k)+(CP?"&cia="+CP:"")+accP()+"&t="+Date.now()); const j=await r.json();
     if(j.error) throw new Error(j.error);
+    accLeer(j);
     let changed=false;
     (j.rows||[]).forEach(row=>{
       const mc=/^c(\d+)\/cal$/.exec(String(row.key));
@@ -1360,7 +1427,7 @@ async function pull(){
       if(!$("#shade").classList.contains("on")) render(); }
     status("Sincronizado · "+new Date().toLocaleTimeString());
     push();
-  }catch(e){ status(e.message==="clave"? "La clave de sincronización no es correcta." : "Sin conexión con la base de datos: se guardará en este teléfono y se enviará al reconectarse."); }
+  }catch(e){ if(e.message==="sesion"){ accPerdida(); return; } status(e.message==="clave"? "La clave de sincronización no es correcta." : "Sin conexión con la base de datos: se guardará en este teléfono y se enviará al reconectarse."); }
   finally{ pulling=false; }
 }
 function syncFromHash(){
@@ -1375,6 +1442,7 @@ function syncLink(page){ const k = page ? SY.kg : SY.k; if(!k) return null;
 function syncStart(){
   syncFromHash(); SY.url = HOJA; SY.k = CLAVE_HOJA; lastFlat=flat();
   if(!syncOn()) return;
+  if(NOTAS_LOGIN && !ACC.rol) status("Inicia sesión (arriba) para ver y escribir las notas de la compañía.");
   pull(); setInterval(()=>{ if(document.visibilityState==="visible") pull(); },20000);
   document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") pull(); else push(); });
   window.addEventListener("online",pull);
@@ -1388,6 +1456,138 @@ function syncPanel(){
   ${syncOn()?`<button class="lnk" id="syCopy">Copiar enlace</button><button class="lnk" id="syCopyG">Copiar enlace de la versión general</button>`:""}
   <p class="sub" id="syMsg"></p>`);
 }
+
+/* ---------- Acceso con contraseña: SOLO SPS Oeste (servidor: tools/acceso.gs) ----------
+   Sin sesión: no se ven los teléfonos y, en la versión general, no se ven ni se editan las notas de compañía.
+   Lectura general (ambulantes, líderes, CA): ve notas y teléfonos. Compañía N: además escribe las notas de SU compañía
+   y puede ocultarlas. Superusuario: todo; puede “ver como” lectura, compañía 99 o sin sesión, y ve / reinicia contraseñas.
+   La sesión no vence: solo se cierra si alguien toca “Cerrar sesión” o si la contraseña se reinicia (el servidor responde "sesion"). */
+const LOGIN = SES.id==="oeste", ACCK = "fsy-acceso"+SES.suf, ACCSK = "fsy-acceso-super"+SES.suf;
+const NOTAS_LOGIN = LOGIN && !!PFX; // la versión personal guarda el plan propio de Carlos: no lo bloquea
+let ACC = (()=>{ try{ return LOGIN && JSON.parse(localStorage.getItem(ACCK)) || {}; }catch(e){ return {}; } })(); // {pwd, rol, cia, tels, priv}
+let NOTAS_OCULTAS = false; // la compañía que se está viendo ocultó sus notas y esta sesión no puede leerlas
+const accGuardar = () => { try{ if(ACC.rol) localStorage.setItem(ACCK,JSON.stringify(ACC)); else localStorage.removeItem(ACCK); }catch(e){} };
+const accSuper = () => { try{ return localStorage.getItem(ACCSK)||""; }catch(e){ return ""; } };
+const accP = () => NOTAS_LOGIN && ACC.pwd ? "&p="+encodeURIComponent(ACC.pwd) : "";
+const notasVisibles = () => !NOTAS_LOGIN || (!!ACC.rol && !NOTAS_OCULTAS);
+const notasEditables = () => !NOTAS_LOGIN || ACC.rol==="super" || (ACC.rol==="cia" && ACC.cia===MI_CIA);
+const accNombre = r => r.rol==="super" ? "Superusuario" : r.rol==="lectura" ? "Lectura general" : r.rol==="cia" ? "Compañía "+r.cia+(r.cia===99?" (pruebas)":"") : "Sin sesión";
+async function accPost(body){ const r=await fetch(HOJA,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}); return r.json(); }
+/* Borra lo guardado de las notas de compañía en este teléfono (al perder la sesión o si la compañía las ocultó). */
+function accLimpiarNotas(){ if(!NOTAS_LOGIN) return; S={choices:{},custom:{},notes:{},done:{},general:"",fields:{}}; SY.ts={}; SY.dirty={}; lastFlat=flat();
+  try{ localStorage.removeItem(KEY); localStorage.setItem(SK,JSON.stringify({ts:{},dirty:{}})); }catch(e){} }
+function accPerdida(){ ACC={}; accGuardar(); accLimpiarNotas(); render(); accPintar();
+  status("Tu contraseña cambió: vuelve a iniciar sesión."); if($("#shade").classList.contains("on")&&$("#accMsg")) accPanel("Tu contraseña cambió: entra con la nueva."); }
+/* Lo que el servidor dice al sincronizar: si la compañía ocultó sus notas y si siguen ocultas. */
+function accLeer(j){ if(!NOTAS_LOGIN) return;
+  if(ACC.rol==="cia" && ACC.cia===MI_CIA && "priv" in j){ ACC.priv=!!j.priv; accGuardar(); }
+  const oc = j.leer===false; if(oc!==NOTAS_OCULTAS){ NOTAS_OCULTAS=oc; if(oc){ accLimpiarNotas(); render(); } } }
+function accPintar(){ const b=$("#bAcc"); if(!b) return; if(!LOGIN||PANTALLA_SESION){ b.hidden=true; return; }
+  const sup=accSuper();
+  b.innerHTML = (ACC.rol? ICO_OK : ICO_CANDADO) + esc(ACC.rol? (ACC.rol!=="super"&&sup? "Viendo como: " : "Sesión: ")+accNombre(ACC) : sup? "Viendo como: sin sesión" : "Iniciar sesión");
+  b.classList.toggle("on",!!ACC.rol); b.hidden=false; }
+/* Entra con una contraseña; luego recarga para traer las notas con los permisos nuevos. */
+async function accEntrar(pwd, msgEl){
+  try{ const j=await accPost({accion:"acc-login",pwd});
+    if(j.error){ if(msgEl) msgEl.textContent = j.error==="espera" ? "Se hicieron 10 intentos equivocados. Espera 20 minutos y vuelve a intentarlo." : "Esa contraseña no es correcta."; return false; }
+    ACC={pwd:pwd.trim(),rol:j.rol,cia:j.cia,tels:j.tels||{},priv:!!j.priv}; accGuardar();
+    if(j.rol==="super"){ try{ localStorage.setItem(ACCSK,pwd.trim()); }catch(e){} }
+    accLimpiarNotas();
+    if(NOTAS_LOGIN && j.rol==="cia" && j.cia!==MI_CIA){ try{ localStorage.setItem("fsy-general-company"+SES.suf,String(j.cia)); sessionStorage.setItem("fsy-dia",cur); }catch(e){} }
+    location.reload(); return true;
+  }catch(e){ if(msgEl) msgEl.textContent="Sin conexión: inténtalo cuando tengas internet."; return false; }
+}
+/* Revisa que la contraseña guardada siga sirviendo (al abrir y al volver a la app) y trae los teléfonos al día. */
+let accRevisado = 0;
+async function accRevisar(){ if(!LOGIN || PANTALLA_SESION || Date.now()-accRevisado<60000) return; accRevisado=Date.now();
+  const sup=accSuper();
+  if(sup && ACC.pwd!==sup){ try{ const j=await accPost({accion:"acc-check",pwd:sup}); if(j.error==="sesion") localStorage.removeItem(ACCSK); }catch(e){} }
+  if(!ACC.pwd) return;
+  try{ const j=await accPost({accion:"acc-check",pwd:ACC.pwd});
+    if(j.error==="sesion"){ accPerdida(); return; }
+    if(j.ok){ ACC.rol=j.rol; ACC.cia=j.cia; ACC.tels=j.tels||{}; ACC.priv=!!j.priv; accGuardar(); accPintar(); }
+  }catch(e){} }
+let ACC_LISTA = null;
+function accPanel(msg){
+  const sup=accSuper(), yo=ACC.rol==="super";
+  let h = "";
+  if(!ACC.rol) h = `<p>Podrás hacer notas en tu compañía asignada y ver la información completa del directorio.</p>
+    <form class="add" id="accForm"><input id="accPwd" class="pin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" enterkeyhint="go" aria-label="Contraseña de 6 dígitos" required><button class="btn pri" id="accIn">Entrar</button></form>
+    <p class="sub">Solo se pide una vez en este teléfono.</p>`;
+  else h = `<div class="box"><b>${esc((sup&&!yo?"Viendo como: ":"Entraste como: ")+accNombre(ACC))}</b><br><span class="sub">${
+      ACC.rol==="super"? "Ves y editas las notas de todas las compañías, y los teléfonos."
+      : ACC.rol==="lectura"? "Ves las notas de las compañías (menos las ocultas) y los teléfonos."
+      : "Escribes las notas de tu compañía; ves las de las demás (menos las ocultas) y los teléfonos."}</span></div>`
+    + (ACC.rol==="cia" && NOTAS_LOGIN? `<label class="chk"><input type="checkbox" id="accPriv" ${ACC.priv?"checked":""}> Ocultar las notas de mi compañía</label><p class="sub">Marcado: solo ustedes dos y el administrador las ven. Sin marcar: las ven también los líderes y los demás consejeros.</p>` : "");
+  if(sup) h += `<h4>Ver como</h4><div class="vista" role="group" aria-label="Ver como">${[["super","Superusuario"],["lectura","Lectura general"],...(NOTAS_LOGIN?[["c99","Compañía 99"]]:[]),["nada","Sin sesión"]].map(([k,t])=>{
+      const act = k==="super"? yo : k==="lectura"? ACC.rol==="lectura" : k==="c99"? ACC.rol==="cia"&&ACC.cia===99 : !ACC.rol;
+      return `<button class="btn" data-vista="${k}" aria-pressed="${act}">${t}</button>`; }).join("")}</div>
+    <h4>Contraseñas · ${esc(SES.nombre)}</h4><p class="sub">Al reiniciar una, quien la use pierde la sesión y tiene que entrar con la nueva.</p><div id="accLista" class="clist">Cargando…</div>`;
+  if(ACC.rol) h += `<button class="lnk" id="accOut">${sup? "Cerrar la sesión de superusuario en este teléfono" : "Cerrar sesión en este teléfono"}</button>`;
+  panel(ACC.rol||sup? "Tu sesión" : "Iniciar sesión", `<div class="acc">${h}<p class="sub" id="accMsg" role="status">${esc(msg||"")}</p></div>`);
+  if(sup) accCargarLista(); else if(!ACC.rol) $("#accPwd").focus();
+}
+async function accCargarLista(){ const el=$("#accLista"); if(!el) return;
+  try{ const j=await accPost({accion:"acc-lista",pwd:accSuper()}); if(j.error) throw new Error(j.error);
+    ACC_LISTA=j.claves||{}; const priv=new Set(j.privs||[]);
+    const fila=(k,t,s)=>`<div class="crow"><div><b>${esc(t)}</b>${s?`<small>${esc(s)}</small>`:""}</div><code>${esc(ACC_LISTA[k]||"—")}</code><button class="btn" data-reset="${k}" aria-label="Reiniciar la contraseña de ${esc(t)}">Reiniciar</button></div>`;
+    el.innerHTML = fila("lectura","Lectura general","Ambulantes, líderes y CA")
+      + Array.from({length:SES.cias},(_,i)=>{ const n=i+1, c=CONSEJEROS[n]; return fila("c"+n,"Compañía "+n+(priv.has("c"+n)?" · notas ocultas":""), c? c.join(" y ") : ""); }).join("")
+      + fila("c99","Compañía 99","Pruebas");
+  }catch(e){ el.textContent = e.message==="sesion"||e.message==="permiso" ? "Tu contraseña de superusuario ya no sirve." : "Sin conexión: no se pudo cargar la lista."; } }
+$("#modal").addEventListener("submit",e=>{ if(e.target.id!=="accForm") return; e.preventDefault(); const p=$("#accPwd").value;
+  if(!/^\d{6}$/.test(p)){ $("#accMsg").textContent="La contraseña tiene 6 números."; return; }
+  $("#accMsg").textContent="Revisando…"; accEntrar(p,$("#accMsg")); });
+/* Solo números (también si pegan texto) y entra sola al completar los 5. */
+$("#modal").addEventListener("input",e=>{ if(e.target.id!=="accPwd") return; const v=e.target.value.replace(/\D/g,"").slice(0,6);
+  if(v!==e.target.value) e.target.value=v; $("#accMsg").textContent=""; if(v.length===6) $("#accForm").requestSubmit(); });
+$("#modal").addEventListener("click",async e=>{
+  const t=e.target.closest("[data-acc],#accOut,[data-vista],[data-reset]"); if(!t) return;
+  if(t.matches("[data-acc]")){ accPanel(); return; }
+  if(t.id==="accOut"){ if(!confirm("¿Cerrar la sesión en este teléfono? Para volver a entrar necesitarás la contraseña.")) return;
+    ACC={}; accGuardar(); try{ localStorage.removeItem(ACCSK); }catch(_){} accLimpiarNotas(); location.reload(); return; }
+  if(t.dataset.vista){ const v=t.dataset.vista, m=$("#accMsg");
+    if(v==="nada"){ ACC={}; accGuardar(); accLimpiarNotas(); location.reload(); return; }
+    const pwd = v==="super"? accSuper() : ACC_LISTA && ACC_LISTA[v];
+    if(!pwd){ m.textContent="Espera a que cargue la lista de contraseñas."; return; }
+    m.textContent="Cambiando…"; accEntrar(pwd,m); return; }
+  if(t.dataset.reset){ const k=t.dataset.reset, nom = k==="lectura"? "lectura general" : "la compañía "+k.slice(1);
+    if(!confirm("¿Reiniciar la contraseña de "+nom+"? Quien la use tendrá que entrar con la nueva.")) return;
+    try{ const j=await accPost({accion:"acc-reset",pwd:accSuper(),rol:k}); if(j.error) throw 0;
+      await accCargarLista(); $("#accMsg").textContent="Nueva contraseña de "+nom+": "+j.pwd;
+      if(ACC.rol && ACC.rol!=="super" && (k==="lectura"? ACC.rol==="lectura" : ACC.cia===+k.slice(1))){ accRevisado=0; accRevisar(); } }
+    catch(_){ $("#accMsg").textContent="No se pudo reiniciar (revisa tu conexión)."; } }
+});
+$("#modal").addEventListener("change",async e=>{ if(e.target.id!=="accPriv") return; const v=e.target.checked, m=$("#accMsg");
+  try{ const j=await accPost({accion:"acc-priv",pwd:ACC.pwd,cia:ACC.cia,priv:v}); if(j.error==="sesion"){ accPerdida(); return; } if(j.error) throw 0;
+    ACC.priv=v; accGuardar(); m.textContent = v? "Listo: las notas de tu compañía quedaron ocultas." : "Listo: las notas de tu compañía se pueden ver."; }
+  catch(_){ e.target.checked=!v; m.textContent="No se pudo cambiar (revisa tu conexión)."; } });
+/* Sin permiso de escribir (actividad o Notas generales): todo queda en solo lectura, con un aviso arriba que dice por qué.
+   Los controles no se desactivan del todo: al tocarlos sale el mismo aviso (así no parece que la app está rota). */
+const accMotivo = () => !ACC.rol ? {t:"Inicia sesión para ver y escribir las notas.", btn:1}
+  : NOTAS_OCULTAS ? {t:"Notas ocultas: esta compañía decidió no mostrar sus notas."}
+  : {t:"Solo lectura: puedes ver las notas de esta compañía, pero solo ella puede escribirlas."};
+function accBloquear(){ if(!NOTAS_LOGIN || notasEditables()) return;
+  const g=$('#modal [data-panel="g"]')||$("#modal .mb"); if(!g) return;
+  g.classList.add("ro");
+  g.querySelectorAll("textarea,input[data-field]").forEach(x=>{ x.readOnly=true; if(!notasVisibles()) x.placeholder=""; });
+  g.querySelectorAll("input[type=checkbox],input[type=radio]").forEach(x=>x.setAttribute("aria-disabled","true"));
+  g.querySelectorAll(".add").forEach(x=>{ if(x.querySelector("#newOpt")) x.hidden=true; });
+  const m=accMotivo();
+  g.insertAdjacentHTML("afterbegin",`<div class="box acc-aviso" role="note">${ICO_CANDADO}<span>${esc(m.t)}</span>${m.btn?`<button class="btn pri" data-acc>Iniciar sesión</button>`:""}</div>`); }
+let accToastT = null;
+function accToast(){ const m=accMotivo(); let t=$("#accToast");
+  if(!t){ t=document.createElement("div"); t.id="accToast"; t.className="toast"; t.setAttribute("role","status"); document.body.appendChild(t); }
+  t.innerHTML = `${ICO_CANDADO}<span>${esc(m.t)}</span>${m.btn?`<button class="btn" data-acc>Iniciar sesión</button>`:""}`;
+  t.classList.add("on"); clearTimeout(accToastT); accToastT=setTimeout(()=>t.classList.remove("on"),3200);
+  const a=$("#modal .acc-aviso"); if(a){ a.classList.remove("sacude"); void a.offsetWidth; a.classList.add("sacude"); } }
+/* Tocar un control de solo lectura: no cambia nada y explica por qué. */
+$("#modal").addEventListener("click",e=>{ if(!e.target.closest(".ro")) return;
+  const c=e.target.closest("textarea,input,label.ol,label.chk,label.fld"); if(!c) return;
+  if(!e.target.matches("textarea,input[data-field]")) e.preventDefault();
+  accToast(); }, true);
+document.addEventListener("click",e=>{ const b=e.target.closest("#accToast [data-acc]"); if(!b) return; $("#accToast").classList.remove("on"); accPanel(); });
+$("#bAcc").addEventListener("click",()=>accPanel());
 
 /* ---------- Render ---------- */
 function renderP(){
@@ -1487,7 +1687,7 @@ function openAct(id){
    ${a.fields?fieldHTML(a):""}
    <h4>Mis notas</h4><textarea id="note" placeholder="Nombres, ideas, lo que quieres decir, materiales…">${esc(S.notes[a.id]||"")}</textarea>
    <label class="chk"><input type="checkbox" id="doneChk" ${S.done[a.id]?"checked":""}> Listo / preparado</label></div>`;
-  abrirModal(); $("#close").focus();
+  accBloquear(); abrirModal(); $("#close").focus();
 }
 function openPart(id){
   let a,day; for(const d of PDAYS){ const f=d.acts.find(x=>x.id===id); if(f){a=f;day=d;} } if(!a) return; openId=null;
@@ -1503,7 +1703,7 @@ function cerrarModal(){ $("#shade").classList.remove("on"); $("#shade").setAttri
 /* Al abrir una actividad se agrega un paso al historial: el botón "atrás" del teléfono la cierra. */
 function abrirModal(){ $("#shade").classList.add("on"); $("#shade").setAttribute("aria-hidden","false"); if(!(history.state&&history.state.modal)) history.pushState({modal:1},""); }
 function close(){ if(history.state&&history.state.modal) history.back(); else cerrarModal(); }
-window.addEventListener("popstate",()=>{ if(eqFotoCerrar()) return; if($("#shade").classList.contains("on")) cerrarModal(); });
+window.addEventListener("popstate",()=>{ if(eqFotoCerrar()){ if(accTrasFoto){ accTrasFoto=false; accPanel(); } return; } if($("#shade").classList.contains("on")) cerrarModal(); });
 
 function panel(title,html){
   openId=null;
@@ -1615,62 +1815,62 @@ const CA_CENTRO = [[1,4,"Alex Avila y Layla Pereira"],[5,8,"Ricardo Caballero y 
    No se piden hasta abrir la ficha o el directorio. ids: dir, k1–k4, a<g>a/b, c<n>a/b, m<j>. */
 const OESTE = {
  dir:["Carolina Mejía de Sing","Miguel Sing"],
- k:["Sandy Orellana|32716159|Villanueva","Jared Arita|93697596|Santa Rosa","Katerin Bardales|99354534|Potrerillos","Jairo Acebedo|93114272|Valle de Sula"],
- ca:["Sarahi Reyes|92156385|Potrerillos;Gabriel Sanchez|89748707|Uyuca","Andrea Martínez|92116487|San Pedro Sula;Jeffrey Orellana|88592051|Merendón",
-  "Diana Garcia||Merendón;Joseph Hernandez|95063726|Potrerillos","Delia Carbajal|88267130|Danlí;Adonay Lopez|94824107|Villanueva",
-  "Lesly Montes|96391709|Santa Rosa de Copán;Harold Castillo|99022062|Villanueva","Emilin Izaguirre|89152442|Villanueva;Maynor Benitez|87889362|Potrerillos",
-  "Biviana Cano|97589752|Villanueva;David Ulloa|98148802|Merendón","Daniella Moncada|96242379|El Carmen;Gabriel Duron|31620317|Villanueva",
-  "Genesis Calderon|99468617|Merendón;Alex Avila|97292836|Choloma","María Valladares|98945833|Bulevar;Jonathan Roque|94050663|Guaymuras",
-  "Monika Gonzales|99681862|La Lima;Julio Ramírez|32538653|La Lima","Arlin Cardenas|88829118|Merendón;Emerson Macias|94092731|Uyuca",
-  "Deseret Rosales|93670461|Danlí;Jairo Fuentes|95743454|Villanueva"],
- c:[["Moisés 1:39","Catharine Sarmiento|96646095|Potrerillos","Elton Danos|88553968|La Ceiba"],
-  ["Moisés 7:18","Lincy Lara|93091205|Santa Rosa de Copán","Nefy Cardenas|98044908|Merendón"],
-  ["Abraham 3:22–23","Ligia Avila|88149633|Tegucigalpa","Isaac Archaga|96583868|Villanueva"],
-  ["Génesis 1:26–27","Ana Hernandez|88724267|Villanueva","Eddy Israel Turcios|97616727|Miramar"],
-  ["Génesis 39:9","Eloísa Montoya Lopez|89448327|Guaymuras","Stiven Merlín Gutierres Cortes|92088851|La Esperanza"],
-  ["Éxodo 20:3–17","Fabiola Iveth Galdamez Rodríguez|97884900|La Lima","Kawry Helaman Aguilar Alvarado|94201068|La Esperanza"],
-  ["Josué 24:15","Karen Esterly Leiva Castillo|87646934|San Pedro Sula","Moroni Alberto Centeno Zepeda|99034314|Palermo"],
-  ["Proverbios 3:5–6","Debora Maricela Ramos Orellana|92020476|Fesitranh","Angel Xhoel Orellana Espinal|97623050|La Esperanza"],
-  ["Isaías 53:3–5","Astrid Caballero|32972972|Merendón","Erick Gonzales|94983413|Merendón"],
-  ["Malaquías 3:8–10","Andrea Abigaíl Corrales|96138856|Danlí","Fernando Avila Maldonado|89457381|Comayagüela"],
-  ["Mateo 5:14–16","Alison Montoya López|89876680|La Lima","Jonathan Isaac Gomez Rodriguez|93814117|Uyuca"],
-  ["Mateo 11:28–30","Naomi Posso Cartagena|89349786|La Esperanza","Angelo Lozano Fonseca|98256738|Uyuca"],
-  ["Mateo 22:36–39","Virginia Andino Valdez|89846744|Torocagua","Edis Humberto Reyes|99187680|Miramar"],
-  ["Lucas 24:36–39","Hermana Cacho|33791342|La Ceiba","Dany Garcia Pineda|98182933|Villanueva"],
-  ["Juan 3:5","Alessandra Sugeil Funez|32135826|Santa Rosa","Marvin Elias Servellon|33262015|Comayagua"],
-  ["Juan 7:17","Karol Corea Marroquin|93868839|Tegucigalpa","Joshuan Flores Hernandez|96549518|Potrerillos"],
-  ["Juan 17:3","Daniela Moncada Amador|99667424|La Esperanza","Nelson Octavio Benitez|98591717|Potrerillos"],
-  ["1 Corintios 6:19–20","Claudia Zelaya Hernandez|89020535|La Ceiba","Fredy Rodriguez Benitez|99433236|Potrerillos"],
-  ["Efesios 2:19–20","Andrea Moncada Chavez|94832333|La Ceiba","Daniel Ferrusca Castañeda|31751330|Potrerillos"],
-  ["Santiago 1:5–6","Jennifer Sarahi Diaz|87921606|San Pedro Sula","Orbin Garcia Hernandez|95436427|Merendón"],
-  ["1 Nefi 3:7","Gabriela Molina Sanchez|96366930|Fesitranh","Allan Navarro|99638110|Merendón"],
-  ["2 Nefi 2:25","Maria Leiva Martinez|98636557|Torocagua","Juan Carlos Paz|88981388|Merendón"],
-  ["2 Nefi 2:27","Kelly Castellón|94973235|Valle de Sula","Jose Luis Guardado|95355815|Olanchito"],
-  ["2 Nefi 32:3","Carmen Acosta Gonzalez|99215572|Villanueva","Julio Pineda Claros|89633858|Merendón"],
-  ["Mosíah 2:17","Emily Quintanilla Lemus|98739691|Merendón","David Montoya Tampan|92083623|Merendón"],
-  ["Mosíah 3:19","Brithany Mendoza Colindres|94739825|Villanueva","Josue Omar Turcios|95697454|Miramar"],
-  ["Alma 37:35","Elvia Castellanos Trochez|92029920|Villanueva","Kessler Johann Lagos|95767420|Villa Olímpica"],
-  ["Helamán 5:12","Sadia Castillo|98554905|Potrerillos","Jayson Alberto Arrazola Sierra|87586287|Country"],
-  ["Éter 12:27","Ashlee Gamez Lopez|33468618|Valle de Sula","Edgardo José Zavala Novoa|97360173|La Esperanza"],
-  ["Moroni 10:4–5","Lauren Cruz|31405425|Potrerillos","Erick Amador|97731421|Uyuca"],
-  ["José Smith—Historia 1:15–20","Allison Zelaya Rivas|98176237|Merendón","Raul Murillo|98059151|Comayagua"],
-  ["Doctrina y Convenios 1:37–38","Jahamara Martinez Reyes|89700076|Villanueva","Oscar Jared Cálix Vargas|93998955|Olanchito"],
-  ["Doctrina y Convenios 6:36","Nahomi Aguilar|88680625|Villanueva","Anthony Reyes|31872862|Valle de Sula"],
-  ["Doctrina y Convenios 8:2–3","Sofia Ferrera|32590968|Valle de Sula","Jose Luis Portillo Reyes|87656295|Comayagüela"],
-  ["Doctrina y Convenios 13:1","Tirsa Ramirez|95500164|San Pedro Sula","Harold Matute|32481336|Santa Rosa"],
-  ["Doctrina y Convenios 18:10–11","Ania Salinas|98400327|Villa Olímpica","Joao Paz|32329858|San Pedro Sula"]],
- m:["Alma Sanabria Chavez|32216494|Villanueva","Keyra Barrios|93933957|Villanueva","Kimberly Mejia Rivera|33792739|Villanueva",
-  "Michelle Cortez|33854490|Santa Rosa","Andrea Nuñez|95294983|Santa Rosa","Ashly Lara|33836611|Santa Rosa","Gilberth David Andino|89145422|Torocagua",
-  "Fany Jimenez|92483522|Potrerillos","Arjanie Amador||Potrerillos","Elvia Alejandra Del Cid|95837273|Miramar",
-  "Nicole Morales|92364635|Villanueva","Astrid Corrales|99607314|Danlí","Blanca Fernandez|88333890|Merendón","Moroni Ferrusca|97015591|Potrerillos",
-  "Ada Gomez|92744339|Villanueva","Yansi Hernández|95392611|Valle de Sula","Angelica Zuniga Mazariegos|33603054|Comayagua","Moises Barahona Chavez|33835155|Satélite",
-  "Abi Interiano Moncada|92540113|San Pedro Sula","Yivelin Judith Galeas|32068169|La Lima","Thelma Nicolle Martinez|97361932|Santa Rosa","Julia Michelle Acosta|87863771|La Lima",
-  "Asley Daniela Fuentes|88017607|La Lima","Adriana Marisol Bonilla|88777186|Villa Olímpica","Alexandra Julissa Oliva|96381630|Santa Rosa","Victoria Alejandra Antunez|97025392|Miramar",
-  "Reina Matilde Hernandez|33631704|La Lima","Emmanuel Isaac Montoya|32189825|Miramar","Gennesis Xiomara Flores|97280551|La Ceiba","Karla Fabiola Castillo|92259322|La Lima",
-  "Eunice Mejia|88779260|Palermo","Delmys Arely Martinez|88293363|Merendón","Laura Daiveth Cruz|31471638|Olanchito","Daniela Alejandra Moran|93060767|Palermo",
-  "Yosari Hernandez Rodriguez||Palermo","Mariana Rosicela Rosales|98579510|La Lima"]};
+ k:["Sandy Orellana|Villanueva","Jared Arita|Santa Rosa","Katerin Bardales|Potrerillos","Jairo Acebedo|Valle de Sula"],
+ ca:["Sarahi Reyes|Potrerillos;Gabriel Sanchez|Uyuca","Andrea Martínez|San Pedro Sula;Jeffrey Orellana|Merendón",
+  "Diana Garcia|Merendón;Joseph Hernandez|Potrerillos","Delia Carbajal|Danlí;Adonay Lopez|Villanueva",
+  "Lesly Montes|Santa Rosa de Copán;Harold Castillo|Villanueva","Emilin Izaguirre|Villanueva;Maynor Benitez|Potrerillos",
+  "Biviana Cano|Villanueva;David Ulloa|Merendón","Daniella Moncada|El Carmen;Gabriel Duron|Villanueva",
+  "Genesis Calderon|Merendón;Alex Avila|Choloma","María Valladares|Bulevar;Jonathan Roque|Guaymuras",
+  "Monika Gonzales|La Lima;Julio Ramírez|La Lima","Arlin Cardenas|Merendón;Emerson Macias|Uyuca",
+  "Deseret Rosales|Danlí;Jairo Fuentes|Villanueva"],
+ c:[["Moisés 1:39","Catharine Sarmiento|Potrerillos","Elton Danos|La Ceiba"],
+  ["Moisés 7:18","Lincy Lara|Santa Rosa de Copán","Nefy Cardenas|Merendón"],
+  ["Abraham 3:22–23","Ligia Avila|Tegucigalpa","Isaac Archaga|Villanueva"],
+  ["Génesis 1:26–27","Ana Hernandez|Villanueva","Eddy Israel Turcios|Miramar"],
+  ["Génesis 39:9","Eloísa Montoya Lopez|Guaymuras","Stiven Merlín Gutierres Cortes|La Esperanza"],
+  ["Éxodo 20:3–17","Fabiola Iveth Galdamez Rodríguez|La Lima","Kawry Helaman Aguilar Alvarado|La Esperanza"],
+  ["Josué 24:15","Karen Esterly Leiva Castillo|San Pedro Sula","Moroni Alberto Centeno Zepeda|Palermo"],
+  ["Proverbios 3:5–6","Debora Maricela Ramos Orellana|Fesitranh","Angel Xhoel Orellana Espinal|La Esperanza"],
+  ["Isaías 53:3–5","Astrid Caballero|Merendón","Erick Gonzales|Merendón"],
+  ["Malaquías 3:8–10","Andrea Abigaíl Corrales|Danlí","Fernando Avila Maldonado|Comayagüela"],
+  ["Mateo 5:14–16","Alison Montoya López|La Lima","Jonathan Isaac Gomez Rodriguez|Uyuca"],
+  ["Mateo 11:28–30","Naomi Posso Cartagena|La Esperanza","Angelo Lozano Fonseca|Uyuca"],
+  ["Mateo 22:36–39","Virginia Andino Valdez|Torocagua","Edis Humberto Reyes|Miramar"],
+  ["Lucas 24:36–39","Hermana Cacho|La Ceiba","Dany Garcia Pineda|Villanueva"],
+  ["Juan 3:5","Alessandra Sugeil Funez|Santa Rosa","Marvin Elias Servellon|Comayagua"],
+  ["Juan 7:17","Karol Corea Marroquin|Tegucigalpa","Joshuan Flores Hernandez|Potrerillos"],
+  ["Juan 17:3","Daniela Moncada Amador|La Esperanza","Nelson Octavio Benitez|Potrerillos"],
+  ["1 Corintios 6:19–20","Claudia Zelaya Hernandez|La Ceiba","Fredy Rodriguez Benitez|Potrerillos"],
+  ["Efesios 2:19–20","Andrea Moncada Chavez|La Ceiba","Daniel Ferrusca Castañeda|Potrerillos"],
+  ["Santiago 1:5–6","Jennifer Sarahi Diaz|San Pedro Sula","Orbin Garcia Hernandez|Merendón"],
+  ["1 Nefi 3:7","Gabriela Molina Sanchez|Fesitranh","Allan Navarro|Merendón"],
+  ["2 Nefi 2:25","Maria Leiva Martinez|Torocagua","Juan Carlos Paz|Merendón"],
+  ["2 Nefi 2:27","Kelly Castellón|Valle de Sula","Jose Luis Guardado|Olanchito"],
+  ["2 Nefi 32:3","Carmen Acosta Gonzalez|Villanueva","Julio Pineda Claros|Merendón"],
+  ["Mosíah 2:17","Emily Quintanilla Lemus|Merendón","David Montoya Tampan|Merendón"],
+  ["Mosíah 3:19","Brithany Mendoza Colindres|Villanueva","Josue Omar Turcios|Miramar"],
+  ["Alma 37:35","Elvia Castellanos Trochez|Villanueva","Kessler Johann Lagos|Villa Olímpica"],
+  ["Helamán 5:12","Sadia Castillo|Potrerillos","Jayson Alberto Arrazola Sierra|Country"],
+  ["Éter 12:27","Ashlee Gamez Lopez|Valle de Sula","Edgardo José Zavala Novoa|La Esperanza"],
+  ["Moroni 10:4–5","Lauren Cruz|Potrerillos","Erick Amador|Uyuca"],
+  ["José Smith—Historia 1:15–20","Allison Zelaya Rivas|Merendón","Raul Murillo|Comayagua"],
+  ["Doctrina y Convenios 1:37–38","Jahamara Martinez Reyes|Villanueva","Oscar Jared Cálix Vargas|Olanchito"],
+  ["Doctrina y Convenios 6:36","Nahomi Aguilar|Villanueva","Anthony Reyes|Valle de Sula"],
+  ["Doctrina y Convenios 8:2–3","Sofia Ferrera|Valle de Sula","Jose Luis Portillo Reyes|Comayagüela"],
+  ["Doctrina y Convenios 13:1","Tirsa Ramirez|San Pedro Sula","Harold Matute|Santa Rosa"],
+  ["Doctrina y Convenios 18:10–11","Ania Salinas|Villa Olímpica","Joao Paz|San Pedro Sula"]],
+ m:["Alma Sanabria Chavez|Villanueva","Keyra Barrios|Villanueva","Kimberly Mejia Rivera|Villanueva",
+  "Michelle Cortez|Santa Rosa","Andrea Nuñez|Santa Rosa","Ashly Lara|Santa Rosa","Gilberth David Andino|Torocagua",
+  "Fany Jimenez|Potrerillos","Arjanie Amador|Potrerillos","Elvia Alejandra Del Cid|Miramar",
+  "Nicole Morales|Villanueva","Astrid Corrales|Danlí","Blanca Fernandez|Merendón","Moroni Ferrusca|Potrerillos",
+  "Ada Gomez|Villanueva","Yansi Hernández|Valle de Sula","Angelica Zuniga Mazariegos|Comayagua","Moises Barahona Chavez|Satélite",
+  "Abi Interiano Moncada|San Pedro Sula","Yivelin Judith Galeas|La Lima","Thelma Nicolle Martinez|Santa Rosa","Julia Michelle Acosta|La Lima",
+  "Asley Daniela Fuentes|La Lima","Adriana Marisol Bonilla|Villa Olímpica","Alexandra Julissa Oliva|Santa Rosa","Victoria Alejandra Antunez|Miramar",
+  "Reina Matilde Hernandez|La Lima","Emmanuel Isaac Montoya|Miramar","Gennesis Xiomara Flores|La Ceiba","Karla Fabiola Castillo|La Lima",
+  "Eunice Mejia|Palermo","Delmys Arely Martinez|Merendón","Laura Daiveth Cruz|Olanchito","Daniela Alejandra Moran|Palermo",
+  "Yosari Hernandez Rodriguez|Palermo","Mariana Rosicela Rosales|La Lima"]};
 const EQ = SES.id==="oeste" ? OESTE : null;
-const eqPer = (s,id,rol) => { const [n,t,e]=s.split("|"); return {n,t,e,id,rol}; };
+const eqPer = (s,id,rol) => { const [n,e]=s.split("|"); return {n,e,id,rol, get t(){ return (ACC.rol && ACC.tels && ACC.tels[id]) || ""; }}; };
 const eqRango = g => g===13 ? "Ambulantes" : (3*g-2)+"–"+(3*g);
 const eqCA = g => EQ.ca[g-1].split(";").map((s,i)=>eqPer(s,"a"+g+"ab"[i], g===13 ? "CA de los consejeros ambulantes" : "CA · compañías "+eqRango(g)));
 function eqCia(n){ const x=EQ && n>=1 && EQ.c[n-1]; if(!x) return null; const g=Math.ceil(n/3);
@@ -1744,6 +1944,8 @@ $("#modal").addEventListener("click",async e=>{
 });
 
 /* ---------- Equipo con fotos (SPS Oeste): ficha de la compañía, directorio por jerarquía y visor de fotos ---------- */
+const ICO_CANDADO = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2" fill="currentColor"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>`;
+const ICO_OK = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m7.8 12.3 2.8 2.8 5.6-5.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const ICO_INFO = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 10.5v6M12 7.2v.1" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>`;
 const ICO_WA = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.1 7.4c.3 0 .5 0 .7.5l.8 1.9c.1.2 0 .5-.1.7l-.6.7c-.1.1-.2.3 0 .5.8 1.4 1.9 2.4 3.3 3.1.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.3.6-.2 1.1-1.2 1.9-2.3 1.9-3.7-.3-6.9-3.4-7.3-7.1 0-1.2.7-2.2 1.5-2.7z" fill="currentColor"/></svg>`;
 const ICO_TEL = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>`;
@@ -1752,74 +1954,141 @@ const ICO_CHEV = `<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path
 const FOTO = (id,chica) => "img/oeste/"+(chica?"t/":"")+id+".webp";
 const telFmt = t => t.slice(0,4)+"-"+t.slice(4);
 const eqWa = p => p.t ? `<a class="wa" href="https://wa.me/504${p.t}" target="_blank" rel="noopener" aria-label="WhatsApp de ${esc(p.n)}, ${telFmt(p.t)}">${ICO_WA}<span>${telFmt(p.t)}</span></a>`
+  : !ACC.rol ? `<button class="wa lock" data-acc aria-label="Inicia sesión para ver el teléfono de ${esc(p.n)}">${ICO_CANDADO}<span>Ver teléfono</span></button>`
   : `<span class="wa no">Sin teléfono en la lista</span>`;
-const eqAv = (p,big) => `<button class="av${big?" big":""}" data-foto="${p.id}" aria-label="Ver foto de ${esc(p.n)}"><img src="${FOTO(p.id,1)}" alt="" loading="lazy" decoding="async" width="112" height="112"></button>`;
-const eqPr = (p,rol) => `<div class="pr">${eqAv(p)}<div class="prn"><b>${esc(p.n)}</b><small>${rol?esc(p.rol)+" · ":""}${esc(p.e)}</small></div>${eqWa(p)}</div>`;
-const eqTile = p => `<div class="tile">${eqAv(p,1)}<b>${esc(p.n)}</b><small>${esc(p.e)}</small>${eqWa(p)}</div>`;
-const eqCiaHTML = (x,id) => `<div class="cia${x.n===MI_CIA?" mia":""}"${id?` id="cia-${x.n}"`:""}><div class="ch"><span class="num">${x.n}</span><div><b>Compañía ${x.n}</b><small>${esc(x.esc)}</small></div>${x.n===MI_CIA?`<span class="tu">Tu compañía</span>`:""}</div>${x.p.map(p=>eqPr(p)).join("")}</div>`;
+/* Toda la tarjeta (foto, nombre, estaca y el espacio alrededor) abre el visor: el nombre es un botón cuya área (::after) cubre la tarjeta;
+   el botón de WhatsApp queda encima y abre WhatsApp directo. */
+const eqAv = (p,big) => `<span class="av${big?" big":""}"><img src="${FOTO(p.id,1)}" alt="" loading="lazy" decoding="async" width="112" height="112"></span>`;
+const eqNom = p => `<button class="prb" data-foto="${p.id}" aria-label="${esc(p.n)}: ver foto y contacto"><b>${esc(p.n)}</b></button>`;
+const eqPr = (p,rol) => `<div class="pr">${eqAv(p)}<div class="prn">${eqNom(p)}<small>${rol?esc(p.rol)+" · ":""}${esc(p.e)}</small></div>${eqWa(p)}</div>`;
+const eqTile = p => `<div class="tile">${eqAv(p,1)}${eqNom(p)}<small>${esc(p.e)}</small>${eqWa(p)}</div>`;
 const eqStk = ps => `<span class="stk">${ps.map(p=>`<img src="${FOTO(p.id,1)}" alt="" loading="lazy" decoding="async" width="32" height="32">`).join("")}</span>`;
-/* Grupo de un CA: se dibuja cerrado; las compañías (y sus fotos) se agregan al abrirlo. */
+/* ---------- Jóvenes por compañía: [nombre completo, edad, "F" | "M"] ----------
+   Su teléfono NO va aquí: lo da el servidor con la sesión (ids j<N>n<i>, en el orden de esta lista).
+   Todavía no hay jóvenes asignados (1–36 vacías). La 99 (pruebas) tiene 15 inventados. */
+const JOVENES = {99:[
+ ["Valeria Sofía Mejía Castro",16,"F"],["José David Andino Mejía",16,"M"],["Daniela Alejandra Reyes Paz",15,"F"],
+ ["Carlos Eduardo Pineda Lara",17,"M"],["Ana Lucía Hernández Funes",17,"F"],["Daniel Alejandro Zelaya Ruiz",14,"M"],
+ ["Camila Fernanda Rivera Soto",14,"F"],["Luis Fernando Castillo Banegas",15,"M"],["Isabella Nicole Martínez Cruz",16,"F"],
+ ["Josué Isaac Murillo Turcios",18,"M"],["Gabriela María Flores Ortiz",18,"F"],["Moroni Abiel Sánchez Romero",16,"M"],
+ ["Sofía Valentina López Ramos",15,"F"],["Ángel Gabriel Varela Núñez",15,"M"],["Mariana Elizabeth Ponce Aguilar",17,"F"]]};
+/* Primero las señoritas y luego los jóvenes; cada grupo por nombre. */
+const eqJov = n => (JOVENES[n]||[]).map(([nom,edad,s],i)=>({n:nom, edad, s, c:n, id:"j"+n+"n"+(i+1), get t(){ return (ACC.rol && ACC.tels && ACC.tels[this.id]) || ""; }}))
+  .sort((a,b)=> a.s===b.s ? a.n.localeCompare(b.n,"es") : a.s==="F" ? -1 : 1);
+const eqJovHTML = j => `<li class="${j.s==="F"?"jf":"jm"}"><span class="jn"><b>${esc(j.n)}</b><small>${j.edad} años<span class="sr"> · ${j.s==="F"?"señorita":"joven"}</span></small></span>${eqWa(j)}</li>`;
+const eqJovLista = n => { const j=eqJov(n);
+  return j.length ? `<p class="jley"><i class="jf"></i>Señoritas <i class="jm"></i>Jóvenes</p><ul class="jov">${j.map(eqJovHTML).join("")}</ul>` : `<p class="jvac">Todavía no hay jóvenes asignados.</p>`; };
+/* La 99 (pruebas) solo aparece para quien la usa o para el superusuario. */
+const ver99 = () => MI_CIA===99 || ACC.rol==="super" || (ACC.rol==="cia" && ACC.cia===99);
+const eqCiasLista = () => EQ.c.map((_,i)=>i+1).concat(ver99()? [99] : []);
+const eqDatos = n => n===99 ? {n:99, g:0, esc:"", p:[], ca:[], prueba:1} : eqCia(n);
+/* Detalle de una compañía: escritura, consejeros, CA (y con qué compañías los comparten) y jóvenes. */
+function eqCiaDet(x){ const otras = x.g ? [3*x.g-2,3*x.g-1,3*x.g].filter(n=>n!==x.n) : [];
+  return (x.esc? `<p class="esc"><b>Escritura asignada:</b> ${esc(x.esc)}</p>` : x.prueba? `<p class="esc">Compañía para hacer pruebas: no aparece para los consejeros.</p>` : "")
+    + (x.p.length? `<p class="sect">Consejeros</p>${x.p.map(p=>eqPr(p)).join("")}` : "")
+    + (x.ca.length? `<div class="cabox"><p>Consejeros auxiliares</p>${x.ca.map(p=>eqPr(p)).join("")}<p class="comp">También atienden las compañías ${otras.join(" y ")}.</p></div>` : "")
+    + `<p class="sect">Jóvenes${eqJov(x.n).length? " ("+eqJov(x.n).length+")" : ""}</p>${eqJovLista(x.n)}`; }
+let EQ_MARCA = []; // compañías sombreadas al venir de “Ver las compañías” de un CA
+const eqCiaSum = x => `<details class="grp ciad${x.n===MI_CIA?" mia":""}${EQ_MARCA.includes(x.n)?" marca":""}" data-c="${x.n}" id="cia-${x.n}"><summary><span class="rng">${x.n}</span><span class="gsum">${x.prueba
+    ? `<small>Pruebas</small>Compañía de pruebas`
+    : `<small>Compañía ${x.n}${x.n===MI_CIA?" · tu compañía":""}</small>${esc(x.p[0].n)} y ${esc(x.p[1].n)}`}</span>${x.prueba?"":eqStk(x.p)}${ICO_CHEV}</summary><div class="gb"></div></details>`;
+/* Grupo de un CA (pestaña Líderes): se dibuja cerrado y se llena al abrirlo. */
 const eqGrupo = g => { const ca=eqCA(g), a=3*g-2, mia=MI_CIA>=a&&MI_CIA<=3*g;
-  return `<details class="grp${mia?" mia":""}" data-g="${g}"><summary><span class="rng">${eqRango(g)}</span><span class="gsum"><small>CA</small>${esc(ca[0].n)} y ${esc(ca[1].n)}</span>${eqStk(ca)}${ICO_CHEV}</summary><div class="gb"></div></details>`; };
-function eqLlenar(d){ const b=d.querySelector(".gb"); if(b.childElementCount) return; const g=+d.dataset.g;
-  if(d.dataset.ca){ b.innerHTML = eqCA(g).map(p=>eqPr(p)).join("") + (g<13?`<button class="ir" data-irg="${g}">Ver las compañías ${eqRango(g)} →</button>`:`<button class="ir" data-eqtab="m">Ver los consejeros ambulantes →</button>`); return; }
-  b.innerHTML = `<div class="cabox"><p>Consejeros auxiliares</p>${eqCA(g).map(p=>eqPr(p)).join("")}</div>` + [0,1,2].map(i=>eqCiaHTML(eqCia(3*g-2+i),1)).join(""); }
+  return `<details class="grp${mia?" mia":""}" data-ca="1" data-g="${g}"><summary><span class="rng">${eqRango(g)}</span><span class="gsum"><small>CA</small>${esc(ca[0].n)} y ${esc(ca[1].n)}</span>${eqStk(ca)}${ICO_CHEV}</summary><div class="gb"></div></details>`; };
+function eqLlenar(d){ const b=d.querySelector(".gb"); if(b.childElementCount) return;
+  if(d.dataset.c){ b.innerHTML = `<div class="gbi">${eqCiaDet(eqDatos(+d.dataset.c))}</div>`; return; }
+  const g=+d.dataset.g;
+  b.innerHTML = `<div class="gbi">` + eqCA(g).map(p=>eqPr(p)).join("") + (g<13?`<button class="ir" data-irg="${g}">Ver las compañías ${eqRango(g)} →</button>`:`<button class="ir" data-eqtab="m">Ver los consejeros ambulantes →</button>`) + `</div>`; }
 const eqNorm = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
 let EQT = "l";
 function eqPintar(){ const B=$("#eqB"); if(!B) return; const q=eqNorm($("#eqQ").value||"");
   if(q){ const n=+q;
-    if(/^\d+$/.test(q)){ const x=eqCia(n); B.innerHTML = x ? `<p class="eqn">Compañía ${n} · CA: ${esc(x.ca[0].n)} y ${esc(x.ca[1].n)}</p>`+eqCiaHTML(x) : `<p class="empty">No hay compañía ${n}: son de la 1 a la ${EQ.c.length}.</p>`; return; }
+    if(/^\d+$/.test(q)){ const x = eqCiasLista().includes(n) && eqDatos(n);
+      B.innerHTML = x ? `<div class="cia sola${n===MI_CIA?" mia":""}"><div class="ch"><span class="num">${n}</span><div><b>Compañía ${n}</b><small>${x.prueba?"Pruebas":esc(x.p[0].n)+" y "+esc(x.p[1].n)}</small></div>${n===MI_CIA?`<span class="tu">Tu compañía</span>`:""}</div>${eqCiaDet(x)}</div>`
+        : `<p class="empty">No hay compañía ${n}: son de la 1 a la ${EQ.c.length}.</p>`; return; }
     const r = eqTodos().filter(p=>eqNorm(p.n+" "+p.e).includes(q));
-    B.innerHTML = r.length ? `<p class="eqn">${r.length} ${r.length===1?"persona":"personas"}</p><div class="lst">${r.map(p=>eqPr(p,1)).join("")}</div>` : `<p class="empty">Nadie con “${esc(q)}”.</p>`; return; }
+    const jv = eqCiasLista().flatMap(eqJov).filter(j=>eqNorm(j.n).includes(q));
+    B.innerHTML = (r.length? `<p class="eqn">${r.length} ${r.length===1?"persona":"personas"}</p><div class="lst">${r.map(p=>eqPr(p,1)).join("")}</div>` : "")
+      + (jv.length? `<p class="eqn">${jv.length} ${jv.length===1?"joven":"jóvenes"} · toca para ir a su compañía</p><ul class="jov">${jv.map(j=>`<li class="${j.s==="F"?"jf":"jm"}"><button class="jir" data-ir="${j.c}"><b>${esc(j.n)}</b><small>Compañía ${j.c} · ${j.edad} años<span class="sr"> · ${j.s==="F"?"señorita":"joven"}</span></small></button><span class="jflecha" aria-hidden="true">→</span></li>`).join("")}</ul>` : "")
+      || `<p class="empty">Nadie con “${esc(q)}”.</p>`; return; }
   if(EQT==="l") B.innerHTML = `<h4>Matrimonio director de sesión</h4>
     <figure class="dirf"><button data-foto="dir" aria-label="Ver foto del matrimonio director en grande"><img src="${FOTO("dir")}" alt="${esc(EQ.dir.join(" y "))}" loading="lazy" decoding="async" width="760" height="598"></button><figcaption>${esc(EQ.dir[0])}<span>y</span>${esc(EQ.dir[1])}</figcaption></figure>
     <h4>Coordinadores de sesión</h4><div class="tiles">${eqTodos().slice(0,4).map(eqTile).join("")}</div>
-    <h4>Consejeros auxiliares (CA)</h4>${Array.from({length:13},(_,i)=>eqGrupo(i+1).replace('<details ','<details data-ca="1" ')).join("")}`;
-  if(EQT==="c") B.innerHTML = `<h4>Ir a la compañía</h4><div class="nums">${EQ.c.map((_,i)=>`<button data-ir="${i+1}" class="${i+1===MI_CIA?"mia":""}" aria-label="Compañía ${i+1}">${i+1}</button>`).join("")}</div>
-    <h4>Por consejero auxiliar</h4>${Array.from({length:12},(_,i)=>eqGrupo(i+1)).join("")}`;
+    <h4>Consejeros auxiliares (CA)</h4>${Array.from({length:13},(_,i)=>eqGrupo(i+1)).join("")}`;
+  if(EQT==="c") B.innerHTML = `<h4>Ir a la compañía</h4><div class="nums">${eqCiasLista().map(n=>`<button data-ir="${n}" class="${[n===MI_CIA?"mia":"",EQ_MARCA.includes(n)?"marca":""].join(" ")}" aria-label="Compañía ${n}">${n}</button>`).join("")}</div>
+    ${EQ_MARCA.length? `<p class="marcaley">Compañías de ${esc(eqCA(Math.ceil(EQ_MARCA[0]/3)).map(p=>p.n).join(" y "))}</p>` : ""}
+    <h4>Compañías</h4>${eqCiasLista().map(n=>eqCiaSum(eqDatos(n))).join("")}`;
   if(EQT==="m") B.innerHTML = `<div class="cabox" style="margin-top:14px"><p>Sus consejeros auxiliares</p>${eqCA(13).map(p=>eqPr(p)).join("")}</div>
     <h4>Consejeros ambulantes (${EQ.m.length})</h4><div class="lst">${eqTodos().filter(p=>p.id[0]==="m").sort((a,b)=>a.n.localeCompare(b.n,"es")).map(p=>eqPr(p)).join("")}</div>`;
 }
+const eqTab = t => { EQT=t; $("#eqQ").value=""; $("#modal").querySelectorAll("[data-eqtab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.eqtab===t)); eqPintar(); };
 function dirOeste(tab, ir){
-  openId=null; if(tab) EQT=tab;
-  $("#modal").innerHTML = `<div class="mh"><h3 id="mT">Directorio de consejeros</h3><p>${esc(SES.nombre)} · toca una foto para verla en grande</p><button class="x" id="close" aria-label="Cerrar">×</button>
+  openId=null; if(tab) EQT=tab; EQ_MARCA=[];
+  $("#modal").innerHTML = `<div class="mh"><h3 id="mT">Directorio de consejeros</h3><p>${esc(SES.nombre)} · toca a una persona para ver su foto</p><button class="x" id="close" aria-label="Cerrar">×</button>
     <div class="eqtabs" role="tablist" aria-label="Secciones">${[["l","Líderes"],["c","Compañías"],["m","Ambulantes"]].map(([k,t])=>`<button role="tab" data-eqtab="${k}" aria-selected="${k===EQT}">${t}</button>`).join("")}</div></div>
     <div class="mb eq"><label class="eqq">${ICO_BUS}<input id="eqQ" type="search" enterkeyhint="search" placeholder="Buscar nombre, estaca o número" autocomplete="off" aria-label="Buscar en el directorio"></label><div id="eqB"></div></div>`;
   abrirModal(); $("#shade").scrollTop=0; eqPintar();
   if(ir) eqIr(ir); else $("#close").focus();
 }
-function eqIr(n){ n=+n; const g=Math.ceil(n/3);
-  if(EQT!=="c"||$("#eqQ").value){ EQT="c"; $("#eqQ").value=""; $("#modal").querySelectorAll("[data-eqtab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.eqtab==="c")); eqPintar(); }
-  const d=$(`#eqB details[data-g="${g}"]`); if(!d) return; eqLlenar(d); d.open=true;
-  const el=$("#cia-"+n)||d; requestAnimationFrame(()=>{ el.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
-    el.classList.remove("foco"); void el.offsetWidth; el.classList.add("foco"); }); }
+/* ---------- Acordeón: una sola compañía (o un solo grupo de CA) abierta, con animación corta ----------
+   Al abrir una que está debajo de otra abierta, la de arriba se cierra sin que la que tocaste se mueva de su lugar en la pantalla. */
+const EQ_MS = 220, sinMov = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
+function eqAnimar(b, desde, hasta, fin){ b.style.overflow="hidden"; b.style.height=desde+"px"; b.offsetHeight;
+  b.style.transition=`height ${EQ_MS}ms cubic-bezier(.2,.7,.3,1)`; b.style.height=hasta+"px";
+  setTimeout(()=>{ b.style.height=""; b.style.overflow=""; b.style.transition=""; if(fin) fin(); }, EQ_MS+30); }
+function eqAbrir(d){ eqLlenar(d); d.open=true; if(sinMov()) return; const b=d.querySelector(".gb"); eqAnimar(b,0,b.scrollHeight); }
+function eqCerrar(d, ancla){ const b=d.querySelector(".gb"), sc=$("#shade"), t0 = ancla ? ancla.getBoundingClientRect().top : 0;
+  const fijar = ()=>{ if(!ancla) return; const dy=ancla.getBoundingClientRect().top-t0; if(dy) sc.scrollTop+=dy; };
+  if(sinMov()){ d.open=false; fijar(); return; }
+  const hasta=performance.now()+EQ_MS+60, paso=()=>{ fijar(); if(performance.now()<hasta) requestAnimationFrame(paso); };
+  eqAnimar(b, b.scrollHeight, 0, ()=>{ d.open=false; fijar(); }); requestAnimationFrame(paso); }
+function eqToca(d){ if(d.open){ eqCerrar(d); return; }
+  const s=d.querySelector("summary");
+  $("#eqB").querySelectorAll("details.grp[open]").forEach(o=>{ if(o!==d && !!o.dataset.ca===!!d.dataset.ca) eqCerrar(o, s); });
+  eqAbrir(d); }
+function eqFlash(el){ el.classList.remove("foco"); void el.offsetWidth; el.classList.add("foco"); }
+/* Ir a una compañía (número, joven encontrado o ficha): pestaña Compañías, todo cerrado y esa abierta. */
+function eqIr(n){ n=+n;
+  if(EQT!=="c" || $("#eqQ").value || EQ_MARCA.length){ EQ_MARCA=[]; eqTab("c"); }
+  const d=$("#cia-"+n); if(!d) return;
+  $("#eqB").querySelectorAll("details.grp[open]").forEach(o=>{ if(o!==d) o.open=false; });
+  eqLlenar(d); d.open=true;
+  requestAnimationFrame(()=>{ d.scrollIntoView({block:"start",behavior:sinMov()?"auto":"smooth"}); eqFlash(d); }); }
+/* “Ver las compañías” de un CA: pestaña Compañías, todas cerradas y las de ese CA sombreadas. */
+function eqMarcar(g){ EQ_MARCA=[3*g-2,3*g-1,3*g]; eqTab("c");
+  const d=$("#cia-"+EQ_MARCA[0]); if(d) requestAnimationFrame(()=>d.scrollIntoView({block:"center",behavior:sinMov()?"auto":"smooth"})); }
 /* Ficha de la compañía (botón “Fotos y teléfonos” bajo el título). */
 function eqFicha(n){ const x=eqCia(n); if(!x) return; openId=null;
   $("#modal").innerHTML = `<div class="mh"><h3 id="mT">Compañía ${n}</h3><p>${esc(SES.nombre)} · tus consejeros y tus CA</p><button class="x" id="close" aria-label="Cerrar">×</button></div>
-   <div class="mb eq"><div class="duo">${x.p.map(p=>`<figure class="pc"><button data-foto="${p.id}" aria-label="Ver foto de ${esc(p.n)} en grande" style="background-image:url(${FOTO(p.id,1)})"><img src="${FOTO(p.id)}" alt="${esc(p.n)}" decoding="async" width="480" height="565"></button><b>${esc(p.n)}</b><small>Estaca ${esc(p.e)}</small>${eqWa(p)}</figure>`).join("")}</div>
+   <div class="mb eq"><div class="duo">${x.p.map(p=>`<figure class="pc"><span class="pcf" style="background-image:url(${FOTO(p.id,1)})"><img src="${FOTO(p.id)}" alt="" decoding="async" width="480" height="565"></span>${eqNom(p)}<small>Estaca ${esc(p.e)}</small>${eqWa(p)}</figure>`).join("")}</div>
    <div class="box"><b>Escritura asignada:</b> ${esc(x.esc)}</div>
    <h4>Consejeros auxiliares · compañías ${eqRango(x.g)}</h4>${x.ca.map(p=>eqPr(p)).join("")}
    <button class="sbtn" data-eqdir="${n}">Ver el directorio completo</button></div>`;
   abrirModal(); $("#close").focus(); }
-/* Visor de una foto en grande: se abre encima; el botón “atrás” del teléfono lo cierra. */
+/* Visor de una foto en grande: se abre encima; el botón “atrás” del teléfono lo cierra.
+   La caja de la foto tiene su tamaño desde el inicio, así el nombre y los botones no se mueven cuando termina de cargar. */
 function eqFoto(id){ let p = id==="dir" ? {n:EQ.dir.join(" y "), rol:"Matrimonio director de sesión", e:"", t:""} : eqTodos().find(x=>x.id===id); if(!p) return;
   const v=document.createElement("div"); v.className="foto"; v.id="foto"; v.setAttribute("role","dialog"); v.setAttribute("aria-modal","true"); v.setAttribute("aria-label","Foto de "+p.n);
-  v.innerHTML = `<button class="x" id="fotoX" aria-label="Cerrar foto">×</button><figure><img src="${FOTO(id)}" alt="${esc(p.n)}" decoding="async" style="background-image:url(${id==="dir"?"":FOTO(id,1)})"><figcaption><b>${esc(p.n)}</b><small>${esc(p.rol)}${p.e?" · Estaca "+esc(p.e):""}</small>
-    ${p.t?`<div class="acc">${eqWa(p)}<a class="call" href="tel:+504${p.t}">${ICO_TEL}Llamar</a></div>`:""}</figcaption></figure>`;
+  v.innerHTML = `<button class="x" id="fotoX" aria-label="Cerrar foto">×</button><figure><img src="${FOTO(id)}" alt="${esc(p.n)}" decoding="async" width="${id==="dir"?760:480}" height="${id==="dir"?598:565}" style="aspect-ratio:${id==="dir"?"760/598":"480/565"};background-image:url(${id==="dir"?"":FOTO(id,1)})"><figcaption><b>${esc(p.n)}</b><small>${esc(p.rol)}${p.e?" · Estaca "+esc(p.e):""}</small>
+    ${p.t?`<div class="acc">${eqWa(p)}<a class="call" href="tel:+504${p.t}">${ICO_TEL}Llamar</a></div>`
+      : id!=="dir" && !ACC.rol ? `<div class="acc"><button class="wa lock" data-acc>${ICO_CANDADO}<span>Inicia sesión para ver el teléfono</span></button></div>`
+      : id!=="dir" ? `<p class="sub" style="color:#c9d6ec">Sin teléfono en la lista.</p>` : ""}</figcaption></figure>`;
   document.body.appendChild(v); history.pushState({modal:1,foto:1},""); $("#fotoX").focus(); }
 const eqFotoCerrar = () => { const v=$("#foto"); if(v){ v.remove(); return true; } return false; };
-document.addEventListener("click",e=>{ const v=$("#foto"); if(v && (e.target===v || e.target.closest("#fotoX"))) history.back(); });
+let accTrasFoto = false;
+document.addEventListener("click",e=>{ const v=$("#foto"); if(!v) return;
+  if(e.target.closest("[data-acc]")){ accTrasFoto=true; history.back(); return; }
+  if(e.target===v || e.target.closest("#fotoX")) history.back(); });
 $("#cons").addEventListener("click",e=>{ if(e.target.closest("#bInfo")) eqFicha(MI_CIA); });
-$("#modal").addEventListener("click",e=>{ if(!EQ) return; const t=e.target.closest("[data-foto],[data-eqtab],[data-ir],[data-irg],[data-eqdir]"); if(!t) return;
+$("#modal").addEventListener("click",e=>{ if(!EQ) return;
+  const s=e.target.closest("#eqB details.grp>summary"); if(s){ e.preventDefault(); eqToca(s.parentElement); return; }
+  const t=e.target.closest("[data-foto],[data-eqtab],[data-ir],[data-irg],[data-eqdir]"); if(!t) return;
   if(t.dataset.foto) eqFoto(t.dataset.foto);
-  else if(t.dataset.eqtab){ if(!$("#eqB")) return; EQT=t.dataset.eqtab; $("#eqQ").value=""; $("#modal").querySelectorAll("[data-eqtab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.eqtab===EQT)); eqPintar(); $("#shade").scrollTop=0; }
+  else if(t.dataset.eqtab){ if(!$("#eqB")) return; EQ_MARCA=[]; eqTab(t.dataset.eqtab); $("#shade").scrollTop=0; }
   else if(t.dataset.ir) eqIr(t.dataset.ir);
-  else if(t.dataset.irg) eqIr(3*t.dataset.irg-2);
+  else if(t.dataset.irg) eqMarcar(+t.dataset.irg);
   else if(t.dataset.eqdir) dirOeste("c", t.dataset.eqdir); });
 $("#modal").addEventListener("input",e=>{ if(e.target.id==="eqQ") eqPintar(); });
-/* Un grupo a la vez: al abrir uno se cierran los demás (menos scroll); su contenido se dibuja al abrirlo. */
-$("#modal").addEventListener("toggle",e=>{ const d=e.target; if(!d.matches||!d.matches("details.grp")||!d.open) return; eqLlenar(d);
-  $("#eqB").querySelectorAll("details.grp[open]").forEach(o=>{ if(o!==d && !!o.dataset.ca===!!d.dataset.ca) o.open=false; }); }, true);
 
 $("#bRec").addEventListener("click",()=>panel("Recursos para líderes",
   RECURSOS.map(([t,d,u])=>`<a class="lnk" style="display:block;text-decoration:none;text-align:left" href="${u}" target="_blank" rel="noopener"><b>${esc(t)}</b><br><span class="sub">${esc(d)}</span></a>`).join("")
@@ -1848,7 +2117,7 @@ if(/github\.io$/.test(location.hostname)){
   const m=document.createElement("link"); m.rel="manifest"; m.href="manifest.webmanifest"; document.head.appendChild(m);
   if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
-$("#bGen").addEventListener("click",()=>panel("Notas generales",`<textarea id="gen" style="min-height:260px">${esc(S.general||"")}</textarea>`));
+$("#bGen").addEventListener("click",()=>{ panel("Notas generales",`<textarea id="gen" style="min-height:260px">${esc(S.general||"")}</textarea>`); accBloquear(); });
 $("#bData").addEventListener("click",()=>panel("Exportar / importar datos",`<textarea id="json" style="min-height:220px;font-family:monospace;font-size:14px">${esc(JSON.stringify(S,null,2))}</textarea><p id="jerr" class="sub" style="color:var(--coral)"></p><div class="tools" style="margin-top:8px"><button class="btn pri" id="copyJ">Copiar JSON</button><button class="btn" id="loadJ">Importar lo pegado</button></div>`));
 
 if(!PANTALLA_SESION) connect().finally(syncStart);
@@ -1868,6 +2137,8 @@ setInterval(()=>marcarAhora(false),60000);
    Android: calendario de Google de la compañía, creado y actualizado por tools/calendarios.gs (cambios al momento). */
 const MI_CIA = 36;
 requestAnimationFrame(mostrarConsejeros);
+requestAnimationFrame(()=>{ accPintar(); accRevisar(); });
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") accRevisar(); });
 /* CELEBRACION:INICIO (en la general va sin modo prueba)
    Cada sábado (de 12:00 am a 11:59 pm): mensaje del último día + confeti de fondo. Los demás días no hay nada.
    Para probar: ?prueba=sabado en la URL. */
@@ -1958,7 +2229,7 @@ function programarAlertas(){
     acts.forEach(x=>{
       const sig = acts.find(y=>y.m>x.m);
       /* Fin: hora de "luces", si no la duración ("1 h 20 min"), si no el inicio de la siguiente. */
-      const luces = /luces (d{1,2}:d{2}s*[ap]m)/.exec(x.a.d||""), h=/(d+)s*h/.exec(x.a.d||""), mi=/(d+)s*min/.exec(x.a.d||"");
+      const luces = /luces (\d{1,2}:\d{2}\s*[ap]m)/.exec(x.a.d||""), h=/(\d+)\s*h/.exec(x.a.d||""), mi=/(\d+)\s*min/.exec(x.a.d||"");
       const fin = luces ? toMin(luces[1]) : (h||mi) ? x.m+(h?+h[1]*60:0)+(mi?+mi[1]:0) : sig ? sig.m : null;
       if(fin===null || fin-x.m<=5) return;
       const cuando = base + off*864e5 + (fin-5)*6e4, ms = cuando-Date.now(); if(ms<0 || ms>36*36e5) return;

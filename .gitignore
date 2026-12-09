@@ -7,3 +7,7 @@ Thumbs.db
 # Datos personales del personal de la sesión (no subir)
 NewFiles/
 UploadedByUma/
+
+# Contraseñas de la app (SPS Oeste): solo en esta PC, nunca en GitHub
+Contraseñas SPS Oeste.xlsx
+*.xlsx
