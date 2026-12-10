@@ -104,12 +104,15 @@ body:has(.fiesta) #bAhora{bottom:170px}
 .btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 14px;min-height:44px;font-weight:600}
 .btn.pri{background:var(--deep);color:#fff;border-color:var(--deep)}
 .status{font-size:13px;color:var(--mute);margin-top:10px;text-align:center}
-.shade{position:fixed;inset:0;background:rgba(8,14,26,.55);display:none;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto;z-index:9}
+.shade{position:fixed;inset:0;background:rgba(8,14,26,.55);display:none;align-items:flex-start;justify-content:center;padding:max(16px,3vh,env(safe-area-inset-top)) 12px max(16px,3vh,env(safe-area-inset-bottom));overflow:hidden;z-index:9}
 .shade.on{display:flex}
-.modal{background:var(--card);color:var(--ink);border-radius:16px;max-width:760px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:pop .18s ease-out}
+.modal{background:var(--card);color:var(--ink);border-radius:16px;max-width:760px;width:100%;max-height:100%;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:pop .18s ease-out}
+.modal>.mh,.modal>.tabs{flex:none}
+.modal>.mb{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.modal>.mb[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.modal{animation:none}.prog i{transition:none}}
 @keyframes pop{from{transform:translateY(12px);opacity:0}}
-.mh{background:var(--deep);color:#fff;padding:20px 22px;border-radius:16px 16px 0 0;position:sticky;top:-4vh;z-index:3}
+.mh{background:var(--deep);color:#fff;padding:20px 22px;border-radius:16px 16px 0 0;position:relative;z-index:3}
 header{position:relative}
 .cons{margin:12px 0 18px;color:#dfe8f7;font-size:15px}
 /* Título y botón de menú en la misma fila */
@@ -212,7 +215,7 @@ body:has(.menu.abierto){overflow:hidden}
 .nums button{min-height:42px;border:1px solid var(--line);background:var(--card);border-radius:10px;font:700 16px Archivo,sans-serif;color:var(--ink);padding:0}
 .nums button:nth-child(6n+4),.nums button:nth-child(6n+5),.nums button:nth-child(6n+6){background:var(--sand)}
 .nums button.mia{background:var(--coral);border-color:var(--coral);color:#fff}
-.grp{border:1px solid var(--line);border-radius:14px;margin:10px 0;background:var(--card);scroll-margin-top:150px}
+.grp{border:1px solid var(--line);border-radius:14px;margin:10px 0;background:var(--card);scroll-margin-top:10px}
 .grp[open]{border-color:color-mix(in srgb,var(--deep) 55%,var(--line))}
 .grp>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:10px 12px;cursor:pointer;min-height:62px}
 .grp>summary::-webkit-details-marker{display:none}
@@ -228,7 +231,7 @@ body:has(.menu.abierto){overflow:hidden}
 .gb{padding:0 12px 12px}
 .cabox{background:var(--sand);border-radius:12px;padding:0 12px;margin:0 0 6px}
 .cabox>p{margin:0;padding:10px 0 0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
-.cia{border-top:1px solid var(--line);margin-top:8px;padding-top:10px;scroll-margin-top:150px;border-radius:10px}
+.cia{border-top:1px solid var(--line);margin-top:8px;padding-top:10px;scroll-margin-top:10px;border-radius:10px}
 .cabox+.cia{border-top:0}
 .ch{display:flex;align-items:center;gap:10px}
 .num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font:800 17px Archivo,sans-serif}
@@ -412,7 +415,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 </style>
 </head>
 <body>
-<header><small class="ver" id="ver">v1.052</small><div class="tope"><h1 id="h1">Compañía 36</h1></div><p class="cons" id="cons" hidden></p><button class="binfo bacc" id="bAcc" hidden></button></header>
+<header><small class="ver" id="ver">v1.054</small><div class="tope"><h1 id="h1">Compañía 36</h1></div><p class="cons" id="cons" hidden></p><button class="binfo bacc" id="bAcc" hidden></button></header>
 <div class="bar">
   <div class="fila"><div class="mode" role="group" aria-label="Vista"><button id="mC" aria-pressed="true">Consejero</button><button id="mP" aria-pressed="false">Participante</button></div><button class="bmenu" id="bMenu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
   <nav class="days" id="days" role="tablist" aria-label="Días"></nav>
@@ -2077,14 +2080,14 @@ const ICO_MUJER = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" c
 const ICO_HOMBRE = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6.2" r="3.6" fill="currentColor"/><path d="M5.5 21v-4.6a5.2 5.2 0 0 1 5.2-5.2h2.6a5.2 5.2 0 0 1 5.2 5.2V21z" fill="currentColor"/></svg>`;
 const ICO_IR = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const ICO_CHEV = `<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-/* Calidad de las fotos. Normal (low): ligeras (~19 KB grande, ~2 KB miniatura).
-   ?quality=high (también "hight"): fotos a la máxima calidad que da el PDF (img/oeste/hq/, ~66 KB grande, ~15 KB miniatura), para demostraciones.
-   Se recuerda mientras la pestaña siga abierta; ?quality=low vuelve a la normal. */
+/* Calidad de las fotos. Por defecto ALTA: la máxima que da el PDF (img/oeste/hq/, ~66 KB grande, ~15 KB miniatura).
+   ?quality=low: ligeras (img/oeste/, ~19 KB grande, ~2 KB miniatura). Se recuerda mientras la pestaña siga abierta;
+   ?quality=high (también "hight") vuelve a la alta. */
 const CALIDAD_ALTA = (()=>{ const q=(new URLSearchParams(location.search).get("quality")||"").toLowerCase();
-  try{ if(q==="high"||q==="hight") sessionStorage.setItem("fsy-quality","high"); else if(q) sessionStorage.removeItem("fsy-quality");
-    return sessionStorage.getItem("fsy-quality")==="high"; }catch(e){ return q==="high"||q==="hight"; } })();
+  try{ if(q==="low") sessionStorage.setItem("fsy-quality","low"); else if(q) sessionStorage.removeItem("fsy-quality");
+    return sessionStorage.getItem("fsy-quality")!=="low"; }catch(e){ return q!=="low"; } })();
 const FOTO = (id,chica) => "img/oeste/"+(CALIDAD_ALTA?"hq/":"")+(chica?"t/":"")+id+".webp";
-if(CALIDAD_ALTA && EQ){ const v=document.getElementById("ver"); if(v) v.textContent+=" · fotos en alta calidad"; }
+if(!CALIDAD_ALTA && EQ){ const v=document.getElementById("ver"); if(v) v.textContent+=" · fotos ligeras"; }
 const telFmt = t => t.slice(0,4)+"-"+t.slice(4);
 const eqWa = p => p.t ? `<a class="wa" href="https://wa.me/504${p.t}" target="_blank" rel="noopener" aria-label="WhatsApp de ${esc(p.n)}, ${telFmt(p.t)}">${ICO_WA}<span>${telFmt(p.t)}</span></a>`
   : !ACC.rol ? `<button class="wa lock" data-acc aria-label="Inicia sesión para ver el teléfono de ${esc(p.n)}">${ICO_CANDADO}<span>Ver teléfono</span></button>`
@@ -2116,7 +2119,7 @@ const JOVENES = {99:[
 const eqJov = n => (JOVENES[n]||[]).map(([nom,edad,s],i)=>({n:nom, edad, s, c:n, id:"j"+n+"n"+(i+1), get t(){ return (ACC.rol && ACC.tels && ACC.tels[this.id]) || ""; }}))
   .sort((a,b)=> a.s===b.s ? a.n.localeCompare(b.n,"es") : a.s==="F" ? -1 : 1);
 const eqJovIco = j => `<span class="av jico">${j.s==="F"?ICO_MUJER:ICO_HOMBRE}</span>`;
-const eqJovHTML = j => `<li class="${j.s==="F"?"jf":"jm"}" data-pid="${j.id}">${eqJovIco(j)}<span class="jn">${eqNom(j)}<small>${j.edad} años<span class="sr"> · ${j.s==="F"?"señorita":"joven"}</span></small></span>${eqWa(j)}</li>`;
+const eqJovHTML = j => `<li class="${j.s==="F"?"jf":"jm"}" data-pid="${j.id}"><span class="jn">${eqNom(j)}<small>${j.edad} años<span class="sr"> · ${j.s==="F"?"señorita":"joven"}</span></small></span>${eqWa(j)}</li>`;
 const eqJovLista = n => { const j=eqJov(n);
   return j.length ? `<ul class="jov">${j.map(eqJovHTML).join("")}</ul>` : `<p class="jvac">Todavía no hay jóvenes asignados.</p>`; };
 const eqJovTodos = () => Object.keys(JOVENES).flatMap(n=>eqJov(+n));
@@ -2151,7 +2154,7 @@ function eqPintar(){ const B=$("#eqB"); if(!B) return; const q=eqNorm($("#eqQ").
     const r = eqTodos().filter(p=>eqNorm(p.n+" "+p.e).includes(q));
     const jv = eqCiasLista().flatMap(eqJov).filter(j=>eqNorm(j.n).includes(q));
     B.innerHTML = (r.length? `<p class="eqn">${r.length} ${r.length===1?"persona":"personas"}</p><div class="lst">${r.map(p=>eqPr(p,1)).join("")}</div>` : "")
-      + (jv.length? `<p class="eqn">${jv.length} ${jv.length===1?"joven":"jóvenes"} · toca para ir a su compañía</p><ul class="jov">${jv.map(j=>`<li class="${j.s==="F"?"jf":"jm"}"><button class="jir" data-ir="${j.c}"><b>${esc(j.n)}</b><small>Compañía ${j.c} · ${j.edad} años<span class="sr"> · ${j.s==="F"?"señorita":"joven"}</span></small></button><span class="jflecha" aria-hidden="true">→</span></li>`).join("")}</ul>` : "")
+      + (jv.length? `<p class="eqn">${jv.length} ${jv.length===1?"joven":"jóvenes"}</p><ul class="jov">${jv.map(j=>`<li class="${j.s==="F"?"jf":"jm"}" data-pid="${j.id}"><span class="jn">${eqNom(j)}<small>Compañía ${j.c} · ${j.edad} años<span class="sr"> · ${j.s==="F"?"señorita":"joven"}</span></small></span>${eqWa(j)}</li>`).join("")}</ul>` : "")
       || `<p class="empty">Nadie con “${esc(q)}”.</p>`; return; }
   if(EQT==="l") B.innerHTML = `<h4>Matrimonio director de sesión</h4>
     <figure class="dirf"><button data-foto="dir" aria-label="Ver foto del matrimonio director en grande"><img src="${FOTO("dir")}" alt="${esc(EQ.dir.join(" y "))}" loading="lazy" decoding="async" width="760" height="598"></button><figcaption>${esc(EQ.dir[0])}<span>y</span>${esc(EQ.dir[1])}</figcaption></figure>
@@ -2169,7 +2172,7 @@ function dirOeste(tab, ir){
   $("#modal").innerHTML = `<div class="mh"><h3 id="mT">Directorio de consejeros</h3><p>${esc(SES.nombre)}</p><button class="x" id="close" aria-label="Cerrar">×</button>
     <div class="eqtabs" role="tablist" aria-label="Secciones">${[["l","Líderes"],["c","Compañías"],["m","Ambulantes"]].map(([k,t])=>`<button role="tab" data-eqtab="${k}" aria-selected="${k===EQT}">${t}</button>`).join("")}</div></div>
     <div class="mb eq"><label class="eqq">${ICO_BUS}<input id="eqQ" type="search" enterkeyhint="search" placeholder="Buscar nombre, estaca o número" autocomplete="off" aria-label="Buscar en el directorio"></label><div id="eqB"></div></div>`;
-  abrirModal(); $("#shade").scrollTop=0; eqPintar();
+  abrirModal(); eqPintar();
   if(ir) eqIr(ir); else $("#close").focus();
 }
 /* ---------- Acordeón: una sola compañía (o un solo grupo de CA) abierta, con animación corta ----------
@@ -2179,7 +2182,7 @@ function eqAnimar(b, desde, hasta, fin){ b.style.overflow="hidden"; b.style.heig
   b.style.transition=`height ${EQ_MS}ms cubic-bezier(.2,.7,.3,1)`; b.style.height=hasta+"px";
   setTimeout(()=>{ b.style.height=""; b.style.overflow=""; b.style.transition=""; if(fin) fin(); }, EQ_MS+30); }
 function eqAbrir(d){ eqLlenar(d); d.open=true; if(sinMov()) return; const b=d.querySelector(".gb"); eqAnimar(b,0,b.scrollHeight); }
-function eqCerrar(d, ancla){ const b=d.querySelector(".gb"), sc=$("#shade"), t0 = ancla ? ancla.getBoundingClientRect().top : 0;
+function eqCerrar(d, ancla){ const b=d.querySelector(".gb"), sc=d.closest(".mb")||$("#shade"), t0 = ancla ? ancla.getBoundingClientRect().top : 0;
   const fijar = ()=>{ if(!ancla) return; const dy=ancla.getBoundingClientRect().top-t0; if(dy) sc.scrollTop+=dy; };
   if(sinMov()){ d.open=false; fijar(); return; }
   const hasta=performance.now()+EQ_MS+60, paso=()=>{ fijar(); if(performance.now()<hasta) requestAnimationFrame(paso); };
@@ -2241,7 +2244,7 @@ $("#modal").addEventListener("click",e=>{ if(!EQ) return;
   const s=e.target.closest("#eqB details.grp>summary"); if(s){ e.preventDefault(); eqToca(s.parentElement); return; }
   const t=e.target.closest("[data-foto],[data-eqtab],[data-ir],[data-irg],[data-eqdir]"); if(!t) return;
   if(t.dataset.foto) eqFoto(t.dataset.foto);
-  else if(t.dataset.eqtab){ if(!$("#eqB")) return; EQ_MARCA=[]; eqTab(t.dataset.eqtab); $("#shade").scrollTop=0; }
+  else if(t.dataset.eqtab){ if(!$("#eqB")) return; EQ_MARCA=[]; eqTab(t.dataset.eqtab); const mb=$("#modal .mb"); if(mb) mb.scrollTop=0; }
   else if(t.dataset.ir) eqIr(t.dataset.ir);
   else if(t.dataset.irg) eqMarcar(+t.dataset.irg);
   else if(t.dataset.eqdir) dirOeste("c", t.dataset.eqdir); });
@@ -2339,7 +2342,7 @@ if(MI_CIA) $("#bGen").textContent="Notas generales #"+MI_CIA;
 /* Listado de participantes (SPS Oeste): los jóvenes de la compañía, cada uno con su notita (S.fields["pj-<id>"], se sincroniza como las demás notas). */
 if(EQ && MI_CIA){ const bP=$("#bPart"); bP.hidden=false;
   bP.addEventListener("click",()=>{ const j=eqJov(MI_CIA);
-    const li=p=>`<li class="${p.s==="F"?"jf":"jm"}" data-pid="${p.id}"><div class="pjc">${eqJovIco(p)}<span class="jn">${eqNom(p)}<small>${p.edad} años<span class="sr"> · ${p.s==="F"?"señorita":"joven"}</span></small></span>${eqWa(p)}</div><textarea class="pjn" data-field="pj-${p.id}" rows="2" aria-label="Notas de ${esc(p.n)}" placeholder="Cumpleaños, alergias, gustos">${esc(S.fields["pj-"+p.id]||"")}</textarea></li>`;
+    const li=p=>`<li class="${p.s==="F"?"jf":"jm"}" data-pid="${p.id}"><div class="pjc"><span class="jn">${eqNom(p)}<small>${p.edad} años<span class="sr"> · ${p.s==="F"?"señorita":"joven"}</span></small></span>${eqWa(p)}</div><textarea class="pjn" data-field="pj-${p.id}" rows="2" aria-label="Notas de ${esc(p.n)}" placeholder="Cumpleaños, alergias, gustos">${esc(S.fields["pj-"+p.id]||"")}</textarea></li>`;
     panel("Participantes #"+MI_CIA, j.length ? `<p class="jley">${j.length} participantes</p><ul class="jov plist">${j.map(li).join("")}</ul>` : `<p class="jvac">Todavía no hay participantes asignados a esta compañía.</p>`);
     accBloquear(); }); }
 requestAnimationFrame(()=>{ accPintar(); accRevisar(); });
