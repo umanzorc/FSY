@@ -66,24 +66,49 @@ function accNueva_(m) {
   const usadas = {}; for (const k in m) if (k.indexOf("pwd/") === 0) usadas[accNorm_(m[k])] = 1;
   for (;;) { const p = String(100000 + Math.floor(Math.random() * 900000)); if (!usadas[p]) return p; }
 }
-/* Freno contra quien prueba números al azar. Lo cuenta el servidor (no el teléfono), así que no sirve
-   abrir una ventana de incógnito, borrar datos ni cambiar de teléfono:
-   ACC_MAX_FALLOS contraseñas equivocadas (contando todos los teléfonos) → nadie puede INICIAR sesión durante
-   ACC_ESPERA segundos (fijos: intentar durante la espera no la alarga). Al terminar, otra vez ACC_MAX_FALLOS intentos.
-   Los fallos sueltos se olvidan después de ACC_ESPERA sin fallar. Las sesiones ya abiertas siguen funcionando. */
-const ACC_MAX_FALLOS = 10, ACC_ESPERA = 1200;
+/* Freno contra quien prueba números al azar. Apps Script no ve la IP, así que hay 3 contadores en el servidor:
+   1) por teléfono: la app manda un identificador al azar guardado en el teléfono (dev). ACC_MAX_DEV fallos → solo ese
+      teléfono espera ACC_ESPERA segundos. Una ventana de incógnito estrena identificador, por eso existe el 2.
+   2) por huella: la app manda un resumen de rasgos del teléfono que no cambian en incógnito (modelo, pantalla, zona
+      horaria, idioma…) (hue). ACC_MAX_HUE fallos → espera quien tenga esa huella (dos teléfonos
+      del mismo modelo pueden compartirla: se frenan juntos).
+   3) general, de respaldo: ACC_MAX_TODOS fallos entre todos → nadie puede INICIAR sesión ACC_ESPERA segundos
+      (por si alguien manda peticiones a mano sin identificador ni huella, o los cambia en cada intento).
+   Las esperas son fijas (intentar durante la espera no la alarga). Los fallos sueltos se olvidan tras ACC_ESPERA sin
+   fallar. Con el freno puesto no se dice si la contraseña sirve. Las sesiones ya abiertas siguen funcionando. */
+const ACC_MAX_DEV = 5, ACC_MAX_HUE = 5, ACC_MAX_TODOS = 30, ACC_ESPERA = 1200;
 const accCache_ = () => CacheService.getScriptCache();
-const accFrenado_ = () => accCache_().get("acc-freno") === "1";
-function accFallo_() {
-  const c = accCache_(), n = Number(c.get("acc-fallos") || 0) + 1;
-  if (n >= ACC_MAX_FALLOS) { c.put("acc-freno", "1", ACC_ESPERA); c.remove("acc-fallos"); }
-  else c.put("acc-fallos", String(n), ACC_ESPERA);
+const accLlave_ = (tipo, v) => { v = String(v || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 64); return v ? tipo + "-" + v : ""; };
+/* Llaves que cuentan para este intento: [llave, máximo]. */
+function accContadores_(b) {
+  const l = [["todos", ACC_MAX_TODOS]], d = accLlave_("dev", b.dev), h = accLlave_("hue", b.hue);
+  if (d) l.push([d, ACC_MAX_DEV]); if (h) l.push([h, ACC_MAX_HUE]);
+  return l;
+}
+/* null si puede intentar; si no, "tel" (este teléfono) o "general". */
+function accFrenado_(b) {
+  const c = accCache_(), l = accContadores_(b), v = c.getAll(l.map(x => "acc-freno-" + x[0]));
+  for (const x of l) if (v["acc-freno-" + x[0]] === "1") return x[0] === "todos" ? "general" : "tel";
+  return null;
+}
+function accFallo_(b) {
+  const c = accCache_(), l = accContadores_(b), v = c.getAll(l.map(x => "acc-fallos-" + x[0]));
+  l.forEach(([k, max]) => {
+    const n = Number(v["acc-fallos-" + k] || 0) + 1;
+    if (n >= max) { c.put("acc-freno-" + k, "1", ACC_ESPERA); c.remove("acc-fallos-" + k); }
+    else c.put("acc-fallos-" + k, String(n), ACC_ESPERA);
+  });
+}
+function accAcierto_(b) { // quien acierta limpia sus fallos de teléfono (no los generales)
+  const c = accCache_(), d = accLlave_("dev", b.dev);
+  if (d) c.remove("acc-fallos-" + d);
 }
 function accRespuesta_(r, m) {
   return { ok: true, rol: r.rol, cia: r.cia || 0, tels: accTels_(m), priv: r.rol === "cia" ? m["priv/" + ACC_SES + "/c" + r.cia] === "1" : false };
 }
 
-/* POST {accion:"acc-login"|"acc-check", pwd}           → {ok, rol, cia, tels, priv} | {error:"pwd"|"sesion"|"espera" (freno)}
+/* POST {accion:"acc-login", pwd, dev, hue}             → {ok, rol, cia, tels, priv} | {error:"pwd"} | {error:"espera", freno:"tel"|"general"}
+   POST {accion:"acc-check", pwd}                         → {ok, rol, cia, tels, priv} | {error:"sesion"}
    POST {accion:"acc-priv", pwd, cia, priv:true|false}    → la compañía (o el superusuario) oculta o muestra sus notas
    POST {accion:"acc-lista", pwd:super}                   → {claves:{lectura, c1…c36, c99}}
    POST {accion:"acc-reset", pwd:super, rol:"lectura"|"c<N>"} → {ok, pwd} (contraseña nueva; la vieja deja de servir)
@@ -104,9 +129,11 @@ function accPost_(b) {
       return json_({ ok: true, filas: Object.keys(ok).length });
     }
     if (b.accion === "acc-login") { // con el freno puesto no se dice si la contraseña sirve o no
-      if (accFrenado_()) return json_({ error: "espera" });
+      const fr = accFrenado_(b);
+      if (fr) return json_({ error: "espera", freno: fr });
       const r0 = accRol_(b.pwd, m);
-      if (!r0) { accFallo_(); return json_({ error: "pwd" }); }
+      if (!r0) { accFallo_(b); return json_({ error: "pwd" }); }
+      accAcierto_(b);
       return json_(accRespuesta_(r0, m));
     }
     const r = accRol_(b.pwd, m);

@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mi semana FSY</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -415,7 +418,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 </style>
 </head>
 <body>
-<header><small class="ver" id="ver">v1.054</small><div class="tope"><h1 id="h1">Compañía 36</h1></div><p class="cons" id="cons" hidden></p><button class="binfo bacc" id="bAcc" hidden></button></header>
+<header><small class="ver" id="ver">v1.057</small><div class="tope"><h1 id="h1">Compañía 36</h1></div><p class="cons" id="cons" hidden></p><button class="binfo bacc" id="bAcc" hidden></button></header>
 <div class="bar">
   <div class="fila"><div class="mode" role="group" aria-label="Vista"><button id="mC" aria-pressed="true">Consejero</button><button id="mP" aria-pressed="false">Participante</button></div><button class="bmenu" id="bMenu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
   <nav class="days" id="days" role="tablist" aria-label="Días"></nav>
@@ -1541,7 +1544,6 @@ function syncLink(page){ const k = page ? SY.kg : SY.k; if(!k) return null;
 function syncStart(){
   syncFromHash(); SY.url = HOJA; SY.k = CLAVE_HOJA; lastFlat=flat();
   if(!syncOn()) return;
-  if(NOTAS_LOGIN && !ACC.rol) status("Inicia sesión (arriba) para ver y escribir las notas de la compañía.");
   pull(); setInterval(()=>{ if(document.visibilityState==="visible") pull(); },20000);
   document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") pull(); else push(); });
   window.addEventListener("online",pull);
@@ -1571,6 +1573,17 @@ const accP = () => NOTAS_LOGIN && ACC.pwd ? "&p="+encodeURIComponent(ACC.pwd) : 
 const notasVisibles = () => !NOTAS_LOGIN || (!!ACC.rol && !NOTAS_OCULTAS);
 const notasEditables = () => !NOTAS_LOGIN || ACC.rol==="super" || (ACC.rol==="cia" && ACC.cia===MI_CIA);
 const accNombre = r => r.rol==="super" ? "Superusuario" : r.rol==="lectura" ? "Lectura general" : r.rol==="cia" ? "Compañía "+r.cia+(r.cia===99?" (pruebas)":"") : "Sin sesión";
+/* Para el freno de intentos del servidor: un identificador al azar guardado en este teléfono (dev) y una huella
+   de rasgos que no cambian en incógnito (hue). No se usan para nada más. */
+async function accHuellas(){
+  let dev=""; try{ dev=localStorage.getItem("fsy-disp")||""; if(!dev){ dev=Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,"0")).join(""); localStorage.setItem("fsy-disp",dev); } }catch(e){}
+  let hue="";
+  try{ const n=navigator, s=screen; let modelo="";
+    try{ if(n.userAgentData&&n.userAgentData.getHighEntropyValues){ const v=await n.userAgentData.getHighEntropyValues(["model","platformVersion"]); modelo=(v.model||"")+"|"+(v.platformVersion||""); } }catch(e){}
+    const txt=[n.userAgent,modelo,Math.min(s.width,s.height)+"x"+Math.max(s.width,s.height),devicePixelRatio,Intl.DateTimeFormat().resolvedOptions().timeZone,n.language,n.hardwareConcurrency,n.deviceMemory,n.maxTouchPoints].join("~");
+    const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(txt));
+    hue=Array.from(new Uint8Array(b).slice(0,12),x=>x.toString(16).padStart(2,"0")).join(""); }catch(e){}
+  return {dev,hue}; }
 async function accPost(body){ const r=await fetch(HOJA,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}); return r.json(); }
 /* Borra lo guardado de las notas de compañía en este teléfono (al perder la sesión o si la compañía las ocultó). */
 function accLimpiarNotas(){ if(!NOTAS_LOGIN) return; S={choices:{},custom:{},notes:{},done:{},general:"",fields:{}}; SY.ts={}; SY.dirty={}; lastFlat=flat();
@@ -1587,8 +1600,10 @@ function accPintar(){ const b=$("#bAcc"); if(!b) return; if(!LOGIN||PANTALLA_SES
   b.classList.toggle("on",!!ACC.rol); b.hidden=false; }
 /* Entra con una contraseña; luego recarga para traer las notas con los permisos nuevos. */
 async function accEntrar(pwd, msgEl){
-  try{ const j=await accPost({accion:"acc-login",pwd});
-    if(j.error){ if(msgEl) msgEl.textContent = j.error==="espera" ? "Se hicieron 10 intentos equivocados. Espera 20 minutos y vuelve a intentarlo." : "Esa contraseña no es correcta."; return false; }
+  try{ const j=await accPost(Object.assign({accion:"acc-login",pwd}, await accHuellas()));
+    if(j.error){ if(msgEl) msgEl.textContent = j.error!=="espera" ? "Esa contraseña no es correcta."
+      : j.freno==="general" ? "Hubo demasiados intentos equivocados. Espera 20 minutos y vuelve a intentarlo."
+      : "Este teléfono hizo 5 intentos equivocados. Espera 20 minutos y vuelve a intentarlo."; return false; }
     ACC={pwd:pwd.trim(),rol:j.rol,cia:j.cia,tels:j.tels||{},priv:!!j.priv}; accGuardar();
     if(j.rol==="super"){ try{ localStorage.setItem(ACCSK,pwd.trim()); }catch(e){} }
     accLimpiarNotas();
