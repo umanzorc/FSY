@@ -9,6 +9,8 @@
  *   pwd/oeste/c<N>       compañía N (1–36; 99 = pruebas): además escribe las notas de SU compañía
  *   tel/oeste/<id>       teléfono (8 dígitos) de cada persona del directorio (ids como en img/oeste/)
  *   priv/oeste/c<N>      "1" si la compañía N oculta sus notas (solo ella y el superusuario las ven)
+ *   ident/oeste/c<N>/nombre|verso|versos   nombre, verso cantado y versos cantados de la compañía N:
+ *                        los ve cualquiera (acc-ident-lista, sin contraseña; no se ocultan); los escriben la compañía N y el superusuario
  * Las notas siguen en la pestaña "datos", con claves "c<N>/oeste/…".
  * Las contraseñas son de 6 dígitos (la app solo deja escribir números). Se comparan sin espacios.
  * Al reiniciar una contraseña, el teléfono que usaba la vieja pierde la sesión en su siguiente consulta.
@@ -103,6 +105,17 @@ function accAcierto_(b) { // quien acierta limpia sus fallos de teléfono (no lo
   const c = accCache_(), d = accLlave_("dev", b.dev);
   if (d) c.remove("acc-fallos-" + d);
 }
+/* Nombre, verso cantado y versos cantados de cada compañía. [campo]: máximo de letras. */
+const ACC_IDENT = { nombre: 60, verso: 120, versos: 400 };
+function accIdent_(m) {
+  const P = "ident/" + ACC_SES + "/c", o = {};
+  for (const k in m) {
+    if (k.indexOf(P) !== 0 || !m[k]) continue;
+    const x = /^(\d+)\/(\w+)$/.exec(k.slice(P.length));
+    if (x && ACC_IDENT[x[2]]) (o[x[1]] = o[x[1]] || {})[x[2]] = m[k];
+  }
+  return o;
+}
 function accRespuesta_(r, m) {
   return { ok: true, rol: r.rol, cia: r.cia || 0, tels: accTels_(m), priv: r.rol === "cia" ? m["priv/" + ACC_SES + "/c" + r.cia] === "1" : false };
 }
@@ -110,6 +123,8 @@ function accRespuesta_(r, m) {
 /* POST {accion:"acc-login", pwd, dev, hue}             → {ok, rol, cia, tels, priv} | {error:"pwd"} | {error:"espera", freno:"tel"|"general"}
    POST {accion:"acc-check", pwd}                         → {ok, rol, cia, tels, priv} | {error:"sesion"}
    POST {accion:"acc-priv", pwd, cia, priv:true|false}    → la compañía (o el superusuario) oculta o muestra sus notas
+   POST {accion:"acc-ident-lista"}                        → {ok, ident:{"13":{nombre, verso, versos}}} (sin contraseña)
+   POST {accion:"acc-ident", pwd, cia, campo, valor}      → la compañía (o el superusuario) cambia su nombre, verso o versos
    POST {accion:"acc-lista", pwd:super}                   → {claves:{lectura, c1…c36, c99}}
    POST {accion:"acc-reset", pwd:super, rol:"lectura"|"c<N>"} → {ok, pwd} (contraseña nueva; la vieja deja de servir)
    POST {accion:"acc-tels", pwd:super, tels:{id:"99998888"}} → actualiza teléfonos
@@ -136,6 +151,7 @@ function accPost_(b) {
       accAcierto_(b);
       return json_(accRespuesta_(r0, m));
     }
+    if (b.accion === "acc-ident-lista") return json_({ ok: true, ident: accIdent_(m) });
     const r = accRol_(b.pwd, m);
     if (b.accion === "acc-check") return json_(r ? accRespuesta_(r, m) : { error: "sesion" });
     if (!r) return json_({ error: "sesion" });
@@ -144,6 +160,16 @@ function accPost_(b) {
       if (!accPuedeEscribir_(r, c)) return json_({ error: "permiso" });
       accGuardar_({ ["priv/" + ACC_SES + "/c" + c]: b.priv ? "1" : "0" });
       return json_({ ok: true, priv: !!b.priv });
+    }
+    if (b.accion === "acc-ident") {
+      const c = Number(b.cia), campo = String(b.campo || "");
+      if (!ACC_IDENT[campo] || !(c >= 1 && c <= 99)) return json_({ error: "campo" });
+      if (!accPuedeEscribir_(r, c)) return json_({ error: "permiso" });
+      let v = String(b.valor == null ? "" : b.valor).replace(/\r\n?/g, "\n").replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, "");
+      if (campo === "nombre") v = v.replace(/\n+/g, " "); // el verso y los versos sí llevan saltos de línea
+      v = v.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim().replace(/^[=+\-@]+/, "").trim().slice(0, ACC_IDENT[campo]); // sin “=” al inicio: la hoja no lo toma como fórmula
+      accGuardar_({ ["ident/" + ACC_SES + "/c" + c + "/" + campo]: v });
+      return json_({ ok: true, valor: v });
     }
     if (r.rol !== "super") return json_({ error: "permiso" });
     const P = "pwd/" + ACC_SES + "/";

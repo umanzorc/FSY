@@ -28,7 +28,7 @@ function horario(n, sesion) {
   const ls = { getItem: k => (String(k).startsWith("fsy-general-company") ? String(n) : null), setItem() {}, removeItem() {} };
   return new Function("localStorage", "location", datos + "\nreturn {DAYS, INICIO, toMin, SESIONES};")(ls, { search: "?sesion=" + sesion });
 }
-/* Sesiones con horario propio (Oeste usa por ahora el de Centro: no se generan calendarios para ella). */
+/* Sesiones con horario propio (las tres: Este, Centro y Oeste). */
 const SESIONES = horario(1, "este").SESIONES.filter(x => x.horario === x.id);
 
 const limpia = s => String(s).replace(/\*\*(.+?)\*\*/g, "$1").replace(/\*(.+?)\*/g, "$1");

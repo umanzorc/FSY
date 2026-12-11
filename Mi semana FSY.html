@@ -176,6 +176,22 @@ body:has(.menu.abierto){overflow:hidden}
 .pesc .esclink{min-width:0;overflow:hidden;text-overflow:ellipsis;color:light-dark(#1d3a6b,#9cc0ff);font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .pesc .esclink::after{content:" ↗";font-size:.8em;text-decoration:none;display:inline-block;margin-left:2px}
 .esc .esclink{color:inherit;text-decoration:underline;text-underline-offset:2px}
+/* Nombre, verso cantado y versos cantados de la compañía (SPS Oeste) */
+.pl.pid{white-space:normal;overflow:visible}
+.pl.pid1{border-top:1px solid var(--line);padding-top:8px;margin-top:2px}
+.pl.pid .et{white-space:normal;line-height:1.15}
+.pl.pid.ed{align-items:flex-start}
+.pl.pid.ed .et{padding-top:.6em}
+.cabecera .pid .idv{min-width:0;font-size:15px;font-weight:600;line-height:1.3;white-space:pre-line;overflow-wrap:anywhere;color:var(--ink)}
+.cabecera .pid .idv.vac{color:var(--mute);font-weight:400}
+.pid .idf{flex:1;min-width:0;min-height:0;display:block;font:400 16px/1.3 "Source Sans 3",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 8px;resize:none;overflow:hidden}
+.pid .idf::placeholder{color:var(--mute);opacity:1}
+.pid .idf:focus{outline:2px solid var(--coral);outline-offset:1px}
+.idst{display:block;margin:6px 0 0;font-size:13px;color:var(--mute)}
+.idst:empty{display:none}
+.identbox .vs{white-space:pre-line}
+.fesc p{margin:0}
+.fesc .identbox .esc{font-size:inherit;margin:8px 0 0}
 .cabecera .binfo{margin:12px 0 0;background:none;color:var(--deep);border:1px solid var(--line);min-height:36px;padding:4px 12px 4px 9px}
 :root:not([data-theme=light]) .cabecera .binfo{color:light-dark(#1d3a6b,#9cc0ff)}
 .cabecera .binfo svg{width:17px;height:17px}
@@ -418,7 +434,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 </style>
 </head>
 <body>
-<header><small class="ver" id="ver">v1.057</small><div class="tope"><h1 id="h1">Compañía 36</h1></div><p class="cons" id="cons" hidden></p><button class="binfo bacc" id="bAcc" hidden></button></header>
+<header><small class="ver" id="ver">v1.062</small><div class="tope"><h1 id="h1">Compañía 36</h1></div><p class="cons" id="cons" hidden></p><button class="binfo bacc" id="bAcc" hidden></button></header>
 <div class="bar">
   <div class="fila"><div class="mode" role="group" aria-label="Vista"><button id="mC" aria-pressed="true">Consejero</button><button id="mP" aria-pressed="false">Participante</button></div><button class="bmenu" id="bMenu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
   <nav class="days" id="days" role="tablist" aria-label="Días"></nav>
@@ -493,7 +509,7 @@ const rr = (id,t,day,qs,extra) => ({id,t,d:"30 min",title:"Reflexiona y repasa",
   opts:{label:"Elige las preguntas de seguimiento de esta noche",multi:true,items:qs}});
 
 /* ---------- Lecciones del Estudio del Evangelio (preparadas) ---------- */
-const STUDY_STEPS = ["**Himno y oración** (5 min).","**Tu mensaje breve** (15 min): la lección que elijas abajo.",
+const STUDY_STEPS = ["**Ojo:** el manual reparte 60 minutos (5 + 15 + 20 + 15 + 5), pero el horario de actividades le da 50.","**Himno y oración** (5 min).","**Tu mensaje breve** (15 min): la lección que elijas abajo.",
  "**Estudio personal** (20 min): cada uno estudia solo; acércate a quien no se concentre.",
  "**Compartir y metas** (15 min): qué principio aplicarán hoy.","**Oración** (5 min)."];
 const lesson = (id,name,body) => ({id,name,body});
@@ -592,15 +608,15 @@ const DAYS = [
   "Fijen metas como consejeros adjuntos y cómo llegar a tiempo a todo.","Hablen de su estilo de enseñanza y cómo darse sugerencias.",
   "**Decidan quién dirige:** nombre y pasaje de la compañía, metas de la noche de hogar, Estudio del Evangelio de cada día, análisis de reverencia y testimonio, Llévatelo a casa del Día 5.",
   "Elijan un **punto de reunión** de la compañía dentro del perímetro (y uno alterno si hace falta).",
-  "Si no les asignan nombre y pasaje, elígelos hoy."],
+  "Si no les asignan nombre y pasaje, elígelos hoy (solo si aplica: la mayoría de los pasajes ya están decididos)."],
   opts:{label:"Dinámica para conocerse con tu adjunto",multi:false,items:[
    G("ib1","Lo que me gusta en sesenta",["Cada uno dice cosas que le gustan durante 60 segundos sin parar."]),
    G("ib2","Mostrar y contar",["Por turnos, tres fotos del teléfono que los describan."]),
    G("ib3","Igual / diferente",["Encuentren tres cosas iguales y tres diferentes entre ustedes."])]}},
  {id:"d0-name",t:"8:05 pm",d:"incluido",title:"Nombre, pasaje y verso de la compañía",kind:"lead",
-  what:["Puede venir asignado; si no, elíjanlo con tu adjunto.","El pasaje es uno de dominio de la doctrina de Seminario (el manual del participante deja el espacio para escribirlo).",
+  what:["Puede venir asignado; si no, elíjanlo con tu adjunto (solo si aplica: la mayoría de los pasajes ya están decididos).","El pasaje es uno de dominio de la doctrina de Seminario (el manual del participante deja el espacio para escribirlo).",
   "El verso cantado se termina el Día 1 en la mañana: corto, fácil y con el nombre (ej. “¡Gozo! ¡Gozo! ¡Gozo en el trayecto!”)."],
-  opts:{label:"Ideas de nombre (o agrega el tuyo)",multi:false,items:[
+  opts:{label:"Ideas de nombre o agrega el tuyo (solo si aplica: la mayoría de los pasajes ya están decididos)",multi:false,items:[
    G("nm1","Anda conmigo · Moisés 6:34",["Verso: “¡Anda, anda, anda conmigo! ¡Con Cristo siempre, anda conmigo!”"]),
    G("nm2","Firmes en la Roca · Helamán 5:12",["Verso: “¡Roca, roca, firmes en la Roca!”"]),
    G("nm3","Sin temor · D. y C. 6:36",["Verso: “¡Mirad, mirad, mirad hacia Él! ¡Sin temor!”"]),
@@ -634,7 +650,7 @@ const DAYS = [
   what:["Júntense en el punto de reunión; conoce también a los jóvenes de tu adjunto.","Sé proactivo e incluye a todos; sal de tu zona de confort.",
   "**Juegos para conocerse (30 min):** elige abajo; divide en grupos pequeños y reorganízalos.",
   "Si alcanza el tiempo: análisis del élder Holland, “Estar con ellos y fortalecerlos” (ver preparación)."],
-  prep:["Lee “Estar con ellos y fortalecerlos” (Holland, Liahona, mayo 2018).","Preguntas para el análisis: ¿Qué significa ministrar en FSY? ¿Quién podría sentirse solo esta semana? ¿Qué haremos como compañía para que nadie se quede fuera?","Usa el pasaje, la cita y las ideas de la pág. 12 del manual del participante."],
+  prep:["Lee “Estar con ellos y fortalecerlos” (Holland, Liahona, mayo 2018).","Preguntas para el análisis: ¿Qué significa ministrar en FSY? ¿Quién podría sentirse solo esta semana? ¿Qué haremos como compañía para que nadie se quede fuera?","Usa el pasaje, la cita y las ideas de las págs. 15–16 del manual del participante."],
   opts:{label:"Juegos para conocerse",multi:true,items:[
    G("g11","Tú, yo, izquierda, derecha",["Círculo con una “persona que llama” al centro. Primero se presentan con sus vecinos.","Quien llama señala a alguien y dice “tú”, “yo”, “izquierda” o “derecha” y cuenta hasta 5; el señalado debe decir el nombre correcto. Si falla, pasa al centro.","Grita “¡cambio!” cada pocas rondas para mezclarlos."]),
    G("g12","El denominador común",["Grupos de 3: encuentran algo que tienen en común y algo único de cada uno."]),
@@ -654,9 +670,9 @@ const DAYS = [
    G("g24","El tronco envenenado",["Círculo agarrados de los antebrazos con un “tronco” inmóvil al centro; quien lo toque sale.","**Análisis sugerido (IA):** resistir influencias juntos; edificar sobre la roca (Helamán 5:12)."])]}},
  DINNER("d1-dinner","6:05 pm"),
  {id:"d1-goals",t:"7:40 pm",d:"30 min",title:"Establecimiento de metas",kind:"lead",
-  what:["Tú guías; **los jóvenes deciden** las metas.","**Introducción (10 min):** cómo anotar metas en el manual y “Un modelo para el crecimiento”: Descubre, Planifica, Actúa, Reflexiona, Celebra.",
+  what:["**Ojo:** el manual reparte 45 minutos (10 + 15 + 15 + 5), pero el horario de actividades le da 30.","Tú guías; **los jóvenes deciden** las metas.","**Introducción (10 min):** cómo anotar metas en el manual y “Un modelo para el crecimiento”: Descubre, Planifica, Actúa, Reflexiona, Celebra.",
   "**Metas de la compañía (15 min):** ideas en grupos pequeños, luego deciden juntos. **Anótalas** para recordárselas toda la semana.",
-  "**Metas individuales:** que oren primero y se dispersen a escribir.","**Conclusión (5 min):** voluntarios comparten una meta, sin presionar. Puedes leer la cita de Uchtdorf “¡Pueden hacerlo ahora!”."],
+  "**Metas individuales (15 min):** que oren primero y se dispersen a escribir.","**Conclusión (5 min):** voluntarios comparten una meta, sin presionar. Puedes leer la cita de Uchtdorf “¡Pueden hacerlo ahora!”."],
   prep:["Estudia: Holland, “Sed, pues, vosotros perfectos… con el tiempo” (nov. 2017); Ballard, “Volver y recibir” (may. 2017); Uchtdorf, “¡Pueden hacerlo ahora!” (nov. 2013) y “El ser genuinos” (may. 2015).","Prepara con tu adjunto cómo facilitarla."]},
  MEDIT("d1-medit","8:10 pm"),
  rr("d1-rr","8:55 pm","d1",RQ.d1,["Anuncios: los del devocional del Día 2 se preparan; empiecen a pensar en ideas de estandarte y verso."]),
@@ -739,7 +755,7 @@ const DAYS = [
  {id:"d4-rev",t:"3:50 pm",d:"10 min",title:"Análisis sobre la reverencia y el testimonio",kind:"lead",
   what:["Reúnanse en el punto de la compañía. Según el horario de la sesión es a las 3:50 pm, antes de la comida.","Comiencen con un **himno** y lean juntos **D. y C. 88:67–68**.",
   "Enseña que la reverencia **no es solo estar callado: es una condición del ser**, y nos prepara para recibir revelación.",
-  "Abran “Un testimonio del Evangelio” (manual del participante, pág. 81) y analicen **qué es y qué no es** un testimonio.",
+  "Abran “Un testimonio del Evangelio” (manual del participante, pág. 90) y analicen **qué es y qué no es** un testimonio.",
   "Sugerencias: testimonio sincero, breve, centrado en el Salvador; no criticar los de otros.","Invítalos a pensar qué aprendieron hoy y a prepararse para la reunión de testimonios."],
   opts:{label:"Preguntas para el análisis",multi:true,items:[
    Q("r1","¿Cómo se siente estar en un lugar reverente?"),Q("r2","¿Por qué la reverencia nos ayuda a recibir revelación?"),
@@ -1080,7 +1096,7 @@ v5:["## Qué hacer","- Retira los obstáculos en silencio, sin que los barcos lo
 };
 
 /* ---------- Guion completo de las actividades que diriges ---------- */
-const STUDY_SCRIPT = ["## 0–5 min · Himno y oración","> “Buenos días. Empecemos con el himno ___. ___, ¿nos ayudas con la oración?”",
+const STUDY_SCRIPT = ["- **Ojo:** el manual reparte 60 minutos (5 + 15 + 20 + 15 + 5), pero el horario de actividades le da 50.","## 0–5 min · Himno y oración","> “Buenos días. Empecemos con el himno ___. ___, ¿nos ayudas con la oración?”",
  "## 5–20 min · Tu mensaje","- La lección que elegiste (abre su Ver más).",
  "## 20–40 min · Estudio personal","> “Tienen 20 minutos. Escojan un lugar cerca, sin hablar. Lean, marquen y escriban en su manual.”","- Camina entre ellos; a quien se distrae, siéntate a su lado y pregúntale qué está leyendo.",
  "## 40–55 min · Compartir y metas","> “¿Quién quiere compartir algo que encontró?”","> “¿Qué principio van a aplicar hoy? Escríbanlo.”",
@@ -1105,10 +1121,10 @@ const SCRIPT = {
 "d1-verse":["## Qué decir","> “Nuestra compañía tiene un nombre y un pasaje. Se llama ___.”","- Abre el Ver más del nombre que elegiste el Día 0 (está en el Día 0) y sigue ese guion.",
  "## Práctica","- Cántalo tú una vez; luego todos tres veces.","> “Cada vez que terminemos una actividad lo vamos a cantar. ¡Que todos nos escuchen!”"],
 "d1-fhegames":["## Al llegar","> “¡Vamos a jugar! Después de cada juego nos sentamos unos minutos a hablar de lo que aprendimos.”","- Juegos y análisis: abre el Ver más de cada uno.",
- "## Al terminar","> “Ahora vamos a cenar. Nos vemos en ___ a las 7:40 para fijar metas.”"],
-"d1-goals":["## 0–10 min · Introducción","> “Abran su manual en Un modelo para el crecimiento. Son cinco pasos: descubrir, planificar, actuar, reflexionar y celebrar.”","> “Una meta buena es concreta. No es leer más, es leer 10 minutos antes de dormir.”",
+ "## Al terminar","> “Ahora vamos juntos al comedor. Después de cenar vamos al área de dormitorios: a las 7:40 fijamos las metas de la compañía.”"],
+"d1-goals":["- **Ojo:** el manual reparte 45 minutos (10 + 15 + 15 + 5), pero el horario de actividades le da 30.","## 0–10 min · Introducción","> “Abran su manual en Un modelo para el crecimiento. Son cinco pasos: descubrir, planificar, actuar, reflexionar y celebrar.”","> “Una meta buena es concreta. No es leer más, es leer 10 minutos antes de dormir.”",
  "## 10–25 min · Metas de la compañía","> “En grupos de tres, propongan una meta para toda la compañía. Tienen 3 minutos.”","- Escucha las propuestas y que voten 2 o 3.","> “¿Qué meta nos uniría y nos ayudaría a todos?”","- Ejemplos si no salen ideas: aprender todos los nombres; llegar a tiempo a todo; incluir a alguien nuevo cada comida.","- **Anótalas en tus notas.**",
- "## Metas individuales","> “Antes de escribir sus metas personales, oren en silencio y pregunten al Padre Celestial qué necesitan esta semana. Luego sepárense un poco y escríbanlas.”",
+ "## Metas individuales (15 min)","> “Antes de escribir sus metas personales, oren en silencio y pregunten al Padre Celestial qué necesitan esta semana. Luego sepárense un poco y escríbanlas.”",
  "## Últimos 5 min · Conclusión","> “¿Alguien quiere compartir una meta? No es obligatorio.”","> “Si se caen, no pasa nada. Lo importante es levantarse. Vamos a revisar cómo vamos cada noche.”"],
 "d2-study":STUDY_SCRIPT,"d3-study":STUDY_SCRIPT,"d4-study":STUDY_SCRIPT,"d5-study":STUDY_SCRIPT,
 "d1-rr":RR_SCRIPT,"d2-rr":RR_SCRIPT,"d3-rr":RR_SCRIPT,"d4-rr":RR_SCRIPT,
@@ -1132,7 +1148,7 @@ const SCRIPT = {
  "## Testimonios (5 min)","> “¿Alguien quiere compartir en una frase lo que sabe del Libro de Mormón?”","> “Yo sé que el Libro de Mormón es verdadero porque ___. Lo sé por el Espíritu.”","> “___, ¿nos das la oración?”"],
 "d4-rev":["## Inicio","> “Cantemos ___. Ahora abran Doctrina y Convenios 88:67–68.”",
  "## Enseñar","> “La reverencia no es solo estar callados. Es una actitud del corazón: es estar listos para escuchar al Señor.”",
- "## Testimonio (pág. 81)","> “Abran la página 81. ¿Qué es un testimonio y qué no es?”","- Usa las preguntas que elegiste (abre su Ver más).",
+ "## Testimonio (pág. 90)","> “Abran la página 90. ¿Qué es un testimonio y qué no es?”","- Usa las preguntas que elegiste (abre su Ver más).",
  "## Cierre","> “Esta noche en la reunión de testimonios, si sienten el deseo, pónganse de pie. Una frase sincera basta.”"],
 "d5-goals":["## Lección práctica (10 min)","> “Formen dos filas, una frente a otra. La fila A observa a su compañero de la fila B durante 30 segundos.”","> “Fila A, dense la vuelta. Fila B, cambien algo de su apariencia: un zapato, una manga, el cabello. Tienen 30 segundos.”","> “Fila A, volteen. ¿Qué cambió?”","- Cambia los papeles y repite.",
  "## Análisis (15 min)","- Usa las preguntas que elegiste (abre su Ver más).","> “Lo que aprendieron en FSY solo los cambia si lo practican.”","> “Esta semana oraron, estudiaron, obedecieron reglas, tuvieron buenos amigos. Eso es la senda de los convenios.”",
@@ -1162,7 +1178,8 @@ const P_DEVOM = (id,t,title,link) => ({id,t:t||"9:00 am",d:"60 min",title:title|
 const P_CLASS = (id,t,d,link) => ({id,t,d:d||"60 min",title:"Clase",link,
  expect:["La enseña un maestro asignado.","En la página “Notas de la clase” anotan maestro, título, qué aprendieron y qué impresiones espirituales recibieron.","Respetan al presentador y no recogen sus cosas hasta después de la última oración."]});
 const P_MEAL = (id,t,title,link) => ({id,t,d:"1 h 20 min",title:title||"Almuerzo / ensayo del programa musical",link,
- expect:["Comen con su compañía, se comportan bien y dejan limpio.","Participan en el recuento de personas.","Quienes están en el programa musical van al ensayo."]});
+ expect:["Comen con su compañía, se comportan bien y dejan limpio.","Participan en el recuento de personas.",
+  /espect/i.test(title||"") ? "Quienes participan en el Espectáculo de variedades comen primero y pasan al salón a prepararse." : "Quienes están en el programa musical van al ensayo."]});
 const P_MED = (id,t,link) => ({id,t,d:"45 min",title:"Tiempo para meditar",link,
  expect:["Se preparan para dormir y se relajan.","Quien dirige el devocional de mañana lo prepara.","Pueden escribir en su diario o leer las Escrituras."]});
 const P_RR = (id,t,link,extra) => ({id,t,d:"30 min",title:"Reflexiona y repasa",link,
@@ -1221,7 +1238,7 @@ const PDAYS = [
  {id:"p3-noon",t:"12:00 pm",d:"2 h",title:"Aseo, almuerzo, ensayos y versos",expect:["Se asean, almuerzan y practican su verso cantado."]},
  P_CLASS("p3-class","2:10 pm","50 min","d3-class"),
  {id:"p3-rehe",t:"3:10 pm",d:"60 min",title:"Clases de baile / ensayos",expect:["Bailes o ensayos según su asignación."]},
- {id:"p3-games",t:"4:25 pm",d:"1 h 45 min",title:"Noche de juegos, estandartes y versos",link:"d3-games",page:"pág. 50",
+ {id:"p3-games",t:"4:25 pm",d:"1 h 45 min",title:"Noche de juegos, estandartes y versos",link:"d3-games",page:"págs. 59–60",
   expect:["Juegan con su compañía: Árbol, tronco, puente; Sonidos de animales; Por dentro y por fuera; Una casa de orden.","Presentan su verso cantado y su estandarte; los jueces eligen ganadores.","Llevan camiseta FSY y botella de agua."]},
  {id:"p3-dinner",t:"6:25 pm",d:"1 h 20 min",title:"Cena favorita y karaoke",expect:["Cena especial y karaoke con canciones apropiadas."]},
  P_MED("p3-med","7:55 pm","d3-medit"), P_RR("p3-rr","8:40 pm","d3-rr"), P_LIGHTS("p3-l","9:15 pm","d3-lights")]},
@@ -1282,11 +1299,11 @@ const MHOR = {"l":{"d0":"pág. 29","d1":"págs. 41–42","d2":"págs. 83–84","
    Cada sesión tiene su horario y guarda sus notas, elecciones y casillas aparte (en el teléfono y en la hoja).
    SPS Este usa las claves de siempre (sin prefijo) y quedan como archivo; Centro y Oeste llevan prefijo.
    Cambia sola el domingo. ?sesion=este|centro|oeste abre otra sesión (para consultar o recuperar sus notas).
-   horario: qué horario usa (Oeste usa el de Centro hasta tener el suyo). cias: cuántas compañías tiene. */
+   horario: qué horario usa (cada una el suyo; Centro y Oeste se arman sobre el de Este). cias: cuántas compañías tiene. */
 const SESIONES = [
  {id:"este",  nombre:"SPS Este",   desde:new Date(2026,10,29), ns:"",        horario:"este",   cias:36},
  {id:"centro",nombre:"SPS Centro", desde:new Date(2026,11,6),  ns:"centro/", horario:"centro", cias:32},
- {id:"oeste", nombre:"SPS Oeste",  desde:new Date(2026,11,13), ns:"oeste/",  horario:"centro", cias:36}];
+ {id:"oeste", nombre:"SPS Oeste",  desde:new Date(2026,11,13), ns:"oeste/",  horario:"oeste",  cias:36}];
 const SES = (()=>{ const q=(new URLSearchParams(location.search).get("sesion")||"").toLowerCase();
   return SESIONES.find(x=>x.id===q) || [...SESIONES].reverse().find(x=>x.desde<=new Date()) || SESIONES[0]; })();
 SES.suf = SES.ns ? "-"+SES.id : "";
@@ -1298,18 +1315,21 @@ const NS_OTRAS = SESIONES.map(x=>x.ns).filter(n=>n && n!==SES.ns);
 const PANTALLA_SESION = false;
 const INICIO = SES.desde;
 
-/* ---------- Horario de SPS Centro (HORARIO_OFICIAL_FSYSPSCENTRO2026.pdf) ----------
-   Se aplica sobre el de SPS Este: cambia horas, quita y agrega actividades, y quita lo que solo era de Este
-   (salones por compañía, coordinadores, temas de fiesta, visitas al templo). */
-if(SES.horario==="centro"){
-  const SRC = "**Horario de la sesión SPS Centro.**";
+/* ---------- Horario de SPS Centro (HORARIO_OFICIAL_FSYSPSCENTRO2026.pdf) y de SPS Oeste (“Horario oficial fsy 2026 (2) (2).xlsx”, 11 dic) ----------
+   Se aplican sobre el de SPS Este: cambian horas, quitan y agregan actividades, y quitan lo que solo era de Este
+   (salones por compañía, coordinadores, temas de fiesta, visitas al templo de Este).
+   Oeste: Día 0 y mañana del Día 2 como Este; sin aseo de líderes; Dominio de las Escrituras (SEI) el Día 3;
+   tarde y noche del Día 4 distintas (cena por turnos, testimonios 7:40); Día 6 nuevo (foto FSY, limpieza, desayuno 7:30). */
+if(SES.horario==="centro" || SES.horario==="oeste"){
+  const OES = SES.horario==="oeste";
+  const SRC = "**Horario de la sesión "+SES.nombre+".**";
   const aseo = (id,t,d,title,l) => ({id,t,d,title,kind:"gen",ses:true,what:[SRC+" "+l,"En el Tiempo para meditar el consejero no se baña (manual de líderes, pág. 74)."]});
-  const CAMBIOS = {
+  const LLEGADA = "**Llegada por estaca:** San Pedro Sula 8:00 · Fesitranh 8:30 · El Carmen 9:00 · Satélite 9:30 · Choloma 10:00 · El Progreso 10:30 am.";
+  const CAMBIOS = !OES ? {
    "d0-rooms":{t:"1:45 pm",d:"30 min"}, "d0-tour":{t:"2:25 pm"}, "d0-orient":{t:"3:30 pm"}, "d0-group":{t:"4:00 pm"},
    "d0-devo":{t:"4:45 pm",title:"Devocional del matrimonio director de sesión"}, "d0-dinner":{t:"5:55 pm",d:"55 min"},
    "d0-plan":{t:"8:00 pm"}, "d0-name":{t:"8:00 pm"},
-   "d1-reg":{mas:["**Llegada por estaca:** San Pedro Sula 8:00 · Fesitranh 8:30 · El Carmen 9:00 · Satélite 9:30 · Choloma 10:00 · El Progreso 10:30 am."]},
-   "p1-arr":{mas:["**Llegada por estaca:** San Pedro Sula 8:00 · Fesitranh 8:30 · El Carmen 9:00 · Satélite 9:30 · Choloma 10:00 · El Progreso 10:30 am."]},
+   "d1-reg":{mas:[LLEGADA]}, "p1-arr":{mas:[LLEGADA]},
    "d2-live":{t:"10:10 am"}, "p2-live":{t:"10:10 am"}, "d2-love":{t:"11:05 am"}, "p2-love":{t:"11:05 am"},
    "d3-meet":{t:"5:00 am"},
    "d4-rev":{t:"3:55 pm",d:"15 min",cambia:[/Según el horario de la sesión es a las 3:50 pm, antes de la comida\./,"Según el horario de la sesión es a las 3:55 pm, antes del tiempo libre."]},
@@ -1319,9 +1339,28 @@ if(SES.horario==="centro"){
    "d4-lights":{t:"10:20 pm",d:"luces 11:00 pm"}, "p4-l":{t:"10:20 pm"},
    "d5-photo":{quita:/^\*\*Tu compañía/,antes:[SRC+" Foto por compañía de 4:30 a 5:30 pm en la entrada. Pregunta a tu coordinador auxiliar el turno de tu compañía."]},
    "p5-photo":{what:["Foto con toda la compañía y su estandarte, entre 4:30 y 5:30 pm (en la entrada)."]},
-   "d5-lights":{t:"10:30 pm",d:"luces 11:00 pm"}, "p5-l":{t:"10:30 pm"}};
-  const QUITAR = /^(d1-wake|d2-wake|d3-wake|d4-wake|d5-wake|d3-class|d3-rehe|p3-class|p3-rehe|d4-dinner|p4-dinner|d4-snack|p4-snack|d5-temple|d\d-temple\d?)$/;
-  const NUEVAS = {
+   "d5-lights":{t:"10:30 pm",d:"luces 11:00 pm"}, "p5-l":{t:"10:30 pm"}} : {
+   /* SPS Oeste. La llegada por estaca sigue siendo la de Centro: Carlos pidió no cambiarla (el horario de Oeste no la trae). */
+   "d1-reg":{mas:[LLEGADA]}, "p1-arr":{mas:[LLEGADA]},
+   "d3-noon":{antes:[SRC+" Aseo personal (40 min) y almuerzo / ensayo del programa musical / preparación de versos cantados (1 h 20 min)."]},
+   "d4-class2":{t:"2:30 pm"}, "p4-c2":{t:"2:30 pm"},
+   "d4-rev":{t:"3:40 pm",d:"15 min",cambia:[/Según el horario de la sesión es a las 3:50 pm, antes de la comida\./,"Según el horario de la sesión es a las 3:40 pm, antes del tiempo libre y la cena."]},
+   "p4-rev":{t:"3:40 pm",d:"15 min"},
+   "d4-music":{d:"1 h 20 min"}, "p4-music":{d:"1 h 20 min"},
+   "d4-testi":{t:"7:40 pm",d:"50 min"}, "p4-testi":{t:"7:40 pm",d:"50 min"},
+   "d4-rr":{t:"8:50 pm",title:"Reflexiona y repasa / Noche de compromisos"}, "p4-rr":{t:"8:50 pm",title:"Reflexiona y repasa / Noche de compromisos"},
+   "d4-medit":{t:"9:20 pm",d:"30 min"}, "p4-med":{t:"9:20 pm",d:"30 min"},
+   "d4-lights":{t:"11:00 pm",d:"luces 11:30 pm"}, "p4-l":{t:"11:00 pm"},
+   "d5-photo":{quita:/^\*\*Tu compañía/,antes:[SRC+" Foto por compañía de 4:30 a 5:30 pm. Pregunta a tu coordinador auxiliar el turno de tu compañía."]},
+   "p5-photo":{what:["Foto con toda la compañía y su estandarte, entre 4:30 y 5:30 pm."]},
+   "d5-lights":{t:"10:30 pm",d:"luces 11:00 pm"}, "p5-l":{t:"10:30 pm"},
+   "d6-bf":{t:"7:30 am",d:"30 min",title:"Desayuno",what:[SRC+" Desayuno de 7:30 a 8:00 am; lo atiende el comité de alimentación. Desayuna con tu compañía."]},
+   "p6-bf":{t:"7:30 am",d:"30 min",title:"Desayuno",what:["Desayunan con su compañía."]},
+   "d6-out":{t:"8:00 am"}, "p6-out":{t:"8:00 am"},
+   "d6-bye":{t:"11:30 am",d:"1 h",title:"Salida de consejeros y personal",what:[SRC+" Salida de consejeros y personal de 11:30 am a 12:30 pm.","Fin de la sesión."]}};
+  const QUITAR = !OES ? /^(d1-wake|d2-wake|d3-wake|d4-wake|d5-wake|d3-class|d3-rehe|p3-class|p3-rehe|d4-dinner|p4-dinner|d4-snack|p4-snack|d5-temple|d\d-temple\d?)$/
+    : /^(d\d-wake|d3-class|d3-rehe|p3-class|p3-rehe|d4-dinner|p4-dinner|d4-snack|p4-snack|d5-temple|d\d-temple\d?|d6-ready|d6-lunch)$/;
+  const NUEVAS = !OES ? {
    d0:[{id:"d0-pp",t:"7:00 pm",d:"60 min",title:"Devocional de la Primera Presidencia",kind:"support",ses:true,what:[SRC+" En las carpas, con toda la sesión.","Siéntate con los demás consejeros y toma notas."]}],
    d1:[aseo("d1-aseo","5:00 am","60 min","Aseo personal","Aseo personal de 5:00 a 6:00 am (todos).")],
    d2:[aseo("d2-aseo","4:00 am","50 min","Aseo personal para líderes","Aseo personal para líderes de 4:00 a 4:50 am (duchas).")],
@@ -1331,7 +1370,18 @@ if(SES.horario==="centro"){
        {id:"d4-libre",t:"4:10 pm",d:"80 min",title:"Tiempo libre o juegos / merienda",kind:"support",ses:true,what:[SRC+" En el punto de reunión de la compañía.","Los participantes del coro meriendan primero y pasan al salón a prepararse.","Quédate con tu compañía."]}],
    d5:[aseo("d5-aseo","4:00 am","50 min","Aseo personal para líderes","Aseo personal para líderes de 4:00 a 4:50 am.")],
    p3:[{id:"p3-doctrina",t:"2:10 pm",d:"2 h",title:"Actividad: Dominio de la Doctrina",link:"d3-doctrina",expect:["Actividad con los coordinadores auxiliares en el área verde, con su compañía."]}],
-   p4:[{id:"p4-libre",t:"4:10 pm",d:"80 min",title:"Tiempo libre o juegos / merienda",link:"d4-libre",expect:["Con su compañía en el punto de reunión. Los del coro meriendan primero y pasan al salón a prepararse."]}]};
+   p4:[{id:"p4-libre",t:"4:10 pm",d:"80 min",title:"Tiempo libre o juegos / merienda",link:"d4-libre",expect:["Con su compañía en el punto de reunión. Los del coro meriendan primero y pasan al salón a prepararse."]}]} : {
+   /* SPS Oeste */
+   d3:[{id:"d3-doctrina",t:"2:10 pm",d:"2 h",title:"Actividad: Dominio de las Escrituras",kind:"support",ses:true,what:[SRC+" La dirige Seminarios e Institutos (SEI), en dos partes: de 2:10 a 3:00 pm y de 3:10 a 4:10 pm, con 10 minutos entre una y otra.","Acompaña a tu compañía todo el tiempo y ayúdalos a participar."]}],
+   d4:[{id:"d4-libre",t:"3:55 pm",d:"1 h 30 min",title:"Tiempo libre o juegos / cena",kind:"support",ses:true,what:[SRC+" Las compañías 1–18 van a cenar y las compañías 19–36 tienen tiempo libre o juegos.","El horario no dice a qué hora cenan las compañías 19–36 (ese día no hay otra cena): confírmalo con tu coordinador auxiliar.","Quédate con tu compañía."]}],
+   d6:[{id:"d6-camisa",t:"5:30 am",d:"30 min",title:"Prepararse con la camisa FSY para la foto",kind:"support",ses:true,what:[SRC+" Ayuda a que tu compañía se levante, se arregle y se ponga la **camisa de FSY** para la foto de las 6:00 am."]},
+       {id:"d6-foto",t:"6:00 am",d:"1 h",title:"Foto FSY",kind:"support",ses:true,what:[SRC+" La organizan Monika y Julio.","Lleva a tu compañía completa y con la camisa de FSY; haz el recuento."]},
+       {id:"d6-cuarto",t:"7:00 am",d:"30 min",title:"Limpieza de habitación",kind:"support",ses:true,what:[SRC+" Que cada joven deje limpia su habitación y tenga sus cosas listas para salir."]}],
+   p3:[{id:"p3-doctrina",t:"2:10 pm",d:"2 h",title:"Actividad: Dominio de las Escrituras",link:"d3-doctrina",expect:["Actividad con Seminarios e Institutos, con su compañía: de 2:10 a 3:00 pm y de 3:10 a 4:10 pm."]}],
+   p4:[{id:"p4-libre",t:"3:55 pm",d:"1 h 30 min",title:"Tiempo libre o juegos / cena",link:"d4-libre",expect:["Las compañías 1–18 van a cenar y las 19–36 tienen tiempo libre o juegos, con su compañía."]}],
+   p6:[{id:"p6-camisa",t:"5:30 am",d:"30 min",title:"Prepararse con la camisa FSY para la foto",link:"d6-camisa",expect:["Se levantan, se arreglan y se ponen la camisa de FSY para la foto."]},
+       {id:"p6-foto",t:"6:00 am",d:"1 h",title:"Foto FSY",link:"d6-foto",expect:["Foto de FSY con su compañía, con la camisa de FSY."]},
+       {id:"p6-cuarto",t:"7:00 am",d:"30 min",title:"Limpieza de habitación",link:"d6-cuarto",expect:["Dejan limpia su habitación y preparan sus cosas para salir."]}]};
   /* Lo que solo era de SPS Este: salones por compañía, coordinadores con nombre, temas de fiesta, autoridad visitante. */
   const limpiar = l => typeof l!=="string" ? l : l.replace(/Tema: \*\*(Vaqueros|Navidad)\*\*\.\s*/,"").replace(/\s*Coordinan [^.]*\./,"");
   const fuera = l => typeof l==="string" && (/^\*\*(Tu compañía \(|Lugar por compañía|Salón por compañía|Turnos:)/.test(l) || /^Autoridad visitante/.test(l) || !limpiar(l).trim());
@@ -1346,6 +1396,8 @@ if(SES.horario==="centro"){
     if(c.mas) b[b.expect?"expect":"what"]=(b[b.expect?"expect":"what"]||[]).concat(c.mas);
     ["t","d","title"].forEach(k=>{ if(c[k]) b[k]=c[k]; });
     return b; };
+  /* El Día 4, Reflexiona y repasa va antes del Tiempo para meditar: no se despide con “buenas noches”. */
+  SCRIPT["d4-rr"] = RR_SCRIPT.map(l=>l==="> “Antes de dormir, oren en lo personal. Buenas noches.”" ? "> “Ahora sigue el tiempo para meditar y prepararse para dormir. Antes de dormir, oren en lo personal.”" : l);
   DAYS.concat(PDAYS).forEach(day=>{
     const pk = (PDAYS.includes(day)?"p":"d")+day.key.slice(1);
     day.acts = day.acts.filter(a=>!QUITAR.test(a.id)).map(ajustar).concat(NUEVAS[pk]||[]); });
@@ -1407,14 +1459,92 @@ const TRASLADOS_CENTRO = {
      ["3:40 pm","15 min","Tiempo de estirarse"],["5:30 pm","30 min","Traslado al programa musical"],["7:30 pm","30 min","Merienda 2 y traslado a la reunión de testimonios"],
      ["9:00 pm","20 min","Traslado al área de dormitorios"]],
  d5:TRASLADOS_ESTE.d5};
-const TRASLADOS = SES.horario==="centro" ? TRASLADOS_CENTRO : TRASLADOS_ESTE;
+/* SPS Oeste (“Horario oficial fsy 2026 (2) (2).xlsx”, 11 dic). d6 va vacío solo para que el sábado también se ordene por hora. */
+const TRASLADOS_OESTE = {
+ d0:TRASLADOS_ESTE.d0, d1:TRASLADOS_ESTE.d1, d2:TRASLADOS_ESTE.d2,
+ d3:[["7:45 am","15 min","Traslado al Estudio del Evangelio"],["8:50 am","10 min","Traslado al devocional matutino"],["10:00 am","20 min","Distribución para la actividad deportiva"],
+     ["2:00 pm","10 min","Traslado a Dominio de las Escrituras"],["4:10 pm","15 min","Traslado a estandartes y versos cantados"],
+     ["6:10 pm","15 min","Traslado a la cena y karaoke"],["7:45 pm","10 min","Traslado al área de dormitorios"]],
+ d4:[["7:45 am","15 min","Traslado al Estudio del Evangelio"],["8:50 am","10 min","Traslado al devocional matutino"],["10:00 am","10 min","Transición a la actividad de Hombres y Mujeres Jóvenes"],
+     ["11:40 am","20 min","Encuentro de compañía y traslado al comedor"],["1:20 pm","10 min","Traslado a clase"],["5:25 pm","35 min","Traslado al auditorio"],
+     ["7:20 pm","20 min","Traslado a la reunión de testimonios"],["8:30 pm","20 min","Traslado al área de dormitorios"]],
+ d5:TRASLADOS_ESTE.d5, d6:[]};
+const TRASLADOS = SES.horario==="oeste" ? TRASLADOS_OESTE : SES.horario==="centro" ? TRASLADOS_CENTRO : TRASLADOS_ESTE;
 const ordenarDia = acts => acts.map((a,i)=>({a,i,m:toMin(a.t)??-1})).sort((x,y)=>x.m-y.m||x.i-y.i).map(x=>x.a);
+/* Texto de cada traslado: [consejero, participante]. Antes de que lleguen los jóvenes (Día 0 y Día 1 antes de las 8:00 am)
+   es solo del personal y no sale en la vista del participante. Las pausas y el llamado a la reverencia no son traslados. */
+const SIN_JOVENES = (k,t) => k==="d0" || (k==="d1" && toMin(t)<8*60);
+function textoTraslado(k,t,title){
+  if(SIN_JOVENES(k,t)) return ["Traslado del personal (todavía no hay jóvenes). Llega a tiempo.", null];
+  if(/^Tiempo de estirarse/.test(title)) return ["Pausa corta: que se estiren, vayan al baño y tomen agua sin alejarse. Mantén junta a la compañía para la siguiente actividad.",
+    "Pausa corta para estirarse, ir al baño y tomar agua sin alejarse de la compañía."];
+  if(/^Llamado a la reverencia/.test(title)) return ["Termina la fiesta: ayuda a calmar a tu compañía para que esté reverente y lista para el mensaje del matrimonio director.",
+    "Termina la fiesta: se calman y se preparan con reverencia para el mensaje final."];
+  if(/^Merienda/.test(title)) return ["Merienda con tu compañía y luego traslado a la reunión de testimonios. Haz el recuento al llegar.",
+    "Meriendan y van con su compañía a la reunión de testimonios."];
+  return ["Traslado con tu compañía. Llega a tiempo y haz el recuento al llegar.", "Traslado con su compañía."];
+}
 for(const [k,lista] of Object.entries(TRASLADOS)){
   const nuevo = (i,[t,d,title,nota]) => ({id:k+"-tr"+(i+1),t,d,title,tr:true});
   const dc = DAYS.find(x=>x.key===k);
-  if(dc){ dc.acts = ordenarDia(dc.acts.concat(lista.map((x,i)=>({...nuevo(i,x),kind:"gen",what:[x[3]||"Traslado con tu compañía. Llega a tiempo y haz el recuento al llegar."]})))); }
+  if(dc){ dc.acts = ordenarDia(dc.acts.concat(lista.map((x,i)=>({...nuevo(i,x),kind:"gen",what:[x[3]||textoTraslado(k,x[0],x[2])[0]]})))); }
   const dp = PDAYS.find(x=>x.key===k);
-  if(dp && dp.acts.length){ dp.acts = ordenarDia(dp.acts.concat(lista.map((x,i)=>({...nuevo(i,x),id:"p"+k.slice(1)+"-tr"+(i+1),expect:[x[3]||"Traslado con su compañía."]})))); }
+  if(dp && dp.acts.length){ dp.acts = ordenarDia(dp.acts.concat(lista.map((x,i)=>[x,i]).filter(([x])=>!SIN_JOVENES(k,x[0]))
+    .map(([x,i])=>({...nuevo(i,x),id:"p"+k.slice(1)+"-tr"+(i+1),expect:[x[3]||textoTraslado(k,x[0],x[2])[1]]})))); }
+}
+
+/* ---------- Viajes al templo de SPS Oeste (tabla “Viaje al Templo por Compañías”, 11 dic) ----------
+   [día, hora de salida, compañías]. El viaje dura una hora: el título lleva la hora estimada de regreso.
+   Versión personal: la 36. General: la compañía elegida; sin compañía (o la 99), un resumen por día con todos los turnos. */
+const TEMPLO_OESTE = [
+ ["d1","6:00 pm",[1,36]],["d1","7:00 pm",[2,35]],["d1","8:00 pm",[3,34]],["d1","9:00 pm",[4,33]],["d1","10:00 pm",[5,32]],
+ ["d2","5:00 am",[6,30]],["d2","6:00 am",[7,31]],["d2","7:00 am",[8,29]],["d2","8:00 am",[9,28]],
+ ["d3","5:00 am",[10,27]],["d3","6:00 am",[11,26]],["d3","7:00 am",[12,25]],["d3","8:00 am",[13,24]],
+ ["d4","5:00 am",[14,23]],["d4","6:00 am",[15,22]],["d4","7:00 am",[16,21]],["d4","8:00 am",[17,20]],
+ ["d5","7:00 am",[18,19]]];
+if(SES.id==="oeste"){
+  const regreso = t => { const m=toMin(t)+60, hh=Math.floor(m/60)%24; return ((hh+11)%12+1)+":"+String(m%60).padStart(2,"0")+" "+(hh<12?"am":"pm"); };
+  const cia = typeof COMP!=="undefined" ? COMP : 36;
+  const ROPA = "Que se pongan **ropa de domingo** y lleven su **recomendación** para el templo.";
+  const poner = (key,act,pact) => { const d=DAYS.find(x=>x.key===key), p=PDAYS.find(x=>x.key==="p"+key.slice(1)||x.key===key);
+    if(d) d.acts=ordenarDia(d.acts.concat(act)); if(p && pact && p.acts.length) p.acts=ordenarDia(p.acts.concat(pact)); };
+  const mio = TEMPLO_OESTE.find(x=>x[2].includes(cia));
+  if(mio){ const [key,t,cs]=mio, otra=cs.find(n=>n!==cia), r=regreso(t), title="Viaje al templo (regreso estimado "+r+")";
+    poner(key,{id:key+"-templo",t,d:"60 min",title,kind:"support",
+      what:["**Tu compañía ("+cia+") sale al templo a las "+t+"** junto con la compañía "+otra+". El viaje dura una hora: regreso estimado a las **"+r+"**.",ROPA],
+      prep:["Verifica la noche anterior quién tiene su recomendación para el templo."]},
+     {id:"p"+key.slice(1)+"-templo",t,d:"60 min",title,
+      expect:["Van al templo con su compañía y la compañía "+otra+". El viaje dura una hora: regreso estimado a las "+r+".","Ropa de domingo y recomendación para el templo."]});
+  } else {
+    for(const key of [...new Set(TEMPLO_OESTE.map(x=>x[0]))]){ const ts=TEMPLO_OESTE.filter(x=>x[0]===key), r=regreso(ts[ts.length-1][1]);
+      poner(key,{id:key+"-templo",t:ts[0][1],d:ts.length+" h",title:"Viajes al templo (último regreso estimado "+r+")",kind:"gen",
+        what:["**Turnos (salida → regreso estimado):** "+ts.map(([,t,cs])=>"compañías "+cs.join(" y ")+": "+t+" → "+regreso(t)).join(" · ")+".",
+          "El viaje dura una hora. Elige tu compañía arriba para ver solo tu viaje.",ROPA]}); }
+  }
+}
+
+/* ---------- Turnos de desayuno y baño de SPS Oeste (11 dic) ----------
+   Martes, jueves y sábado desayunan primero las compañías 1–18 (las 19–36 se bañan primero);
+   miércoles y viernes desayunan primero las 19–36 (las 1–18 se bañan primero). El coordinador puede cambiarlo. */
+if(SES.id==="oeste"){
+  const cia = typeof COMP!=="undefined" ? COMP : 36, tiene = cia>=1 && cia<=SES.cias;
+  const PRIMERO_1_18 = {d2:true,d3:false,d4:true,d5:false,d6:true};
+  const AVISO = "Es el orden planeado: si tu coordinador te indica otra cosa, haz lo que él diga.";
+  for(const [k,a18] of Object.entries(PRIMERO_1_18)){
+    const come = a18? "1–18" : "19–36", bana = a18? "19–36" : "1–18";
+    const turnos = "**Turnos de hoy:** las compañías "+come+" desayunan primero y luego se bañan; las compañías "+bana+" se bañan primero y luego desayunan.";
+    const primero = tiene ? (cia<=18)===a18 : null;
+    const d = DAYS.find(x=>x.key===k), p = PDAYS.find(x=>x.key===k);
+    const bf = d && d.acts.find(a=>a.id===k+"-bf"), pbf = p && p.acts.find(a=>a.id==="p"+k.slice(1)+"-bf");
+    if(bf){ if(primero!==null) bf.title += " (#"+cia+(primero? " desayuna primero)" : " se baña primero)");
+      bf.what = (primero===null? [] : ["**Tu compañía ("+cia+") "+(primero? "desayuna primero y luego se baña" : "se baña primero y luego desayuna")+".**"])
+        .concat([turnos,AVISO], (bf.what||[]).filter(l=>l!=="Sigue el horario de tu compañía.")); }
+    if(pbf){ if(primero!==null) pbf.title += " (#"+cia+(primero? " desayuna primero)" : " se baña primero)");
+      pbf.expect = (primero===null? [] : ["Su compañía "+(primero? "desayuna primero y luego se baña" : "se baña primero y luego desayuna")+"."])
+        .concat([turnos.replace("**Turnos de hoy:**","Turnos de hoy:"),"Si el coordinador indica otro orden, se sigue el suyo."], pbf.expect||[]); }
+  }
+  const lib = (DAYS.find(x=>x.key==="d4")||{acts:[]}).acts.find(a=>a.id==="d4-libre");
+  if(lib && tiene) lib.what.splice(1,0,"**Tu compañía ("+cia+"):** "+(cia<=18? "va a cenar." : "tiempo libre o juegos."));
 }
 
 /* ---------- Estado y base de datos ---------- */
@@ -1632,7 +1762,7 @@ function accPanel(msg){
       ACC.rol==="super"? "Ves y editas las notas de todas las compañías, y los teléfonos."
       : ACC.rol==="lectura"? "Ves las notas de las compañías (menos las ocultas) y los teléfonos."
       : "Escribes las notas de tu compañía; ves las de las demás (menos las ocultas) y los teléfonos."}</span></div>`
-    + (ACC.rol==="cia" && NOTAS_LOGIN? `<label class="chk"><input type="checkbox" id="accPriv" ${ACC.priv?"checked":""}> Ocultar las notas de mi compañía</label><p class="sub">Marcado: solo ustedes dos y el administrador las ven. Sin marcar: las ven también los líderes y los demás consejeros.</p>` : "");
+    + (ACC.rol==="cia" && NOTAS_LOGIN? `<label class="chk"><input type="checkbox" id="accPriv" ${ACC.priv?"checked":""}> Ocultar las notas de mi compañía</label><p class="sub">Marcado: solo ustedes dos las ven. Sin marcar: las ven también los líderes y los demás consejeros.</p>` : "");
   if(sup) h += `<h4>Ver como</h4><div class="vista" role="group" aria-label="Ver como">${[["super","Superusuario"],["lectura","Lectura general"],...(NOTAS_LOGIN?[["c99","Compañía 99"]]:[]),["nada","Sin sesión"]].map(([k,t])=>{
       const act = k==="super"? yo : k==="lectura"? ACC.rol==="lectura" : k==="c99"? ACC.rol==="cia"&&ACC.cia===99 : !ACC.rol;
       return `<button class="btn" data-vista="${k}" aria-pressed="${act}">${t}</button>`; }).join("")}</div>
@@ -1933,11 +2063,15 @@ const CONSEJEROS_CENTRO = {
 const CA_CENTRO = [[1,4,"Alex Avila y Layla Pereira"],[5,8,"Ricardo Caballero y Sara Hernandez"],[9,12,"Fabiell Flores y Valeria Cruz"],
  [13,16,"Mario Ponce y Zully Perez"],[17,20,"Gabriel Monzon y Claudia Rapalo"],[21,24,"Luis Garcia y Mercedes Medrano"],[25,28,"Joao Pereira y Jarellys Sanchez"],
  [29,29,"Ricardo Caballero y Sara Hernandez"],[30,30,"Fabiell Flores y Valeria Cruz"],[31,31,"Joao Pereira y Jarellys Sanchez"],[32,32,"Luis Garcia y Mercedes Medrano"]];
-/* ---------- SPS Oeste: equipo con fotos (“Plantilla Compañerismos FSY”) ----------
-   Cada persona: "Nombre|teléfono (8 dígitos)|Estaca". Grupos de CA de 3 compañías (ca[0] = 1–3 … ca[11] = 34–36; ca[12] = CA de los ambulantes).
-   Fotos recortadas del PDF: img/oeste/<id>.webp (480 px) e img/oeste/t/<id>.webp (112 px, cara al centro).
-   No se piden hasta abrir la ficha o el directorio. ids: dir, k1–k4, a<g>a/b, c<n>a/b, m<j>. */
-const OESTE = {
+/* ---------- SPS Oeste: equipo con fotos (catálogo de compañerismos) ----------
+   Cada persona: "Nombre|Estaca" o "Nombre|Estaca|clave". Grupos de CA de 3 compañías (ca[0] = 1–3 … ca[11] = 34–36; ca[12] = CA de los ambulantes).
+   El id de cada persona es su lugar (dir, k1–k4, a<g>a/b, c<n>a/b, m<j>); la clave, si la hay, es la de su foto y su teléfono
+   (así quien cambia de lugar entre catálogos conserva los suyos). Sin clave, la clave es el id.
+   Fotos recortadas del PDF: img/oeste/<clave>.webp (480 px) e img/oeste/t/<clave>.webp (112 px, cara al centro); en alta calidad, img/oeste/hq/….
+   Los teléfonos no van aquí: los da el servidor con la sesión (filas tel/oeste/<clave> de la hoja).
+   No se piden hasta abrir la ficha o el directorio.
+   Versiones (?companerismoversion=N; sin el parámetro, la más nueva): 0 = “Plantilla Compañerismos FSY” (8 dic), 1 = “_Compañerismos FSY” (11 dic). */
+const OESTE_V0 = {
  dir:["Carolina Mejía de Sing","Miguel Sing"],
  k:["Sandy Orellana|Villanueva","Jared Arita|Santa Rosa","Katerin Bardales|Potrerillos","Jairo Acebedo|Valle de Sula"],
  ca:["Sarahi Reyes|Potrerillos;Gabriel Sanchez|Uyuca","Andrea Martínez|San Pedro Sula;Jeffrey Orellana|Merendón",
@@ -1993,8 +2127,33 @@ const OESTE = {
   "Reina Matilde Hernandez|La Lima","Emmanuel Isaac Montoya|Miramar","Gennesis Xiomara Flores|La Ceiba","Karla Fabiola Castillo|La Lima",
   "Eunice Mejia|Palermo","Delmys Arely Martinez|Merendón","Laura Daiveth Cruz|Olanchito","Daniela Alejandra Moran|Palermo",
   "Yosari Hernandez Rodriguez|Palermo","Mariana Rosicela Rosales|La Lima"]};
+/* Catálogo del 11 dic: lo que cambió respecto al anterior. Quien cambió de lugar lleva su clave de antes (misma foto y teléfono);
+   las personas nuevas, claves que empiezan con "v1". */
+const OESTE_V1 = (()=>{ const x=JSON.parse(JSON.stringify(OESTE_V0));
+  x.ca[8]  = "Genesis Calderon|Merendón;Moroni Alberto Centeno Zepeda|Palermo|c7b";   // antes consejero de la 7 (sale Alex Avila)
+  x.ca[11] = "Arlin Cardenas|Merendón;Jairo Perdomo|Villanueva|a13b";                // antes CA de ambulantes como “Jairo Fuentes” (sale Emerson Macias)
+  x.ca[12] = "Deseret Rosales|Danlí;Delmys Arely Martinez|Merendón|m32";             // antes consejera ambulante
+  x.c[6][2]  = "Carlos David Ochoa|Comayagua|v1c7b";
+  x.c[32][2] = "Jose Luis Portillo Reyes|Comayagüela|c34b";                           // antes en la 34 (sale Anthony Reyes)
+  x.c[33][2] = "Daniel Alberto Antunez Mejia|La Lima|v1c34b";
+  x.m[31] = "Sofia Campos|Olanchito|v1m32";
+  x.m.push("Sharon Aneth Murillo|Comayagua|v1m37","Eyby Abigail Ponce|La Lima|v1m38","Marhieny Lizeth Funes|Merendón|v1m39",
+   "Hanny Sofia Palma|Comayagüela|v1m40","Hermana Garcia|Comayagua|v1m41","Aglae Bet-sus Godoy Butto|Choloma|v1m42",
+   "Laura Elena Rivera|La Lima|v1m43","Carmen Elizabeth Yanez|El Progreso|v1m44");
+  return x; })();
+const CATALOGOS_OESTE = [OESTE_V0, OESTE_V1];   // el más nuevo, al final
+const COMPA_VER = (()=>{ const q=new URLSearchParams(location.search).get("companerismoversion"), n=q===null||q===""? NaN : Number(q);
+  return Number.isInteger(n) && n>=0 && n<CATALOGOS_OESTE.length ? n : CATALOGOS_OESTE.length-1; })();
+const OESTE = CATALOGOS_OESTE[COMPA_VER];
 const EQ = SES.id==="oeste" ? OESTE : null;
-const eqPer = (s,id,rol) => { const [n,e]=s.split("|"); return {n,e,id,rol, get t(){ return (ACC.rol && ACC.tels && ACC.tels[id]) || ""; }}; };
+/* Clave de foto y teléfono de cada lugar (id). */
+const EQ_CLAVE = {};
+if(EQ){ const k=(id,s)=>{ const c=s.split("|")[2]; if(c) EQ_CLAVE[id]=c; };
+  EQ.ca.forEach((s,g)=>s.split(";").forEach((x,i)=>k("a"+(g+1)+"ab"[i],x)));
+  EQ.c.forEach((x,n)=>{ k("c"+(n+1)+"a",x[1]); k("c"+(n+1)+"b",x[2]); });
+  EQ.m.forEach((s,j)=>k("m"+(j+1),s)); }
+const eqClave = id => EQ_CLAVE[id] || id;
+const eqPer = (s,id,rol) => { const [n,e]=s.split("|"); return {n,e,id,rol, get t(){ return (ACC.rol && ACC.tels && ACC.tels[eqClave(id)]) || ""; }}; };
 const eqRango = g => g===13 ? "Ambulantes" : (3*g-2)+"–"+(3*g);
 const eqCA = g => EQ.ca[g-1].split(";").map((s,i)=>eqPer(s,"a"+g+"ab"[i], g===13 ? "CA de los consejeros ambulantes" : "CA · compañías "+eqRango(g)));
 function eqCia(n){ const x=EQ && n>=1 && EQ.c[n-1]; if(!x) return null; const g=Math.ceil(n/3);
@@ -2022,15 +2181,77 @@ const escLink = ref => { const u=escUrl(ref); return u ? `<a class="esclink" hre
 function mostrarConsejeros(){ const n=MI_CIA, c=CONSEJEROS[n], el=$("#cons"); if(!el) return;
   const x = EQ && eqCia(n);
   const par = x ? [x.p[0].n, x.p[1].n] : c ? (SES.id==="oeste" ? [c[0],c[1]] : [c[1],c[0]]) : null;
-  if(!n || !par){ el.hidden=true; return; }
-  el.innerHTML = `<span class="pareja"><span class="pl"><span class="et">Consejera</span><b>${esc(par[0])}</b></span><span class="pl"><span class="et">Consejero</span><b>${esc(par[1])}</b></span>`
-    + (x && x.esc? `<span class="pl pesc"><span class="et">Escritura</span>${escLink(x.esc)}</span>` : "") + `</span>`
+  const solo99 = !par && IDENT_ON && n===99; // la 99 (pruebas) no tiene consejeros, pero sí puede probar el nombre y los versos
+  if(!n || (!par && !solo99)){ el.hidden=true; return; }
+  el.innerHTML = `<span class="pareja">` + (par? `<span class="pl"><span class="et">Consejera</span><b>${esc(par[0])}</b></span><span class="pl"><span class="et">Consejero</span><b>${esc(par[1])}</b></span>`
+      : `<span class="pl"><span class="et">Compañía</span><b>De pruebas</b></span>`)
+    + (x && x.esc? `<span class="pl pesc"><span class="et">Escritura</span>${escLink(x.esc)}</span>` : "") + identFilas(n) + `</span>`
+    + (identPuede(n)? `<small class="idst" id="idSt" aria-live="polite"></small>` : "")
     + (x? `<button class="binfo" id="bInfo" aria-label="Ver fotos y teléfonos de la compañía ${n}">${ICO_INFO}Fotos y teléfonos</button>` : "");
   el.hidden=false; ajustarNombres(); }
+/* ---------- Nombre, verso cantado y versos cantados de cada compañía (solo SPS Oeste) ----------
+   Se guardan en la hoja (pestaña “acceso”, filas ident/oeste/c<N>/…, con acceso.gs): los ve cualquiera, en la tarjeta
+   de la compañía y en el directorio; solo los escriben la sesión de esa compañía y el superusuario.
+   Lo escrito se guarda primero en el teléfono y se envía 1 s después de dejar de escribir (si no hay internet, al volver). */
+const IDENT_ON = SES.id==="oeste";
+const IDK = "fsy-ident"+SES.suf, IDPK = "fsy-ident-pend"+SES.suf;
+/* [campo, etiqueta, texto de ayuda, máximo de letras]: el nombre en una sola línea; el verso y los versos aceptan saltos de línea.
+   No se pueden ocultar (la casilla “Ocultar las notas de mi compañía” no los toca). */
+const IDENT_CAMPOS = [["nombre","Nombre","Nombre de la compañía",60],["verso","Verso cantado","Verso corto con el nombre",120],["versos","Versos cantados","Una línea por renglón",400]];
+let IDENT = (()=>{ try{ return JSON.parse(localStorage.getItem(IDK))||{}; }catch(e){ return {}; } })();
+let IDPEND = (()=>{ try{ return JSON.parse(localStorage.getItem(IDPK))||{}; }catch(e){ return {}; } })(); // {"13/verso": "…"} aún sin enviar
+const identVal = (n,c) => { const p=IDPEND[n+"/"+c]; return p!==undefined ? p : ((IDENT[n]||{})[c]||""); };
+const identPuede = n => IDENT_ON && !!ACC.rol && (ACC.rol==="super" || (ACC.rol==="cia" && ACC.cia===n));
+function identGuardarLocal(){ try{ localStorage.setItem(IDK,JSON.stringify(IDENT)); localStorage.setItem(IDPK,JSON.stringify(IDPEND)); }catch(e){} }
+function identFilas(n){ if(!IDENT_ON) return ""; const ed=identPuede(n);
+  return IDENT_CAMPOS.map(([c,et,ph,max],i)=>{ const v=identVal(n,c), cls=`pl pid${i?"":" pid1"}${ed?" ed":""}`;
+    if(!ed) return `<span class="${cls}"><span class="et">${et}</span><span class="idv${v?"":" vac"}">${v? esc(v) : "—"}</span></span>`;
+    const lab=`aria-label="${c==="nombre"?"Nombre de la compañía":et}" placeholder="${ph}" maxlength="${max}" data-ident="${c}" data-cia="${n}"`;
+    return `<label class="${cls}"><span class="et">${et}</span>${c==="nombre"
+      ? `<input class="idf" type="text" enterkeyhint="done" autocomplete="off" ${lab} value="${esc(v)}">`
+      : `<textarea class="idf" rows="1" ${lab}>${esc(v)}</textarea>`}</label>`; }).join(""); }
+/* Los cuadros crecen con el texto (sin barra de desplazamiento). */
+function identAjustar(){ document.querySelectorAll("#cons textarea.idf").forEach(t=>{ if(!t.offsetParent) return; t.style.height="auto"; t.style.height=(t.scrollHeight+2)+"px"; }); }
+const identSt = m => { const s=$("#idSt"); if(s) s.textContent=m; };
+let identT = null, identEnviando = false;
+async function identEnviar(){ const ks=Object.keys(IDPEND); if(!ks.length || identEnviando || !ACC.pwd) return; identEnviando=true; identSt("Guardando…");
+  try{ for(const k of ks){ const [n,c]=k.split("/"), v=IDPEND[k];
+      const j=await accPost({accion:"acc-ident",pwd:ACC.pwd,cia:+n,campo:c,valor:v});
+      if(j.error==="sesion"){ identEnviando=false; accPerdida(); return; }
+      if(!j.ok){ identSt("No se pudo guardar en la base de datos; quedó guardado en este teléfono."); identEnviando=false; return; }
+      (IDENT[n]=IDENT[n]||{})[c]=j.valor; if(IDPEND[k]===v) delete IDPEND[k]; identGuardarLocal(); }
+    identSt(Object.keys(IDPEND).length? "Guardando…" : "Guardado.");
+  }catch(e){ identSt("Sin conexión: quedó guardado en este teléfono y se enviará al reconectarse."); }
+  identEnviando=false; if(Object.keys(IDPEND).length && navigator.onLine!==false){ clearTimeout(identT); identT=setTimeout(identEnviar,1500); } }
+/* Trae lo de todas las compañías (al abrir, al volver a la app y al abrir el directorio). */
+let identCargado = 0;
+async function identCargar(forzar){ if(!IDENT_ON || PANTALLA_SESION || (!forzar && Date.now()-identCargado<15000)) return; identCargado=Date.now();
+  await identEnviar();
+  try{ const j=await accPost({accion:"acc-ident-lista"}); if(!j.ok || !j.ident) return; IDENT=j.ident; identGuardarLocal(); identRepintar(); }catch(e){} }
+function identRepintar(){ const act=document.activeElement;
+  if(!(act && act.closest && act.closest("#cons"))) mostrarConsejeros();
+  document.querySelectorAll(".identbox[data-c]").forEach(b=>{ b.innerHTML=identDet(+b.dataset.c); }); }
+/* En el directorio, debajo de la escritura asignada. */
+function identDet(n){ const v=c=>identVal(n,c), lin=t=>!t? " —" : (/\n/.test(t)? "\n" : " ")+esc(t);
+  return `<p class="esc"><b>Nombre de la compañía:</b> ${esc(v("nombre")||"—")}</p><p class="esc vs"><b>Verso cantado:</b>${lin(v("verso"))}</p>`
+    + `<p class="esc vs"><b>Versos cantados:</b>${v("versos")? "\n"+esc(v("versos")) : " —"}</p>`; }
+if(IDENT_ON){
+  $("#cons").addEventListener("input",e=>{ const t=e.target.closest(".idf"); if(!t) return;
+    const n=+t.dataset.cia, c=t.dataset.ident; let v=t.value;
+    if(c==="nombre" && /[\r\n]/.test(v)){ v=v.replace(/[\r\n]+/g," "); t.value=v; }
+    IDPEND[n+"/"+c]=v; identGuardarLocal(); identAjustar(); identSt("Guardando…");
+    clearTimeout(identT); identT=setTimeout(identEnviar,1000); });
+  $("#cons").addEventListener("keydown",e=>{ const t=e.target.closest(".idf"); if(t && e.key==="Enter" && t.dataset.ident==="nombre"){ e.preventDefault(); t.blur(); } });
+  $("#cons").addEventListener("focusout",e=>{ if(e.target.closest(".idf") && Object.keys(IDPEND).length){ clearTimeout(identT); identEnviar(); } });
+  window.addEventListener("online",()=>identEnviar());
+  document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") identCargar(); else identEnviar(); });
+  requestAnimationFrame(()=>identCargar(true));
+}
 /* Cada nombre siempre en una sola línea: si alguno no cabe, se achica la letra de los dos (mínimo 12 px). */
 function ajustarNombres(){ const p=$("#cons .pareja"); if(!p) return; let fs=17; p.style.fontSize=fs+"px";
   const sobra = () => [...p.querySelectorAll(".pl b, .pl .esclink")].some(b=>b.scrollWidth>b.clientWidth);
-  while(sobra() && fs>12){ fs-=0.5; p.style.fontSize=fs+"px"; } }
+  while(sobra() && fs>12){ fs-=0.5; p.style.fontSize=fs+"px"; }
+  if(typeof identAjustar==="function") identAjustar(); }
 window.addEventListener("resize",()=>ajustarNombres());
 if(document.fonts) document.fonts.ready.then(()=>ajustarNombres());
 
@@ -2101,8 +2322,9 @@ const ICO_CHEV = `<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path
 const CALIDAD_ALTA = (()=>{ const q=(new URLSearchParams(location.search).get("quality")||"").toLowerCase();
   try{ if(q==="low") sessionStorage.setItem("fsy-quality","low"); else if(q) sessionStorage.removeItem("fsy-quality");
     return sessionStorage.getItem("fsy-quality")!=="low"; }catch(e){ return q!=="low"; } })();
-const FOTO = (id,chica) => "img/oeste/"+(CALIDAD_ALTA?"hq/":"")+(chica?"t/":"")+id+".webp";
+const FOTO = (id,chica) => "img/oeste/"+(CALIDAD_ALTA?"hq/":"")+(chica?"t/":"")+eqClave(id)+".webp";
 if(!CALIDAD_ALTA && EQ){ const v=document.getElementById("ver"); if(v) v.textContent+=" · fotos ligeras"; }
+if(EQ && COMPA_VER<CATALOGOS_OESTE.length-1){ const v=document.getElementById("ver"); if(v) v.textContent+=" · compañerismos anteriores (versión "+COMPA_VER+")"; }
 const telFmt = t => t.slice(0,4)+"-"+t.slice(4);
 const eqWa = p => p.t ? `<a class="wa" href="https://wa.me/504${p.t}" target="_blank" rel="noopener" aria-label="WhatsApp de ${esc(p.n)}, ${telFmt(p.t)}">${ICO_WA}<span>${telFmt(p.t)}</span></a>`
   : !ACC.rol ? `<button class="wa lock" data-acc aria-label="Inicia sesión para ver el teléfono de ${esc(p.n)}">${ICO_CANDADO}<span>Ver teléfono</span></button>`
@@ -2145,6 +2367,7 @@ const eqDatos = n => n===99 ? {n:99, g:0, esc:"", p:[], ca:[], prueba:1} : eqCia
 /* Detalle de una compañía: escritura, consejeros, CA (y con qué compañías los comparten) y jóvenes. */
 function eqCiaDet(x){ const otras = x.g ? [3*x.g-2,3*x.g-1,3*x.g].filter(n=>n!==x.n) : [];
   return (x.esc? `<p class="esc"><b>Escritura asignada:</b> ${escLink(x.esc)}</p>` : x.prueba? `<p class="esc">Compañía para hacer pruebas: no aparece para los consejeros.</p>` : "")
+    + (IDENT_ON? `<div class="identbox" data-c="${x.n}">${identDet(x.n)}</div>` : "")
     + (x.p.length? `<p class="sect">Consejeros</p>${x.p.map(p=>eqPr(p)).join("")}` : "")
     + (x.ca.length? `<div class="cabox"><p>Consejeros auxiliares</p>${x.ca.map(p=>eqPr(p)).join("")}<p class="comp">También atienden las compañías ${otras.join(" y ")}.</p></div>` : "")
     + `<p class="sect">Jóvenes${eqJov(x.n).length? " ("+eqJov(x.n).length+")" : ""}</p>${eqJovLista(x.n)}`; }
@@ -2183,7 +2406,7 @@ function eqPintar(){ const B=$("#eqB"); if(!B) return; const q=eqNorm($("#eqQ").
 }
 const eqTab = t => { EQT=t; $("#eqQ").value=""; $("#modal").querySelectorAll("[data-eqtab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.eqtab===t)); eqPintar(); };
 function dirOeste(tab, ir){
-  openId=null; if(tab) EQT=tab; EQ_MARCA=[];
+  openId=null; if(tab) EQT=tab; EQ_MARCA=[]; identCargar();
   $("#modal").innerHTML = `<div class="mh"><h3 id="mT">Directorio de consejeros</h3><p>${esc(SES.nombre)}</p><button class="x" id="close" aria-label="Cerrar">×</button>
     <div class="eqtabs" role="tablist" aria-label="Secciones">${[["l","Líderes"],["c","Compañías"],["m","Ambulantes"]].map(([k,t])=>`<button role="tab" data-eqtab="${k}" aria-selected="${k===EQT}">${t}</button>`).join("")}</div></div>
     <div class="mb eq"><label class="eqq">${ICO_BUS}<input id="eqQ" type="search" enterkeyhint="search" placeholder="Buscar nombre, estaca o número" autocomplete="off" aria-label="Buscar en el directorio"></label><div id="eqB"></div></div>`;
@@ -2218,10 +2441,10 @@ function eqIr(n){ n=+n;
 function eqMarcar(g){ EQ_MARCA=[3*g-2,3*g-1,3*g]; eqTab("c");
   const d=$("#cia-"+EQ_MARCA[0]); if(d) requestAnimationFrame(()=>d.scrollIntoView({block:"center",behavior:sinMov()?"auto":"smooth"})); }
 /* Ficha de la compañía (botón “Fotos y teléfonos” bajo el título). */
-function eqFicha(n){ const x=eqCia(n); if(!x) return; openId=null;
+function eqFicha(n){ const x=eqCia(n); if(!x) return; openId=null; identCargar();
   $("#modal").innerHTML = `<div class="mh"><h3 id="mT">Compañía ${n}</h3><p>${esc(SES.nombre)} · tus consejeros y tus CA</p><button class="x" id="close" aria-label="Cerrar">×</button></div>
    <div class="mb eq"><div class="duo">${x.p.map(p=>`<figure class="pc"><span class="pcf" style="background-image:url(${FOTO(p.id,1)})"><img src="${FOTO(p.id)}" alt="" decoding="async" width="480" height="565"></span>${eqNom(p)}<small>Estaca ${esc(p.e)}</small>${eqWa(p)}</figure>`).join("")}</div>
-   <div class="box"><b>Escritura asignada:</b> ${esc(x.esc)}</div>
+   <div class="box fesc"><p><b>Escritura asignada:</b> ${escLink(x.esc)}</p>${IDENT_ON? `<div class="identbox" data-c="${n}">${identDet(n)}</div>` : ""}</div>
    <h4>Consejeros auxiliares · compañías ${eqRango(x.g)}</h4>${x.ca.map(p=>eqPr(p)).join("")}
    <button class="sbtn" data-eqdir="${n}">Ver el directorio completo</button></div>`;
   abrirModal(); $("#close").focus(); }
