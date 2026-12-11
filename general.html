@@ -475,7 +475,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 <body>
 <div id="regiones" hidden><div class="reg-in"><p class="reg-t">Mi semana FSY</p><p class="reg-s">Elige tu sesión</p>
 <a class="reg-b" href="?sesion=este" data-ses="este">SPS-ESTE</a><a class="reg-b" href="?sesion=centro" data-ses="centro">SPS-CENTRO</a><a class="reg-b" href="?sesion=oeste" data-ses="oeste">SPS-OESTE</a></div></div>
-<header><small class="ver" id="ver">v1.070</small><div class="tope"><h1 id="h1">Elige tu compañía</h1></div><p class="cons" id="cons" hidden></p><button class="binfo bacc" id="bAcc" hidden></button><a class="reg-cambiar" id="bRegion" href="general.html">Cambiar región</a></header>
+<header><small class="ver" id="ver">v1.072</small><div class="tope"><h1 id="h1">Elige tu compañía</h1></div><p class="cons" id="cons" hidden></p><button class="binfo bacc" id="bAcc" hidden></button><a class="reg-cambiar" id="bRegion" href="general.html">Cambiar región</a></header>
 <div class="bar">
   <div class="fila"><label class="comp"><span class="comp-t">Compañía</span> <select id="comp" aria-label="Tu compañía"><option value="">Elige</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option><option value="99">99 prueba</option></select></label>
   <div class="mode" role="group" aria-label="Vista"><button id="mC" aria-pressed="true">Consejero</button><button id="mA" aria-pressed="false" hidden>CA</button><button id="mP" aria-pressed="false">Participante</button></div><button class="bmenu" id="bMenu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
@@ -2716,20 +2716,224 @@ const eqTile = p => `<div class="tile" data-pid="${p.id}">${eqAv(p,1)}${eqNom(p)
 const eqStk = ps => `<span class="stk">${ps.map(p=>`<img src="${FOTO(p.id,1)}" alt="" loading="lazy" decoding="async" width="32" height="32">`).join("")}</span>`;
 /* ---------- Jóvenes por compañía: [nombre completo, edad, "F" | "M", estaca, barrio] ----------
    Su teléfono NO va aquí: lo da el servidor con la sesión (ids j<N>n<i>, en el orden de esta lista).
-   Todavía no hay jóvenes asignados (1–36 vacías). La 99 (pruebas) tiene 15 inventados (también su estaca y barrio). */
+   Jóvenes reales: todavía no hay. 1–36 tienen jóvenes de prueba inventados (una sola edad por compañía) y la 99 (pruebas) 15 inventados de 18 años; todos con estaca y barrio. */
 const JOVENES = {99:[
- ["Valeria Sofía Mejía Castro",16,"F","Palermo","Palmeras"],["José David Andino Mejía",16,"M","Merendón","Las Brisas"],["Daniela Alejandra Reyes Paz",15,"F","Villanueva","Dos Caminos"],
- ["Carlos Eduardo Pineda Lara",17,"M","La Lima","Cobb"],["Ana Lucía Hernández Funes",17,"F","Palermo","Los Álamos"],["Daniel Alejandro Zelaya Ruiz",14,"M","Choloma","López Arellano"],
- ["Camila Fernanda Rivera Soto",14,"F","Potrerillos","Pimienta"],["Luis Fernando Castillo Banegas",15,"M","Merendón","Cerro Verde"],["Isabella Nicole Martínez Cruz",16,"F","Palermo","Río Blanco"],
- ["Josué Isaac Murillo Turcios",18,"M","Villanueva","Villa Florencia"],["Gabriela María Flores Ortiz",18,"F","La Lima","Planeta"],["Moroni Abiel Sánchez Romero",16,"M","Choloma","Las Colinas"],
- ["Sofía Valentina López Ramos",15,"F","Merendón","El Merendón"],["Ángel Gabriel Varela Núñez",15,"M","Potrerillos","Potrerillos"],["Mariana Elizabeth Ponce Aguilar",17,"F","Palermo","Palmeras"]],
- /* 36: SOLO DE PRUEBA (inventados; teléfonos 0000-02NN). Quitar cuando lleguen los reales. */
+ ["Valeria Sofía Mejía Castro",18,"F","Palermo","Palmeras"],["José David Andino Mejía",18,"M","Merendón","Las Brisas"],["Daniela Alejandra Reyes Paz",18,"F","Villanueva","Dos Caminos"],
+ ["Carlos Eduardo Pineda Lara",18,"M","La Lima","Cobb"],["Ana Lucía Hernández Funes",18,"F","Palermo","Los Álamos"],["Daniel Alejandro Zelaya Ruiz",18,"M","Choloma","López Arellano"],
+ ["Camila Fernanda Rivera Soto",18,"F","Potrerillos","Pimienta"],["Luis Fernando Castillo Banegas",18,"M","Merendón","Cerro Verde"],["Isabella Nicole Martínez Cruz",18,"F","Palermo","Río Blanco"],
+ ["Josué Isaac Murillo Turcios",18,"M","Villanueva","Villa Florencia"],["Gabriela María Flores Ortiz",18,"F","La Lima","Planeta"],["Moroni Abiel Sánchez Romero",18,"M","Choloma","Las Colinas"],
+ ["Sofía Valentina López Ramos",18,"F","Merendón","El Merendón"],["Ángel Gabriel Varela Núñez",18,"M","Potrerillos","Potrerillos"],["Mariana Elizabeth Ponce Aguilar",18,"F","Palermo","Palmeras"]],
+ /* 1–36: SOLO DE PRUEBA (inventados; edad igual en toda la compañía: 1–6 = 13 años … 31–36 = 18). Quitar cuando lleguen los reales.
+    Los de la 36 conservan sus teléfonos de prueba (0000-02NN, ids j36n1…j36n15). */
+ 1:[
+ ["Ariana Discua Bustillo",13,"F","Choloma","López Arellano"],["Hannah Isabel Ortiz Gómez",13,"F","Merendón","El Merendón"],["Nathaly Mendoza Rosales",13,"F","Potrerillos","Pimienta"],
+ ["Valeria Alejandra Zavala Núñez",13,"F","La Lima","Planeta"],["Isabella Rebeca Vallecillo López",13,"F","Villanueva","Dos Caminos"],["Ariana Paola Euceda Cerrato",13,"F","Merendón","Cerro Verde"],
+ ["Esteban Aguilar Fiallos",13,"M","La Lima","Planeta"],["Samuel Andrés Varela Martínez",13,"M","La Lima","Cobb"],["Caleb Eduardo Lara Reyes",13,"M","Potrerillos","Potrerillos"],
+ ["Carlos Hernández Cárcamo",13,"M","Palermo","Río Blanco"],["Jared Isaí Matute Padilla",13,"M","Choloma","López Arellano"],["Teancum Elí Discua Sierra",13,"M","Palermo","Los Álamos"],
+ ["Diego Isaí Suazo Bográn",13,"M","Palermo","Los Álamos"],["Isaac Mendoza Rápalo",13,"M","Palermo","Los Álamos"],["Kevin Bonilla Cáceres",13,"M","Palermo","Río Blanco"]],
+ 2:[
+ ["Emily Rebeca Fiallos Rivera",13,"F","La Lima","Planeta"],["Celeste Sofía Padilla Membreño",13,"F","Choloma","López Arellano"],["Emily Rebeca Fiallos Murillo",13,"F","Palermo","Río Blanco"],
+ ["Emily Flores Guzmán",13,"F","Palermo","Los Álamos"],["Yaritza Hernández Bonilla",13,"F","Villanueva","Dos Caminos"],["Raquel Membreño Martínez",13,"F","Potrerillos","Potrerillos"],
+ ["María José Noemí Soto Flores",13,"F","Palermo","Los Álamos"],["Helamán Castillo Funes",13,"M","Palermo","Río Blanco"],["Santiago Enrique Zavala Lara",13,"M","La Lima","Planeta"],
+ ["Helamán Eduardo Bustillo Barahona",13,"M","Merendón","Las Brisas"],["Daniel Alexander Rodríguez López",13,"M","Potrerillos","Pimienta"],["Mosíah Enrique Bográn Mendoza",13,"M","Merendón","Las Brisas"],
+ ["Luis Fuentes Zelaya",13,"M","Palermo","Río Blanco"],["Josué Saúl Ponce López",13,"M","La Lima","Cobb"],["Joel Banegas Portillo",13,"M","Palermo","Los Álamos"],
+ ["Dylan Joel Ruiz Lagos",13,"M","Choloma","López Arellano"]],
+ 3:[
+ ["Rebeca Paola Valladares Ordóñez",13,"F","Choloma","López Arellano"],["Ester Murillo Membreño",13,"F","Palermo","Palmeras"],["Abish Alejandra Padilla Martínez",13,"F","La Lima","Cobb"],
+ ["Abish Rosales Sierra",13,"F","Merendón","Las Brisas"],["Ester Gabriela Núñez Aguilar",13,"F","Choloma","Las Colinas"],["Gedeón Gabriel Díaz Valladares",13,"M","Choloma","López Arellano"],
+ ["Sebastián Saúl Rápalo Turcios",13,"M","Merendón","El Merendón"],["José Alejandro Meza Murillo",13,"M","Palermo","Los Álamos"],["Samuel Saúl Cáceres Paz",13,"M","Merendón","Las Brisas"],
+ ["Héctor Bustillo Castro",13,"M","Villanueva","Dos Caminos"],["Jafet Benjamín Rivera Castro",13,"M","Choloma","Las Colinas"],["Gedeón Alejandro Ramírez Bonilla",13,"M","Villanueva","Dos Caminos"]],
+ 4:[
+ ["Camila Funes Martínez",13,"F","Villanueva","Villa Florencia"],["Noemí Rosales Rodríguez",13,"F","Choloma","López Arellano"],["Noemí Sofía López Matute",13,"F","Villanueva","Dos Caminos"],
+ ["Michelle Elizabeth Sabillón Hernández",13,"F","Palermo","Palmeras"],["Camila Nicole Guzmán Sabillón",13,"F","Villanueva","Dos Caminos"],["Mariana Paz Amaya",13,"F","La Lima","Cobb"],
+ ["Josías Alejandro Turcios Suazo",13,"M","La Lima","Planeta"],["Allan Varela Matute",13,"M","Merendón","El Merendón"],["Sebastián Joel Bonilla Oseguera",13,"M","Merendón","Cerro Verde"],
+ ["Cristian Interiano Padilla",13,"M","Merendón","El Merendón"],["Daniel Benjamín Núñez Sabillón",13,"M","La Lima","Planeta"],["Santiago Castillo Matute",13,"M","Choloma","Las Colinas"],
+ ["Caleb Mejía Pineda",13,"M","Villanueva","Dos Caminos"],["Ammón Isaac Soto Ruiz",13,"M","Merendón","Cerro Verde"],["Santiago Enrique Escobar Bográn",13,"M","Villanueva","Villa Florencia"]],
+ 5:[
+ ["Abish Martínez Portillo",13,"F","Palermo","Palmeras"],["Sofía Soto Membreño",13,"F","Palermo","Los Álamos"],["Abigail Michelle Cerrato Mejía",13,"F","Merendón","Las Brisas"],
+ ["Nicole Castillo López",13,"F","Choloma","Las Colinas"],["Sara Alejandra Funes Alvarado",13,"F","Choloma","Las Colinas"],["Tatiana Nicole Lara Interiano",13,"F","Villanueva","Villa Florencia"],
+ ["Gisselle Pérez Vásquez",13,"F","Palermo","Río Blanco"],["Ester Mejía Orellana",13,"F","Palermo","Río Blanco"],["Josías Enrique Bonilla Euceda",13,"M","Merendón","Cerro Verde"],
+ ["Alma Zelaya Membreño",13,"M","Merendón","Las Brisas"],["Nefi Isaac Pineda Ortiz",13,"M","Merendón","Las Brisas"],["Alma Suazo Membreño",13,"M","Merendón","Las Brisas"],
+ ["Ezequiel Escobar Díaz",13,"M","Villanueva","Dos Caminos"],["Josué Andrés Euceda Mendoza",13,"M","Merendón","Cerro Verde"],["Alma David Hernández Mejía",13,"M","Potrerillos","Potrerillos"],
+ ["Alma Manuel Ruiz Rosales",13,"M","Merendón","Las Brisas"]],
+ 6:[
+ ["Mariana Pineda Cáceres",13,"F","Merendón","Las Brisas"],["Camila Carolina Gómez Murillo",13,"F","Palermo","Río Blanco"],["Abish Esther Ruiz Reyes",13,"F","Merendón","Las Brisas"],
+ ["Ashley Amaya Castillo",13,"F","Merendón","Las Brisas"],["Noemí Vallecillo Portillo",13,"F","Choloma","López Arellano"],["Lizbeth Velásquez Valladares",13,"F","Palermo","Los Álamos"],
+ ["Noemí Esther Paz Erazo",13,"F","Choloma","Las Colinas"],["David Romero Núñez",13,"M","Villanueva","Villa Florencia"],["Santiago Ruiz Funes",13,"M","Villanueva","Dos Caminos"],
+ ["José Gabriel Padilla Velásquez",13,"M","Choloma","Las Colinas"],["Gedeón Joel Cáceres Varela",13,"M","Potrerillos","Potrerillos"],["Marco Meza Lara",13,"M","Palermo","Los Álamos"]],
+ 7:[
+ ["Gisselle Michelle Turcios Ortiz",14,"F","Villanueva","Villa Florencia"],["Raquel Carolina Padilla Oseguera",14,"F","Villanueva","Dos Caminos"],["Sara Nicole Lanza Lara",14,"F","Villanueva","Villa Florencia"],
+ ["Lizbeth Ordóñez Interiano",14,"F","Palermo","Río Blanco"],["Ximena Carolina Cáceres Membreño",14,"F","Potrerillos","Pimienta"],["Mateo Armando Midence Alvarado",14,"M","Potrerillos","Pimienta"],
+ ["Caleb Discua Reyes",14,"M","Merendón","Cerro Verde"],["Caleb Fernando Ordóñez Valladares",14,"M","Palermo","Río Blanco"],["Mauricio David Galeas Lagos",14,"M","La Lima","Cobb"],
+ ["Andrés Portillo Flores",14,"M","Choloma","Las Colinas"],["Jafet Romero Lagos",14,"M","Palermo","Palmeras"],["Alma Oseguera López",14,"M","Merendón","Las Brisas"],
+ ["Helamán Elí Murillo Galeas",14,"M","Choloma","Las Colinas"]],
+ 8:[
+ ["Allison Ortiz Banegas",14,"F","Potrerillos","Pimienta"],["Noemí Torres Vásquez",14,"F","Potrerillos","Pimienta"],["Gabriela Paz Lagos",14,"F","Villanueva","Villa Florencia"],
+ ["Mariana Gabriela Cárcamo Lagos",14,"F","Villanueva","Villa Florencia"],["Sara Dayanna Pineda Torres",14,"F","Merendón","Cerro Verde"],["Tatiana Nicole Murillo Zavala",14,"F","Palermo","Palmeras"],
+ ["Abish Elizabeth Zavala Orellana",14,"F","Villanueva","Villa Florencia"],["Lucía Noemí Reyes Amaya",14,"F","Palermo","Palmeras"],["Erick Elí Zelaya Bustillo",14,"M","Villanueva","Villa Florencia"],
+ ["Kevin Mauricio Rápalo Reyes",14,"M","Merendón","El Merendón"],["Óscar Manuel Rivera Fiallos",14,"M","Palermo","Río Blanco"],["Teancum Fernando Chávez Ruiz",14,"M","Potrerillos","Potrerillos"],
+ ["Helamán Eduardo López Pérez",14,"M","Potrerillos","Pimienta"],["Mateo Membreño Velásquez",14,"M","Choloma","López Arellano"],["Emanuel Benjamín Cálix Guzmán",14,"M","Merendón","El Merendón"],
+ ["Ezequiel Portillo Cruz",14,"M","Potrerillos","Pimienta"]],
+ 9:[
+ ["Ximena Yamileth Valladares Maradiaga",14,"F","Potrerillos","Potrerillos"],["Rebeca Lucía Núñez Ruiz",14,"F","Villanueva","Villa Florencia"],["Génesis Valentina Ramírez Romero",14,"F","Villanueva","Villa Florencia"],
+ ["Nicole Gabriela Gómez Zelaya",14,"F","La Lima","Planeta"],["Karla Valentina Zelaya Matamoros",14,"F","Palermo","Los Álamos"],["Kimberly Zúniga Meza",14,"F","La Lima","Planeta"],
+ ["Estefany Fernanda Soto Cáceres",14,"F","Choloma","Las Colinas"],["Rut Alejandra Ordóñez Maradiaga",14,"F","La Lima","Cobb"],["Kevin Fernando Sabillón Barahona",14,"M","Merendón","Las Brisas"],
+ ["Bryan Varela Bustillo",14,"M","Choloma","Las Colinas"],["Marco David Reyes Núñez",14,"M","Merendón","Cerro Verde"],["Caleb Ortiz López",14,"M","Choloma","López Arellano"],
+ ["Gedeón Rosales Ruiz",14,"M","Merendón","Cerro Verde"],["Saúl Paz Chávez",14,"M","Choloma","Las Colinas"]],
+ 10:[
+ ["Hannah Elizabeth Hernández Matamoros",14,"F","Palermo","Los Álamos"],["Paola Nicole Meza Sánchez",14,"F","Merendón","El Merendón"],["Dayana Elizabeth Banegas Cáceres",14,"F","Villanueva","Dos Caminos"],
+ ["Sofía Rivera Reyes",14,"F","Merendón","El Merendón"],["Ashley Andino Bonilla",14,"F","Villanueva","Villa Florencia"],["Ester Valentina Mendoza Vásquez",14,"F","Merendón","El Merendón"],
+ ["Rut Oseguera Bográn",14,"F","La Lima","Planeta"],["Mauricio Manuel Rápalo Velásquez",14,"M","La Lima","Cobb"],["Ezequiel Josué Cruz Maradiaga",14,"M","La Lima","Cobb"],
+ ["Daniel Andrés Banegas Turcios",14,"M","Villanueva","Dos Caminos"],["Dylan Antonio Aguilar Núñez",14,"M","Palermo","Río Blanco"],["Joel Alejandro Pérez Mejía",14,"M","La Lima","Cobb"],
+ ["Ammón Erazo Meza",14,"M","Villanueva","Villa Florencia"],["Elías Eduardo Vásquez Bográn",14,"M","Merendón","Las Brisas"]],
+ 11:[
+ ["Ashley Carolina Aguilar Soto",14,"F","Choloma","Las Colinas"],["Ashley Nicole Murillo Meza",14,"F","Palermo","Los Álamos"],["Melissa Mejía Ordóñez",14,"F","La Lima","Planeta"],
+ ["Daniela Sofía Zelaya Bográn",14,"F","La Lima","Planeta"],["Ximena Midence Pineda",14,"F","Potrerillos","Pimienta"],["Valeria Paola Cerrato Vásquez",14,"F","Villanueva","Villa Florencia"],
+ ["Daniel Ordóñez Hernández",14,"M","Merendón","Las Brisas"],["Joel Fernando Membreño Cálix",14,"M","Villanueva","Villa Florencia"],["Marco Andrés Zúniga Andino",14,"M","La Lima","Cobb"],
+ ["Andrés Discua Suazo",14,"M","La Lima","Cobb"],["Eduardo Hernández Sánchez",14,"M","La Lima","Cobb"],["Alma Alejandro Interiano Castillo",14,"M","Potrerillos","Potrerillos"]],
+ 12:[
+ ["Sara Michelle Banegas Amaya",14,"F","Palermo","Los Álamos"],["Tatiana Velásquez Fiallos",14,"F","Choloma","López Arellano"],["Camila Noemí Díaz Rápalo",14,"F","Palermo","Palmeras"],
+ ["Rebeca Valentina Velásquez Lagos",14,"F","Choloma","López Arellano"],["Ximena Lucía Núñez Chávez",14,"F","Choloma","Las Colinas"],["Yaritza Matamoros López",14,"F","Choloma","López Arellano"],
+ ["Michelle Martínez Soto",14,"F","Choloma","Las Colinas"],["David Vallecillo Sánchez",14,"M","Palermo","Palmeras"],["Erick Joel Discua Aguilar",14,"M","Potrerillos","Potrerillos"],
+ ["Andrés Mauricio Díaz Núñez",14,"M","Palermo","Río Blanco"],["Kevin Rivera Amaya",14,"M","Potrerillos","Potrerillos"],["Luis Isaí Turcios Oseguera",14,"M","Choloma","López Arellano"]],
+ 13:[
+ ["Lucía Rebeca Euceda Bustillo",15,"F","Palermo","Palmeras"],["Estefany Yamileth Sierra Zavala",15,"F","Choloma","Las Colinas"],["Gabriela Valentina Barahona Zúniga",15,"F","Merendón","Cerro Verde"],
+ ["Ana Lucía Carolina Oseguera Turcios",15,"F","Choloma","López Arellano"],["Belén Orellana Bonilla",15,"F","La Lima","Planeta"],["Rut Rebeca Reyes Pérez",15,"F","La Lima","Cobb"],
+ ["Joel Fernando Cárcamo Bográn",15,"M","Potrerillos","Pimienta"],["Abner Flores Núñez",15,"M","Villanueva","Villa Florencia"],["Mosíah Isaac Discua Núñez",15,"M","Palermo","Palmeras"],
+ ["Ángel Varela Funes",15,"M","La Lima","Cobb"],["Ezequiel Enrique Ramos Aguilar",15,"M","Merendón","Cerro Verde"],["Erick Alexander Lagos Ponce",15,"M","Palermo","Los Álamos"],
+ ["Luis Mendoza Romero",15,"M","Choloma","Las Colinas"],["Diego Eduardo Fiallos Romero",15,"M","Palermo","Río Blanco"],["David Reyes Castillo",15,"M","Merendón","Las Brisas"]],
+ 14:[
+ ["Kimberly Rebeca Oseguera Mejía",15,"F","La Lima","Planeta"],["Ariana Sierra Aguilar",15,"F","La Lima","Cobb"],["Hannah Nicole Bonilla Zavala",15,"F","Palermo","Río Blanco"],
+ ["Belén Lucía Lanza Aguilar",15,"F","Merendón","Cerro Verde"],["Sofía Portillo Velásquez",15,"F","Palermo","Los Álamos"],["Valeria Castro Zelaya",15,"F","Merendón","El Merendón"],
+ ["Fátima Díaz Cruz",15,"F","Potrerillos","Potrerillos"],["Mateo David Portillo Andino",15,"M","Villanueva","Dos Caminos"],["Saúl Matamoros Maradiaga",15,"M","Palermo","Los Álamos"],
+ ["Erick Alexander Lara Bonilla",15,"M","Merendón","El Merendón"],["Héctor Bustillo Bográn",15,"M","Merendón","El Merendón"],["Isaac Rivera Galeas",15,"M","Merendón","Cerro Verde"],
+ ["Teancum Bográn Paz",15,"M","Villanueva","Villa Florencia"]],
+ 15:[
+ ["Abish Fuentes Ramos",15,"F","Potrerillos","Potrerillos"],["Gisselle Michelle Ortiz Fiallos",15,"F","Villanueva","Villa Florencia"],["Hannah Marie Cruz Rápalo",15,"F","Potrerillos","Potrerillos"],
+ ["Nathaly Elizabeth Rivera López",15,"F","Choloma","López Arellano"],["Abigail Mendoza Zelaya",15,"F","Potrerillos","Pimienta"],["Raquel Midence Ortiz",15,"F","Potrerillos","Pimienta"],
+ ["Jafet Benjamín Bonilla Sabillón",15,"M","Merendón","Las Brisas"],["José Enrique Maradiaga Zavala",15,"M","Potrerillos","Pimienta"],["Ezequiel Alexander Velásquez Barahona",15,"M","Villanueva","Dos Caminos"],
+ ["Gabriel Rosales Portillo",15,"M","Merendón","Las Brisas"],["Mosíah Isaí Matamoros Pérez",15,"M","Villanueva","Dos Caminos"],["Nefi Armando Cálix Sierra",15,"M","Palermo","Palmeras"]],
+ 16:[
+ ["Rut Paola Castillo Hernández",15,"F","Merendón","Las Brisas"],["Camila Michelle Romero Suazo",15,"F","Palermo","Los Álamos"],["Katherine Isabel Ponce Ortiz",15,"F","Potrerillos","Potrerillos"],
+ ["Paola Suazo Sabillón",15,"F","Potrerillos","Pimienta"],["Isabella Dayanna Guzmán Cruz",15,"F","Merendón","Cerro Verde"],["Abigail Sofía Orellana Aguilar",15,"F","La Lima","Cobb"],
+ ["Estefany Sofía Varela Orellana",15,"F","Palermo","Los Álamos"],["Hannah Abigail Euceda Fiallos",15,"F","Choloma","López Arellano"],["Saúl Antonio Ruiz Midence",15,"M","Palermo","Río Blanco"],
+ ["Esteban Erazo Funes",15,"M","Palermo","Palmeras"],["Jonathan Interiano Maradiaga",15,"M","Merendón","El Merendón"],["Cristian Lagos Zúniga",15,"M","Choloma","López Arellano"],
+ ["Santiago Zavala Fiallos",15,"M","Potrerillos","Pimienta"],["Fernando Rodríguez Andino",15,"M","Villanueva","Dos Caminos"],["Andrés Isaí Portillo Gómez",15,"M","Choloma","López Arellano"],
+ ["Luis Meza Lagos",15,"M","Merendón","Las Brisas"]],
+ 17:[
+ ["Rebeca Hernández Díaz",15,"F","La Lima","Planeta"],["María José Paola Castro Erazo",15,"F","Palermo","Los Álamos"],["Alejandra Nicole Alvarado Rosales",15,"F","Palermo","Palmeras"],
+ ["Nathaly Barahona Vásquez",15,"F","Potrerillos","Potrerillos"],["Mariana Michelle Fiallos Fuentes",15,"F","Choloma","López Arellano"],["Génesis Carolina Castillo Paz",15,"F","La Lima","Planeta"],
+ ["Katherine Sofía Suazo Lara",15,"F","Palermo","Palmeras"],["Rebeca Nicole Ruiz Castro",15,"F","Villanueva","Dos Caminos"],["Wendy Saraí Varela Valladares",15,"F","Potrerillos","Pimienta"],
+ ["Mateo Ruiz Suazo",15,"M","Choloma","Las Colinas"],["Sebastián Discua Zelaya",15,"M","Merendón","El Merendón"],["Eduardo Meza Matamoros",15,"M","Choloma","Las Colinas"],
+ ["Nefi Matamoros Hernández",15,"M","Choloma","Las Colinas"],["Nefi Orellana Gómez",15,"M","Potrerillos","Potrerillos"],["Cristian Josué Erazo Suazo",15,"M","Choloma","Las Colinas"],
+ ["Mateo Rosales Ramos",15,"M","La Lima","Cobb"]],
+ 18:[
+ ["Emily Rebeca Chávez Rodríguez",15,"F","La Lima","Cobb"],["Katherine Zúniga Fuentes",15,"F","Villanueva","Villa Florencia"],["Ariana Midence Pineda",15,"F","La Lima","Cobb"],
+ ["Nathaly Interiano Gómez",15,"F","Villanueva","Dos Caminos"],["Gisselle Valentina Fuentes Cruz",15,"F","Potrerillos","Pimienta"],["Sara Bonilla Escobar",15,"F","Palermo","Los Álamos"],
+ ["José Banegas Torres",15,"M","La Lima","Cobb"],["Rodrigo Saúl Sánchez Escobar",15,"M","La Lima","Cobb"],["Javier Ordóñez Vallecillo",15,"M","La Lima","Cobb"],
+ ["Bryan Rodríguez Zúniga",15,"M","Villanueva","Villa Florencia"],["Mosíah Gabriel Membreño Cruz",15,"M","Potrerillos","Pimienta"],["Joel Banegas Ruiz",15,"M","Villanueva","Dos Caminos"]],
+ 19:[
+ ["Fátima Lanza Pineda",16,"F","Palermo","Río Blanco"],["Andrea Elizabeth Lanza Murillo",16,"F","Palermo","Palmeras"],["Katherine Amaya Cerrato",16,"F","Choloma","Las Colinas"],
+ ["Sofía Ramos Escobar",16,"F","Merendón","Cerro Verde"],["Michelle Euceda Guzmán",16,"F","Palermo","Río Blanco"],["Daniela Gabriela Funes Mejía",16,"F","Villanueva","Dos Caminos"],
+ ["Moroni Erazo Cruz",16,"M","Merendón","Cerro Verde"],["Óscar Portillo Núñez",16,"M","Villanueva","Villa Florencia"],["Mauricio Joel Fuentes Sánchez",16,"M","Villanueva","Dos Caminos"],
+ ["Moroni Josué Ortiz Lara",16,"M","Villanueva","Villa Florencia"],["Óscar Andrés Turcios Barahona",16,"M","Choloma","Las Colinas"],["Josías Josué Mejía Fuentes",16,"M","Choloma","Las Colinas"],
+ ["Sebastián Ordóñez Galeas",16,"M","Potrerillos","Potrerillos"],["José Erazo Zavala",16,"M","Potrerillos","Potrerillos"]],
+ 20:[
+ ["Paola Maradiaga Cárcamo",16,"F","Merendón","El Merendón"],["Hannah Zelaya Cálix",16,"F","Palermo","Palmeras"],["Keila Cárcamo Pérez",16,"F","La Lima","Cobb"],
+ ["Valeria Yamileth Vásquez Cerrato",16,"F","Choloma","López Arellano"],["Nicole Michelle Funes Cerrato",16,"F","Palermo","Los Álamos"],["Nefi Romero Erazo",16,"M","Merendón","Las Brisas"],
+ ["Jared Isaí Zúniga Bonilla",16,"M","Palermo","Palmeras"],["Adrián Orellana Zavala",16,"M","Potrerillos","Pimienta"],["Santiago Alexander Zavala Fuentes",16,"M","Palermo","Río Blanco"],
+ ["Gabriel Andrés Alvarado Rodríguez",16,"M","Palermo","Palmeras"],["Daniel Romero Meza",16,"M","La Lima","Planeta"],["Fernando Alexander Velásquez Bográn",16,"M","Villanueva","Villa Florencia"]],
+ 21:[
+ ["María José Nicole Alvarado Turcios",16,"F","La Lima","Cobb"],["Wendy Turcios Fiallos",16,"F","Palermo","Río Blanco"],["Fátima Sofía Lagos Rivera",16,"F","Choloma","López Arellano"],
+ ["Ashley Valentina Orellana Fiallos",16,"F","Palermo","Palmeras"],["Ana Lucía Marie Ortiz Matamoros",16,"F","Merendón","El Merendón"],["Nicole Barahona Sánchez",16,"F","Potrerillos","Potrerillos"],
+ ["Melissa Dayanna Galeas Cálix",16,"F","Palermo","Río Blanco"],["Estefany Marie Amaya López",16,"F","Villanueva","Villa Florencia"],["Eduardo Ordóñez Chávez",16,"M","Merendón","Cerro Verde"],
+ ["Héctor Torres Guzmán",16,"M","Palermo","Los Álamos"],["Teancum Soto Barahona",16,"M","La Lima","Planeta"],["Allan Ramos Barahona",16,"M","La Lima","Cobb"],
+ ["Ezequiel Meza Chávez",16,"M","Potrerillos","Pimienta"],["Sebastián Membreño Zúniga",16,"M","Choloma","Las Colinas"],["Kevin Valladares Núñez",16,"M","Merendón","Las Brisas"],
+ ["Jonathan Vallecillo Ponce",16,"M","La Lima","Planeta"]],
+ 22:[
+ ["Allison Banegas Fiallos",16,"F","Choloma","López Arellano"],["Daniela Hernández Aguilar",16,"F","Merendón","Las Brisas"],["Ester Amaya Pineda",16,"F","Potrerillos","Potrerillos"],
+ ["Andrea Dayanna Banegas Cerrato",16,"F","Potrerillos","Pimienta"],["Ashley Discua Suazo",16,"F","Palermo","Río Blanco"],["Jimena Valentina Paz Mejía",16,"F","Choloma","López Arellano"],
+ ["María José Guzmán Bonilla",16,"F","La Lima","Planeta"],["Isabella Abigail Castro Lagos",16,"F","Choloma","Las Colinas"],["Gedeón Alejandro Andino Romero",16,"M","Choloma","Las Colinas"],
+ ["Carlos Mauricio Ponce Guzmán",16,"M","Merendón","El Merendón"],["Mosíah Lanza Fiallos",16,"M","Merendón","Las Brisas"],["Carlos Abiel Vásquez Mendoza",16,"M","Villanueva","Villa Florencia"],
+ ["Moroni Alexander Cárcamo Ramos",16,"M","Palermo","Río Blanco"],["Luis Antonio Sánchez Zelaya",16,"M","Palermo","Palmeras"],["Diego Rosales Zavala",16,"M","Palermo","Los Álamos"]],
+ 23:[
+ ["Rebeca Paola Meza Flores",16,"F","Potrerillos","Pimienta"],["Ariana Aguilar Sabillón",16,"F","Palermo","Palmeras"],["Valeria Amaya Suazo",16,"F","Merendón","El Merendón"],
+ ["Melissa Yamileth Matute Sierra",16,"F","Merendón","Cerro Verde"],["Rut Nicole Torres Pérez",16,"F","Palermo","Río Blanco"],["Tatiana Lucía Fiallos Sánchez",16,"F","Villanueva","Dos Caminos"],
+ ["Lizbeth Yamileth Cálix Hernández",16,"F","La Lima","Cobb"],["Génesis Abigail Ramos Valladares",16,"F","La Lima","Planeta"],["Óscar Andino Turcios",16,"M","Choloma","López Arellano"],
+ ["Santiago Fernando Oseguera Castro",16,"M","Merendón","Las Brisas"],["Gedeón Benjamín Cruz Torres",16,"M","La Lima","Cobb"],["Dylan Joel Escobar Valladares",16,"M","La Lima","Cobb"],
+ ["Carlos Josué Padilla Pineda",16,"M","Merendón","El Merendón"],["Nefi Rodríguez Rivera",16,"M","La Lima","Cobb"],["Cristian Abiel Ortiz Reyes",16,"M","Palermo","Los Álamos"],
+ ["Rodrigo Alexander Lanza Romero",16,"M","Merendón","El Merendón"]],
+ 24:[
+ ["María José Hernández Bustillo",16,"F","Potrerillos","Potrerillos"],["Estefany Nicole Mejía Zavala",16,"F","La Lima","Cobb"],["Ximena Fuentes Díaz",16,"F","Villanueva","Dos Caminos"],
+ ["Andrea Isabel Cárcamo Interiano",16,"F","La Lima","Cobb"],["Raquel Rebeca Padilla Hernández",16,"F","Merendón","Cerro Verde"],["Ariana Interiano Mendoza",16,"F","Merendón","El Merendón"],
+ ["Sebastián Gabriel Pineda Interiano",16,"M","Palermo","Los Álamos"],["Jared Joel Rodríguez Amaya",16,"M","Palermo","Río Blanco"],["Elías Antonio Ordóñez Andino",16,"M","Potrerillos","Potrerillos"],
+ ["Mauricio Alejandro Ordóñez Barahona",16,"M","Merendón","El Merendón"],["Dylan Alexander Paz Suazo",16,"M","Choloma","Las Colinas"],["Diego Fernando Andino Hernández",16,"M","Merendón","Las Brisas"]],
+ 25:[
+ ["Andrea Barahona Matamoros",17,"F","Choloma","Las Colinas"],["Valeria Nicole Pérez Aguilar",17,"F","Merendón","El Merendón"],["Rut Fuentes Ortiz",17,"F","Merendón","Las Brisas"],
+ ["Fátima López Bonilla",17,"F","Potrerillos","Potrerillos"],["Elena Sofía Hernández Díaz",17,"F","Palermo","Palmeras"],["Gabriel Fiallos Zúniga",17,"M","La Lima","Cobb"],
+ ["Mosíah Joel Amaya Núñez",17,"M","Potrerillos","Pimienta"],["Nefi Alvarado Lanza",17,"M","La Lima","Planeta"],["Emanuel Eduardo Cruz Núñez",17,"M","Palermo","Río Blanco"],
+ ["Santiago Flores Barahona",17,"M","Potrerillos","Potrerillos"],["Ammón Castro Bustillo",17,"M","Potrerillos","Potrerillos"],["Diego Abiel Zavala Maradiaga",17,"M","Palermo","Palmeras"]],
+ 26:[
+ ["Valeria Núñez Discua",17,"F","Merendón","Las Brisas"],["Karla Lucía Murillo Membreño",17,"F","La Lima","Planeta"],["Keila Guzmán Ramos",17,"F","Potrerillos","Pimienta"],
+ ["Raquel Abigail Vallecillo Escobar",17,"F","Potrerillos","Pimienta"],["Noemí Núñez Escobar",17,"F","Potrerillos","Pimienta"],["Tatiana Midence Interiano",17,"F","Merendón","Cerro Verde"],
+ ["Fernando Hernández Cáceres",17,"M","Merendón","Las Brisas"],["Mauricio Joel Pineda Gómez",17,"M","La Lima","Cobb"],["José Soto Bográn",17,"M","Palermo","Río Blanco"],
+ ["Ammón Pineda Fuentes",17,"M","Villanueva","Dos Caminos"],["Joel Castro Lanza",17,"M","La Lima","Planeta"],["Mosíah Escobar Zelaya",17,"M","Choloma","Las Colinas"]],
+ 27:[
+ ["Melissa Padilla Flores",17,"F","Villanueva","Dos Caminos"],["Alejandra Abigail Euceda Ramos",17,"F","Potrerillos","Pimienta"],["Ana Lucía Maradiaga Portillo",17,"F","Choloma","Las Colinas"],
+ ["Marisol Rápalo Matute",17,"F","Choloma","Las Colinas"],["Rebeca Gabriela Cálix Velásquez",17,"F","Palermo","Los Álamos"],["Dayana Dayanna Aguilar Bográn",17,"F","Merendón","Cerro Verde"],
+ ["Belén Rodríguez Sánchez",17,"F","Merendón","El Merendón"],["Wendy Portillo Romero",17,"F","Palermo","Los Álamos"],["Helamán Antonio Erazo Lara",17,"M","Merendón","Cerro Verde"],
+ ["Mosíah Paz Matamoros",17,"M","Potrerillos","Potrerillos"],["Abner Chávez Ponce",17,"M","Merendón","Cerro Verde"],["Rodrigo Abiel Galeas Soto",17,"M","Palermo","Los Álamos"],
+ ["Erick Discua Amaya",17,"M","Palermo","Los Álamos"],["Saúl Manuel Pérez Bográn",17,"M","Potrerillos","Pimienta"],["Óscar Núñez Maradiaga",17,"M","Villanueva","Villa Florencia"]],
+ 28:[
+ ["Hannah Marie Mejía Vásquez",17,"F","Potrerillos","Pimienta"],["Alejandra Rivera Meza",17,"F","Choloma","López Arellano"],["Lucía Valentina Guzmán Padilla",17,"F","Palermo","Los Álamos"],
+ ["Valeria Mejía Oseguera",17,"F","Palermo","Río Blanco"],["Tatiana Matute Reyes",17,"F","Potrerillos","Potrerillos"],["Abish Alejandra Galeas Sierra",17,"F","Merendón","Las Brisas"],
+ ["Lizbeth Díaz Zelaya",17,"F","Merendón","El Merendón"],["Ammón Saúl Midence Varela",17,"M","Villanueva","Villa Florencia"],["Ezequiel Benjamín Mejía Zúniga",17,"M","Palermo","Río Blanco"],
+ ["Eduardo Gabriel Torres Suazo",17,"M","Merendón","El Merendón"],["Rodrigo David Díaz Guzmán",17,"M","Palermo","Río Blanco"],["Carlos Alexander Mejía Funes",17,"M","Choloma","López Arellano"]],
+ 29:[
+ ["Nicole Rebeca Aguilar Rivera",17,"F","La Lima","Planeta"],["Abigail Interiano Pérez",17,"F","Villanueva","Dos Caminos"],["Katherine Abigail Guzmán Paz",17,"F","Palermo","Palmeras"],
+ ["Génesis Noemí Torres Sánchez",17,"F","Villanueva","Villa Florencia"],["Raquel Carolina Ordóñez Lanza",17,"F","Palermo","Río Blanco"],["Elías Orellana Andino",17,"M","Choloma","Las Colinas"],
+ ["Ezequiel Mauricio Ramírez Zavala",17,"M","Choloma","López Arellano"],["Emanuel Cárcamo Ramírez",17,"M","Palermo","Los Álamos"],["Fernando Isaac Orellana Martínez",17,"M","Palermo","Río Blanco"],
+ ["Erick Manuel Cálix Rodríguez",17,"M","Palermo","Los Álamos"],["Mauricio Gabriel Martínez Murillo",17,"M","Choloma","López Arellano"],["Cristian David López Midence",17,"M","Merendón","Las Brisas"]],
+ 30:[
+ ["Ashley Gabriela Oseguera Erazo",17,"F","Villanueva","Villa Florencia"],["Abish Rebeca Sánchez Galeas",17,"F","La Lima","Planeta"],["Noemí Díaz Barahona",17,"F","Merendón","Las Brisas"],
+ ["Dayana Elizabeth Euceda Bográn",17,"F","La Lima","Planeta"],["Hannah Elizabeth Sierra Lagos",17,"F","Villanueva","Dos Caminos"],["Abigail Matute Escobar",17,"F","La Lima","Cobb"],
+ ["Melissa Saraí Bográn Suazo",17,"F","Merendón","Cerro Verde"],["Josué Isaac Flores Cruz",17,"M","Palermo","Los Álamos"],["Jonathan Ramírez Gómez",17,"M","Palermo","Palmeras"],
+ ["Josué Alexander Padilla Varela",17,"M","Palermo","Los Álamos"],["Diego Manuel Padilla Lanza",17,"M","Potrerillos","Pimienta"],["Nefi Flores Bonilla",17,"M","La Lima","Planeta"],
+ ["Isaac Sabillón Torres",17,"M","Merendón","Las Brisas"],["Eduardo Andrés Fiallos Rosales",17,"M","Villanueva","Dos Caminos"]],
+ 31:[
+ ["Allison Noemí Murillo Rápalo",18,"F","Villanueva","Villa Florencia"],["Abigail Cárcamo Castro",18,"F","Palermo","Río Blanco"],["Estefany Nicole Cáceres Galeas",18,"F","Potrerillos","Pimienta"],
+ ["Daniela Elizabeth Murillo Turcios",18,"F","Potrerillos","Potrerillos"],["Andrea Dayanna Cruz Sabillón",18,"F","Palermo","Los Álamos"],["Dayana Isabel Zúniga Varela",18,"F","Villanueva","Villa Florencia"],
+ ["Cristian Ramírez Amaya",18,"M","Choloma","Las Colinas"],["Samuel Murillo Turcios",18,"M","Potrerillos","Pimienta"],["Kevin Ordóñez Rosales",18,"M","Villanueva","Dos Caminos"],
+ ["Kevin Mauricio Aguilar Amaya",18,"M","Villanueva","Dos Caminos"],["Santiago Alexander Ordóñez Núñez",18,"M","Villanueva","Villa Florencia"],["Emanuel Alexander Discua Castillo",18,"M","Potrerillos","Potrerillos"]],
+ 32:[
+ ["Hannah López Oseguera",18,"F","Villanueva","Villa Florencia"],["Mariana Interiano Bográn",18,"F","La Lima","Cobb"],["Génesis Valentina Erazo Cálix",18,"F","Choloma","Las Colinas"],
+ ["Alejandra Lucía Bográn Erazo",18,"F","Choloma","López Arellano"],["Marisol Vásquez Rivera",18,"F","Merendón","El Merendón"],["Emanuel Alejandro Castro Membreño",18,"M","Merendón","Las Brisas"],
+ ["Cristian Gómez Castillo",18,"M","Potrerillos","Potrerillos"],["Andrés Antonio Bonilla Turcios",18,"M","Merendón","Las Brisas"],["Dylan Zavala Soto",18,"M","Choloma","López Arellano"],
+ ["Marco David Rodríguez Murillo",18,"M","Villanueva","Dos Caminos"],["Jonathan Hernández Escobar",18,"M","La Lima","Cobb"],["Nefi Midence Mejía",18,"M","Villanueva","Dos Caminos"],
+ ["Carlos Guzmán Portillo",18,"M","Palermo","Río Blanco"]],
+ 33:[
+ ["Elena Rebeca Bográn Castro",18,"F","Palermo","Los Álamos"],["Fernanda Abigail Rivera Cárcamo",18,"F","La Lima","Cobb"],["Camila Hernández Membreño",18,"F","Villanueva","Villa Florencia"],
+ ["Wendy Gabriela Vásquez Zúniga",18,"F","La Lima","Planeta"],["Mariana Cálix Ordóñez",18,"F","Villanueva","Villa Florencia"],["Wendy Abigail Suazo Castro",18,"F","Choloma","López Arellano"],
+ ["Mosíah Isaac Rápalo Suazo",18,"M","La Lima","Planeta"],["Óscar Ortiz Rápalo",18,"M","Choloma","Las Colinas"],["David Pineda Membreño",18,"M","Potrerillos","Potrerillos"],
+ ["Gabriel Isaí Fuentes Varela",18,"M","Villanueva","Dos Caminos"],["Samuel Amaya Erazo",18,"M","La Lima","Cobb"],["Moroni Joel Turcios Banegas",18,"M","Palermo","Palmeras"],
+ ["Gedeón Bográn Bustillo",18,"M","Villanueva","Villa Florencia"],["Gedeón Antonio Alvarado Ruiz",18,"M","Palermo","Río Blanco"]],
+ 34:[
+ ["Noemí Yamileth Romero Fuentes",18,"F","Potrerillos","Potrerillos"],["Belén Castro Velásquez",18,"F","La Lima","Planeta"],["Kimberly Elizabeth Soto Martínez",18,"F","Potrerillos","Pimienta"],
+ ["Ariana Paola Turcios Romero",18,"F","Merendón","Cerro Verde"],["Rut Lucía Cálix Sánchez",18,"F","La Lima","Cobb"],["Tatiana Núñez Zelaya",18,"F","Merendón","Las Brisas"],
+ ["Estefany Paola Mejía Ramos",18,"F","La Lima","Planeta"],["Dylan Guzmán Castillo",18,"M","Villanueva","Dos Caminos"],["Andrés Benjamín Cerrato Zavala",18,"M","La Lima","Planeta"],
+ ["Allan Antonio Membreño Suazo",18,"M","Palermo","Palmeras"],["Mosíah Benjamín Bográn Díaz",18,"M","La Lima","Planeta"],["Diego Abiel Oseguera Bográn",18,"M","Choloma","López Arellano"],
+ ["Gabriel Velásquez Mendoza",18,"M","Merendón","El Merendón"],["Jared Bográn Fiallos",18,"M","Villanueva","Villa Florencia"]],
+ 35:[
+ ["Celeste Ortiz Membreño",18,"F","La Lima","Planeta"],["Sofía Rebeca Vallecillo Cálix",18,"F","Choloma","López Arellano"],["Raquel Fernanda Cruz Torres",18,"F","Palermo","Los Álamos"],
+ ["Camila Bustillo Funes",18,"F","Potrerillos","Potrerillos"],["Tatiana Membreño Varela",18,"F","La Lima","Cobb"],["Allison Lucía Bustillo Zelaya",18,"F","Merendón","Cerro Verde"],
+ ["Ana Lucía Chávez Portillo",18,"F","Potrerillos","Potrerillos"],["Mauricio Suazo Bonilla",18,"M","Choloma","López Arellano"],["Josué Eduardo Alvarado López",18,"M","Merendón","Las Brisas"],
+ ["Alma Romero Mendoza",18,"M","Choloma","López Arellano"],["Allan Armando Galeas Murillo",18,"M","La Lima","Cobb"],["Cristian Alvarado Cálix",18,"M","Palermo","Palmeras"],
+ ["Jafet Mendoza Torres",18,"M","Potrerillos","Potrerillos"],["Marco Velásquez Mejía",18,"M","Potrerillos","Potrerillos"]],
  36:[
- ["Andrea Michelle Bonilla Rosales",16,"F","Palermo","Palmeras"],["Kevin Josué Ramírez Matute",17,"M","Palermo","Los Álamos"],["Nefi Alejandro Cálix Mejía",15,"M","Merendón","Las Brisas"],
- ["Paola Gisselle Zúniga Barahona",15,"F","Palermo","Río Blanco"],["Bryan Enrique Ordóñez Fiallos",16,"M","Villanueva","Dos Caminos"],["Jared Isaí Galeas Ponce",14,"M","La Lima","Cobb"],
- ["Keila Rebeca Amaya Discua",17,"F","Merendón","Cerro Verde"],["Óscar Mauricio Lanza Torres",18,"M","Choloma","López Arellano"],["Samuel Elí Portillo Erazo",16,"M","Palermo","Palmeras"],
- ["Nicole Abigail Sabillón Rápalo",14,"F","Potrerillos","Pimienta"],["Diego Armando Euceda Vallecillo",15,"M","Villanueva","Villa Florencia"],["Helamán David Maradiaga Cruz",17,"M","La Lima","Planeta"],
- ["Fernanda Alejandra Bográn Midence",16,"F","Merendón","El Merendón"],["Jonathan Saúl Aguilar Sierra",18,"M","Choloma","Las Colinas"],["Esteban Joel Padilla Cárcamo",14,"M","Palermo","Los Álamos"]]};
+ ["Daniela Nicole Funes Alvarado",18,"F","Villanueva","Dos Caminos"],["Belén Valentina Ramírez Castillo",18,"F","Merendón","Las Brisas"],["Yaritza Nicole Galeas Ortiz",18,"F","Merendón","El Merendón"],
+ ["Gisselle Elizabeth Ortiz Euceda",18,"F","Villanueva","Villa Florencia"],["Lucía Abigail López Euceda",18,"F","La Lima","Cobb"],["Paola Meza Torres",18,"F","Potrerillos","Potrerillos"],
+ ["Ángel David Zavala Lara",18,"M","Villanueva","Villa Florencia"],["Carlos Mejía Varela",18,"M","Merendón","Las Brisas"],["Luis Membreño Castillo",18,"M","La Lima","Planeta"],
+ ["Santiago Mauricio Euceda Andino",18,"M","La Lima","Planeta"],["Eduardo Mendoza Ruiz",18,"M","La Lima","Cobb"],["Mosíah Banegas Sabillón",18,"M","Palermo","Palmeras"]]};
 /* Primero las señoritas y luego los jóvenes; cada grupo por nombre. */
 const eqJov = n => (JOVENES[n]||[]).map(([nom,edad,s,e,b],i)=>({n:nom, edad, s, e:e||"", b:b||"", c:n, id:"j"+n+"n"+(i+1), get t(){ return (ACC.rol && ACC.tels && ACC.tels[this.id]) || ""; }}))
   .sort((a,b)=> a.s===b.s ? a.n.localeCompare(b.n,"es") : a.s==="F" ? -1 : 1);
@@ -2958,7 +3162,15 @@ requestAnimationFrame(mostrarConsejeros);
   const m=document.createElement("nav"); m.className="menu"; m.id="menu"; m.setAttribute("aria-label","Menú");
   m.innerHTML=`<div class="menu-top"><b>Menú</b><button class="x" id="menuX" type="button" aria-label="Cerrar menú">×</button></div><div class="menu-items" id="menuItems"></div><div class="menu-pie" id="menuPie"></div>`;
   document.body.append(fondo,m);
-  ["#bAcc","#bRegion","#bRec","#bAlert"].forEach(s=>{ const e=$(s); if(e){ e.classList.add("mitem"); $("#menuItems").appendChild(e); } });
+  /* Cambiar entre la versión de consejero y la de consejero auxiliar (solo SPS Oeste). Si la sesión es de un grupo de CA
+     o de una compañía, deja elegido ese grupo o esa compañía en la otra versión. */
+  if(SES.id==="oeste" && !PANTALLA_SESION){ const a=document.createElement("a"); a.id="bVista";
+    a.href = APP_CA ? "general.html?sesion=oeste" : "ConsejeroAuxiliar.html";
+    a.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>${APP_CA ? "Cambiar a vista de consejero" : "Cambiar a vista de consejero auxiliar"}`;
+    a.addEventListener("click",()=>{ try{ if(ACC.rol==="cia"){ if(!APP_CA && esCA(ACC.cia)) localStorage.setItem("fsy-ca-grupo"+SES.suf,String(ACC.cia-70));
+      if(APP_CA && !esCA(ACC.cia)) localStorage.setItem("fsy-general-company"+SES.suf,String(ACC.cia)); } }catch(e){} });
+    document.body.appendChild(a); }
+  ["#bAcc","#bVista","#bRegion","#bRec","#bAlert"].forEach(s=>{ const e=$(s); if(e){ e.classList.add("mitem"); $("#menuItems").appendChild(e); } });
   const v=$("#ver"); if(v) $("#menuPie").appendChild(v);
   const abierto = () => m.classList.contains("abierto");
   const ver = on => { m.classList.toggle("abierto",on); fondo.classList.toggle("on",on); $("#bMenu").setAttribute("aria-expanded",on); };
