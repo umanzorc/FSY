@@ -69,7 +69,7 @@ header p{margin:6px 0 18px;color:#c9d6ec;max-width:62ch}
 .days button b{display:block;font-family:Archivo;font-size:18px}
 .days button small{font-size:13px}
 .days button[aria-selected=true]{background:var(--bg);color:var(--ink)}
-main{max-width:1000px;margin:0 auto;padding:22px max(4vw,14px) 80px} /* abajo: lo justo para que el botón flotante no tape el último texto */
+main{max-width:1000px;margin:0 auto;padding:22px max(4vw,14px) 20px} /* abajo: lo justo para que el botón flotante no tape el último texto */
 .top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;justify-content:space-between;margin-bottom:14px}
 .top h2{font-size:clamp(24px,3.4vw,32px)}
 .theme{color:var(--mute);margin:4px 0 0}
@@ -111,7 +111,11 @@ body:has(.fiesta) #bAhora{bottom:170px}
 .tools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:28px}
 .btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 14px;min-height:44px;font-weight:600}
 .btn.pri{background:var(--deep);color:#fff;border-color:var(--deep)}
-.status{font-size:13px;color:var(--mute);margin-top:10px;text-align:center}
+.status{font-size:13px;color:var(--mute);margin-top:10px;text-align:center;min-height:20px;padding:0 60px}
+/* Al final, la región elegida; el botón flotante (abajo a la derecha) queda a su lado sin tapar nada. */
+.pie{margin:4px 0 0;padding:0 60px;text-align:center;font-size:13px;color:var(--mute)}
+.pie b{color:var(--ink);font-weight:700}
+body:has(.fiesta) main{padding-bottom:180px}
 .shade{position:fixed;inset:0;background:rgba(8,14,26,.55);display:none;align-items:flex-start;justify-content:center;padding:max(16px,3vh,env(safe-area-inset-top)) 12px max(16px,3vh,env(safe-area-inset-bottom));overflow:hidden;z-index:9}
 .shade.on{display:flex}
 .modal{background:var(--card);color:var(--ink);border-radius:16px;max-width:760px;width:100%;max-height:100%;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:pop .18s ease-out}
@@ -349,6 +353,8 @@ body:has(.menu.abierto){overflow:hidden}
 .jov .wa{flex:none}
 /* Notas generales y Listado de participantes, uno a la par del otro (en teléfono angosto, en dos renglones). */
 .tools:has(#bPart:not([hidden])) #bGen,.tools #bPart{flex:1 1 0;max-width:260px;min-width:0;white-space:normal;line-height:1.2;padding-inline:10px}
+/* Versión personal: “Ver mi plan completo” y “Exportar” en su propia fila, así Notas generales y Listado de participantes caben juntos. */
+.tools:has(#bPart:not([hidden])) :is(#bSum,#bData):not([hidden]){flex:1 1 100%;max-width:528px}
 .plist li{display:block;padding:10px 12px}
 .plist .pjn,.plist .wa{position:relative;z-index:1}
 .av.jico{--av:36px;display:grid;place-items:center;background:light-dark(#fff,rgba(255,255,255,.08));box-shadow:none}
@@ -450,7 +456,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 <body>
 <div id="regiones" hidden><div class="reg-in"><p class="reg-t">Mi semana FSY</p><p class="reg-s">Elige tu sesión</p>
 <a class="reg-b" href="?sesion=este" data-ses="este">SPS-ESTE</a><a class="reg-b" href="?sesion=centro" data-ses="centro">SPS-CENTRO</a><a class="reg-b" href="?sesion=oeste" data-ses="oeste">SPS-OESTE</a></div></div>
-<header><small class="ver" id="ver">v1.062</small><div class="tope"><h1 id="h1">Elige tu compañía</h1></div><p class="cons" id="cons" hidden></p><button class="binfo bacc" id="bAcc" hidden></button><a class="reg-cambiar" id="bRegion" href="general.html">Cambiar región</a></header>
+<header><small class="ver" id="ver">v1.063</small><div class="tope"><h1 id="h1">Elige tu compañía</h1></div><p class="cons" id="cons" hidden></p><button class="binfo bacc" id="bAcc" hidden></button><a class="reg-cambiar" id="bRegion" href="general.html">Cambiar región</a></header>
 <div class="bar">
   <div class="fila"><label class="comp"><span class="comp-t">Compañía</span> <select id="comp" aria-label="Tu compañía"><option value="">Elige</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option><option value="99">99 prueba</option></select></label>
   <div class="mode" role="group" aria-label="Vista"><button id="mC" aria-pressed="true">Consejero</button><button id="mP" aria-pressed="false">Participante</button></div><button class="bmenu" id="bMenu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
@@ -480,6 +486,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
     <button class="btn" id="bSync" hidden>Sincronizar</button>
   </div>
   <p class="status" id="status">Cargando tus datos…</p>
+<p class="pie" id="pie"></p>
 </main>
 <button id="bAhora" type="button" title="Ir a la actividad de ahora" aria-label="Ir a la actividad de ahora"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button>
 <div class="shade" id="shade" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mT" id="modal"></div></div>
@@ -1615,6 +1622,7 @@ if(SES.id==="oeste"){
 
 /* ---------- Estado y base de datos ---------- */
 { const v=document.getElementById("ver"); if(v) v.textContent+=" · "+SES.nombre; }
+{ const p=document.getElementById("pie"); if(p){ const b=document.createElement("b"); b.textContent=SES.nombre; p.append("Región: ",b); } }
 
 const KEY = "fsy-general-v1-c"+COMP + SES.suf;
 let S = {choices:{},custom:{},notes:{},done:{},general:"",fields:{}};
