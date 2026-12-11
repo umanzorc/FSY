@@ -3,7 +3,7 @@
   "short_name": "FSY CA",
   "lang": "es",
   "id": "ca",
-  "start_url": "ca.html",
+  "start_url": "ConsejeroAuxiliar.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#1d3a6b",

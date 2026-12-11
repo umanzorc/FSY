@@ -140,28 +140,28 @@ if (resto) { console.error("Quedó texto personal: " + [...new Set(resto)].join(
 fs.writeFileSync(path.join(root, "general.html"), h);
 console.log("general.html generado (" + Math.round(h.length / 1024) + " KB).");
 
-/* 4b. Versión de los consejeros auxiliares (ca.html): la general, pero se elige el grupo de CA (1, 2 y 3 · 4, 5 y 6 · … · ambulantes)
+/* 4b. Versión de los consejeros auxiliares (ConsejeroAuxiliar.html): la general, pero se elige el grupo de CA (1, 2 y 3 · 4, 5 y 6 · … · ambulantes)
    en vez de la compañía; siempre SPS Oeste; vista CA y Participante. Sus notas y su contraseña usan el número 70+g (c71 … c83). */
 {
-  let c = h; const RC = (a, b) => { if (c.split(a).length !== 2) throw new Error("ca.html: no se encontró: " + a.slice(0, 80)); c = c.replace(a, () => b); };
+  let c = h; const RC = (a, b) => { if (c.split(a).length !== 2) throw new Error("ConsejeroAuxiliar.html: no se encontró: " + a.slice(0, 80)); c = c.replace(a, () => b); };
   RC("const APP_CA = false;", "const APP_CA = true;");
   RC(`const COMP = (()=>{ try{ const n=+localStorage.getItem("fsy-general-company"+SES.suf); return (n>=1&&n<=SES.cias)||n===99? n : 0; /* 99 = compañía de pruebas */ }catch(e){ return 0; } })();`,
     `const GRUPO = (()=>{ try{ const g=+localStorage.getItem("fsy-ca-grupo"+SES.suf); return g>=1&&g<=13? g : 0; }catch(e){ return 0; } })();
 const COMP = GRUPO ? 70+GRUPO : 0; /* notas y contraseña del grupo de CA: c71 … c83 */`);
   const sel = c.match(/<span class="comp-t">Compañía<\/span> <select id="comp" aria-label="Tu compañía">[\s\S]*?<\/select>/g);
-  if (!sel || sel.length !== 1) throw new Error("ca.html: selector");
+  if (!sel || sel.length !== 1) throw new Error("ConsejeroAuxiliar.html: selector");
   c = c.replace(sel[0], () => `<span class="comp-t">CA</span> <select id="comp" aria-label="Tus compañías"><option value="">Elige</option>`
     + Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}">${3 * i + 1}, ${3 * i + 2}, ${3 * i + 3}</option>`).join("") + `<option value="13">Ambulantes</option></select>`);
   RC(`$("#comp").value = COMP||"";`, `$("#comp").value = GRUPO||"";`);
   RC(`localStorage.setItem("fsy-general-company"+SES.suf,e.target.value)`, `localStorage.setItem("fsy-ca-grupo"+SES.suf,e.target.value)`);
   RC(`status("Elige tu compañía arriba para sincronizar con la hoja.")`, `status("Elige tus compañías arriba para sincronizar con la hoja.")`);
   RC(`$("#h1").textContent = COMP? "Compañía "+COMP : "Elige tu compañía";`, `$("#h1").textContent = GRUPO? "CA "+grupoTxt(GRUPO) : "Elige tus compañías";`);
-  RC(`const PANTALLA_SESION = !new URLSearchParams(location.search).get("sesion");`, "const PANTALLA_SESION = false; // ca.html: siempre SPS Oeste");
+  RC(`const PANTALLA_SESION = !new URLSearchParams(location.search).get("sesion");`, "const PANTALLA_SESION = false; // ConsejeroAuxiliar.html: siempre SPS Oeste");
   RC(`<a class="reg-cambiar" id="bRegion" href="general.html">Cambiar región</a>`, "");
   RC(`m.href="manifest-general.webmanifest"`, `m.href="manifest-ca.webmanifest"`);
   RC("<title>Mi semana FSY</title>", "<title>Mi semana FSY · CA</title>");
-  fs.writeFileSync(path.join(root, "ca.html"), c);
-  console.log("ca.html generado (" + Math.round(c.length / 1024) + " KB).");
+  fs.writeFileSync(path.join(root, "ConsejeroAuxiliar.html"), c);
+  console.log("ConsejeroAuxiliar.html generado (" + Math.round(c.length / 1024) + " KB).");
 }
 
 /* 5. Calendarios por compañía (cal/horario.json y cal/cNN.ics) a partir de la versión general. */

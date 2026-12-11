@@ -225,7 +225,7 @@ body:has(.menu.abierto){overflow:hidden}
 .cabecera .mode{display:flex;width:100%;max-width:none;margin:0;padding:4px;background:var(--sand);border-radius:12px}
 .cabecera .mode button{flex:1;min-height:42px;padding:6px 10px;border-radius:9px;color:var(--ink);font-size:16px;white-space:nowrap}
 .cabecera .mode button[aria-pressed=true]{background:var(--deep);color:#fff}
-/* ca.html: dos vistas (CA | Participante); el botón Consejero va oculto */
+/* ConsejeroAuxiliar.html: dos vistas (CA | Participante); el botón Consejero va oculto */
 .crow .uso{display:block;color:var(--mute)}
 .crow .uso.si{color:light-dark(#1f7a4d,#7fd8a8);font-weight:600}
 .csub{margin:16px 0 6px}
@@ -475,7 +475,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 <body>
 <div id="regiones" hidden><div class="reg-in"><p class="reg-t">Mi semana FSY</p><p class="reg-s">Elige tu sesión</p>
 <a class="reg-b" href="?sesion=este" data-ses="este">SPS-ESTE</a><a class="reg-b" href="?sesion=centro" data-ses="centro">SPS-CENTRO</a><a class="reg-b" href="?sesion=oeste" data-ses="oeste">SPS-OESTE</a></div></div>
-<header><small class="ver" id="ver">v1.069</small><div class="tope"><h1 id="h1">Elige tu compañía</h1></div><p class="cons" id="cons" hidden></p><button class="binfo bacc" id="bAcc" hidden></button><a class="reg-cambiar" id="bRegion" href="general.html">Cambiar región</a></header>
+<header><small class="ver" id="ver">v1.070</small><div class="tope"><h1 id="h1">Elige tu compañía</h1></div><p class="cons" id="cons" hidden></p><button class="binfo bacc" id="bAcc" hidden></button><a class="reg-cambiar" id="bRegion" href="general.html">Cambiar región</a></header>
 <div class="bar">
   <div class="fila"><label class="comp"><span class="comp-t">Compañía</span> <select id="comp" aria-label="Tu compañía"><option value="">Elige</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option><option value="99">99 prueba</option></select></label>
   <div class="mode" role="group" aria-label="Vista"><button id="mC" aria-pressed="true">Consejero</button><button id="mA" aria-pressed="false" hidden>CA</button><button id="mP" aria-pressed="false">Participante</button></div><button class="bmenu" id="bMenu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
@@ -1367,7 +1367,7 @@ const MHOR = {"l":{"d0":"pág. 29","d1":"págs. 41–42","d2":"págs. 83–84","
    SPS Este usa las claves de siempre (sin prefijo) y quedan como archivo; Centro y Oeste llevan prefijo.
    Cambia sola el domingo. ?sesion=este|centro|oeste abre otra sesión (para consultar o recuperar sus notas).
    horario: qué horario usa (cada una el suyo; Centro y Oeste se arman sobre el de Este). cias: cuántas compañías tiene. */
-/* ca.html (la genera tools/generar-general.js): versión de los consejeros auxiliares, solo SPS Oeste.
+/* ConsejeroAuxiliar.html (la genera tools/generar-general.js): versión de los consejeros auxiliares, solo SPS Oeste.
    En vez de una compañía se elige el grupo de CA: 1–12 = compañías 3g-2, 3g-1 y 3g; 13 = CA de los ambulantes.
    Sus notas y su contraseña usan el número 70+g (c71 … c83), de 2 cifras para que la hoja los acepte. */
 const APP_CA = false;
@@ -1378,7 +1378,7 @@ const SESIONES = [
 const SES = (()=>{ const q = APP_CA ? "oeste" : (new URLSearchParams(location.search).get("sesion")||"").toLowerCase();
   return SESIONES.find(x=>x.id===q) || [...SESIONES].reverse().find(x=>x.desde<=new Date()) || SESIONES[0]; })();
 SES.suf = SES.ns ? "-"+SES.id : "";
-/* Grupo de CA elegido en ca.html (GRUPO lo define la versión CA; en las demás no existe). */
+/* Grupo de CA elegido en ConsejeroAuxiliar.html (GRUPO lo define la versión CA; en las demás no existe). */
 const grupoCA = () => APP_CA && typeof GRUPO!=="undefined" ? GRUPO : 0;
 const ciasGrupo = g => g>=1 && g<=12 ? [3*g-2, 3*g-1, 3*g] : [];
 const grupoTxt = g => g>=1 && g<=12 ? (3*g-2)+", "+(3*g-1)+" y "+(3*g) : g===13 ? "ambulantes" : "";
@@ -1611,7 +1611,7 @@ if(SES.id==="oeste"){
   const poner = (key,act,pact) => { const d=DAYS.find(x=>x.key===key), p=PDAYS.find(x=>x.key==="p"+key.slice(1)||x.key===key);
     if(d) d.acts=ordenarDia(d.acts.concat(act)); if(p && pact && p.acts.length) p.acts=ordenarDia(p.acts.concat(pact)); };
   const mio = !APP_CA && TEMPLO_OESTE.find(x=>x[2].includes(cia));
-  /* ca.html: un viaje por cada compañía del grupo (cada CA atiende 3). */
+  /* ConsejeroAuxiliar.html: un viaje por cada compañía del grupo (cada CA atiende 3). */
   const delGrupo = ciasGrupo(g).map(n=>[n,TEMPLO_OESTE.find(x=>x[2].includes(n))]).filter(x=>x[1]);
   if(delGrupo.length){ for(const [n,[key,t,cs]] of delGrupo){ const otra=cs.find(x=>x!==n), r=regreso(t), title="Viaje al templo · compañía "+n+" (regreso estimado "+r+")";
     poner(key,{id:key+"-templo-c"+n,t,d:"60 min",title,kind:"support",
@@ -1664,7 +1664,7 @@ if(SES.id==="oeste"){
    {cias} se cambia por “ (13–15)”: las compañías del grupo de CA de la compañía elegida (o por nada si no hay).
    Lo que no está aquí sale de una regla: traslados (texto propio), lo que dirigen los consejeros (el CA supervisa) y lo general.
    guion: lo que puede decir (redactado a partir del manual: lleva la etiqueta IA). inc: líneas del consejero que también se muestran. */
-const CA_ON = APP_CA; // la vista CA solo está en ca.html
+const CA_ON = APP_CA; // la vista CA solo está en ConsejeroAuxiliar.html
 const CAG = {};
 const caPon = (ids,g) => ids.forEach(id=>{ CAG[id]=g; });
 const CA_ENTRA = "**Anuncia cómo entrar al devocional:** sándwich de consejeros (uno adelante y otro atrás), los jóvenes en parejas y con reverencia, sentados lo más cerca posible del escenario.";
@@ -1863,7 +1863,7 @@ const KEY = "fsy-general-v1-c"+COMP + SES.suf;
 let S = {choices:{},custom:{},notes:{},done:{},general:"",fields:{}};
 const MODEK = APP_CA ? "fsy-mode-ca" : "fsy-mode";
 let mode = (()=>{try{return localStorage.getItem(MODEK)||(APP_CA?'a':'c')}catch(e){return APP_CA?'a':'c'}})();
-if(mode==="a" && !CA_ON) mode="c"; // la vista CA solo está en ca.html
+if(mode==="a" && !CA_ON) mode="c"; // la vista CA solo está en ConsejeroAuxiliar.html
 if(mode==="c" && APP_CA) mode="a"; // y ahí no hay vista de consejero
 const diaGuardado = (()=>{ try{ const d=sessionStorage.getItem("fsy-dia"); sessionStorage.removeItem("fsy-dia"); return d; }catch(e){ return null; } })();
 let dbRef = null, cur = (diaGuardado && DAYS.some(d=>d.key===diaGuardado) ? diaGuardado : null) || hoyKey() || "d1", openId = null, timer = null;
@@ -2050,7 +2050,7 @@ async function accEntrar(pwd, msgEl){
     ACC={pwd:pwd.trim(),rol:j.rol,cia:j.cia,tels:j.tels||{},priv:!!j.priv}; accGuardar();
     if(j.rol==="super"){ try{ localStorage.setItem(ACCSK,pwd.trim()); }catch(e){} }
     accLimpiarNotas();
-    /* Al entrar con la contraseña de una compañía (o de un grupo de CA en ca.html), la app cambia sola a esa compañía o grupo. */
+    /* Al entrar con la contraseña de una compañía (o de un grupo de CA en ConsejeroAuxiliar.html), la app cambia sola a esa compañía o grupo. */
     if(NOTAS_LOGIN && j.rol==="cia" && j.cia!==MI_CIA && esCA(j.cia)===APP_CA){ try{ localStorage.setItem(APP_CA? "fsy-ca-grupo"+SES.suf : "fsy-general-company"+SES.suf, String(APP_CA? j.cia-70 : j.cia)); sessionStorage.setItem("fsy-dia",cur); }catch(e){} }
     location.reload(); return true;
   }catch(e){ if(msgEl) msgEl.textContent="Sin conexión: inténtalo cuando tengas internet."; return false; }
@@ -2552,7 +2552,7 @@ function escUrl(ref){ const m=/^(.+?) (\d+):(\d+)(?:[–-](\d+))?$/.exec(String(
   return `https://www.churchofjesuschrist.org/study/scriptures/${lib}/${m[2]}?lang=spa&id=${id}#p${m[3]}`; }
 const escLink = ref => { const u=escUrl(ref); return u ? `<a class="esclink" href="${u}" target="_blank" rel="noopener">${esc(ref)}</a>` : esc(ref); };
 function mostrarConsejeros(){ const n=MI_CIA, c=CONSEJEROS[n], el=$("#cons"); if(!el) return;
-  if(APP_CA){ const g=grupoCA(); if(!g || !EQ){ el.hidden=true; return; } // ca.html: los dos CA del grupo y sus compañías
+  if(APP_CA){ const g=grupoCA(); if(!g || !EQ){ el.hidden=true; return; } // ConsejeroAuxiliar.html: los dos CA del grupo y sus compañías
     el.innerHTML = `<span class="pareja pca">${eqCA(g).map(p=>`<span class="pl"><span class="et">CA</span><b>${esc(p.n)}</b></span>`).join("")}`
       + `<span class="pl"><span class="et">${g<=12?"Compañías":"Grupo"}</span><b>${g<=12? esc(grupoTxt(g)) : "Consejeros ambulantes"}</b></span></span>`
       + `<button class="binfo" id="bInfo" aria-label="Ver fotos y teléfonos de tu grupo">${ICO_INFO}Fotos y teléfonos</button>`;
@@ -2858,7 +2858,7 @@ document.addEventListener("click",e=>{ const v=$("#foto"); if(!v) return;
   const vr=e.target.closest("[data-veren]"); if(vr){ irTrasFoto=vr.dataset.veren; history.back(); return; }
   if(e.target===v || e.target.closest("#fotoX")) history.back(); });
 $("#cons").addEventListener("click",e=>{ if(e.target.closest("#bInfo")){ if(APP_CA) caFicha(grupoCA()); else eqFicha(MI_CIA); } });
-/* ca.html: fotos y teléfonos de los dos CA y de los consejeros de sus 3 compañías. */
+/* ConsejeroAuxiliar.html: fotos y teléfonos de los dos CA y de los consejeros de sus 3 compañías. */
 function caFicha(g){ if(!g) return; openId=null; identCargar();
   const fig = p => `<figure class="pc"><span class="pcf" style="background-image:url(${FOTO(p.id,1)})"><img src="${FOTO(p.id)}" alt="" decoding="async" width="480" height="565"></span>${eqNom(p)}<small>Estaca ${esc(p.e)}</small>${eqWa(p)}</figure>`;
   $("#modal").innerHTML = `<div class="mh"><h3 id="mT">${g<=12? "Compañías "+esc(grupoTxt(g)) : "CA de los ambulantes"}</h3><p>${esc(SES.nombre)} · los CA y ${g<=12?"los consejeros de sus compañías":"sus consejeros"}</p><button class="x" id="close" aria-label="Cerrar">×</button></div>
@@ -2986,7 +2986,7 @@ requestAnimationFrame(()=>{ accPintar(); accRevisar(); });
 function volverPintar(){ const v=$("#bVolver"); if(v) v.remove(); document.body.classList.remove("con-volver");
   if(!LOGIN || PANTALLA_SESION || ACC.rol!=="cia") return;
   const ca = esCA(ACC.cia); if(ca===APP_CA) return;
-  const a=document.createElement("a"); a.id="bVolver"; a.className="bvolver"; a.href = ca? "ca.html" : "general.html?sesion=oeste";
+  const a=document.createElement("a"); a.id="bVolver"; a.className="bvolver"; a.href = ca? "ConsejeroAuxiliar.html" : "general.html?sesion=oeste";
   a.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>${ca? "Volver a vista CA" : "Volver a vista de consejero"}</span>`;
   a.addEventListener("click",()=>{ try{ if(ca) localStorage.setItem("fsy-ca-grupo"+SES.suf, String(ACC.cia-70)); else localStorage.setItem("fsy-general-company"+SES.suf, String(ACC.cia)); }catch(e){} });
   document.body.appendChild(a); document.body.classList.add("con-volver"); }
