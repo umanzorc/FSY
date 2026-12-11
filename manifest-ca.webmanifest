@@ -1,0 +1,14 @@
+{
+  "name": "Semana FSY · consejero auxiliar",
+  "short_name": "FSY CA",
+  "lang": "es",
+  "id": "ca",
+  "start_url": "ca.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1d3a6b",
+  "theme_color": "#1d3a6b",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

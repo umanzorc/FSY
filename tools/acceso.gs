@@ -7,6 +7,11 @@
  *   pwd/super            superusuario (Carlos): ve todo, cambia de vista, ve y reinicia contraseñas
  *   pwd/oeste/lectura    lectura general (ambulantes, líderes y CA): ve notas y teléfonos
  *   pwd/oeste/c<N>       compañía N (1–36; 99 = pruebas): además escribe las notas de SU compañía
+ *   pwd/oeste/c<70+G>    pareja de CA del grupo G (c71 = compañías 1–3 … c82 = 34–36, c83 = CA de ambulantes):
+ *                        para ca.html; escribe las notas de SU grupo (filas c<70+G>/oeste/…) y ve las de las compañías.
+ *                        (Números de 2 cifras para que sincronizacion.gs los acepte sin cambios.)
+ *   uso/oeste/<clave>    uso de cada contraseña (super, lectura, c<N>): {"l": inicios de sesión, "d": {teléfono: [primera, última]}}
+ *                        (ms). Los teléfonos son el id al azar que guarda la app (fsy-disp): sirve para contar personas, aproximado.
  *   tel/oeste/<id>       teléfono (8 dígitos) de cada persona del directorio (ids como en img/oeste/)
  *   priv/oeste/c<N>      "1" si la compañía N oculta sus notas (solo ella y el superusuario las ven)
  *   ident/oeste/c<N>/nombre|verso|versos   nombre, verso cantado y versos cantados de la compañía N:
@@ -116,16 +121,39 @@ function accIdent_(m) {
   }
   return o;
 }
+/* Uso de las contraseñas: cuántas veces se inició sesión y desde cuántos teléfonos (personas, aproximado).
+   acc-login suma un inicio; acc-check (al abrir la app) solo actualiza la última vez, como mucho cada 30 min por teléfono. */
+const accClaveRol_ = r => r.rol === "cia" ? "c" + r.cia : r.rol;
+function accUso_(r, m, dev, login) {
+  const k = "uso/" + ACC_SES + "/" + accClaveRol_(r), d = String(dev || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 32) || "sin-id", ahora = Date.now();
+  let u; try { u = JSON.parse(m[k] || "{}"); } catch (e) { u = {}; }
+  u.l = u.l || 0; u.d = u.d || {};
+  const t = u.d[d];
+  if (!login && t && ahora - t[1] < 30 * 60 * 1000) return; // nada nuevo que guardar
+  if (login) u.l++;
+  u.d[d] = [t ? t[0] : ahora, ahora];
+  accGuardar_({ [k]: JSON.stringify(u) });
+}
+function accUsos_(m) {
+  const P = "uso/" + ACC_SES + "/", o = {};
+  for (const k in m) {
+    if (k.indexOf(P) !== 0) continue;
+    let u; try { u = JSON.parse(m[k]); } catch (e) { continue; }
+    const ds = Object.keys(u.d || {}); let ult = 0; ds.forEach(d => { ult = Math.max(ult, u.d[d][1] || 0); });
+    o[k.slice(P.length)] = { l: u.l || 0, p: ds.length, u: ult };
+  }
+  return o;
+}
 function accRespuesta_(r, m) {
   return { ok: true, rol: r.rol, cia: r.cia || 0, tels: accTels_(m), priv: r.rol === "cia" ? m["priv/" + ACC_SES + "/c" + r.cia] === "1" : false };
 }
 
 /* POST {accion:"acc-login", pwd, dev, hue}             → {ok, rol, cia, tels, priv} | {error:"pwd"} | {error:"espera", freno:"tel"|"general"}
-   POST {accion:"acc-check", pwd}                         → {ok, rol, cia, tels, priv} | {error:"sesion"}
+   POST {accion:"acc-check", pwd, dev?}                   → {ok, rol, cia, tels, priv} | {error:"sesion"} (con dev, anota la última vez de ese teléfono)
    POST {accion:"acc-priv", pwd, cia, priv:true|false}    → la compañía (o el superusuario) oculta o muestra sus notas
    POST {accion:"acc-ident-lista"}                        → {ok, ident:{"13":{nombre, verso, versos}}} (sin contraseña)
    POST {accion:"acc-ident", pwd, cia, campo, valor}      → la compañía (o el superusuario) cambia su nombre, verso o versos
-   POST {accion:"acc-lista", pwd:super}                   → {claves:{lectura, c1…c36, c99}}
+   POST {accion:"acc-lista", pwd:super}                   → {claves:{lectura, c1…c36, c71…c83, c99}, privs, uso:{clave:{l, p, u}}}
    POST {accion:"acc-reset", pwd:super, rol:"lectura"|"c<N>"} → {ok, pwd} (contraseña nueva; la vieja deja de servir)
    POST {accion:"acc-tels", pwd:super, tels:{id:"99998888"}} → actualiza teléfonos
    POST {accion:"acc-set", pwd:super, claves:{super?, lectura?, c<N>?}} → fija contraseñas de 6 dígitos (todas distintas)
@@ -149,11 +177,12 @@ function accPost_(b) {
       const r0 = accRol_(b.pwd, m);
       if (!r0) { accFallo_(b); return json_({ error: "pwd" }); }
       accAcierto_(b);
+      try { accUso_(r0, m, b.dev, true); } catch (e) {}
       return json_(accRespuesta_(r0, m));
     }
     if (b.accion === "acc-ident-lista") return json_({ ok: true, ident: accIdent_(m) });
     const r = accRol_(b.pwd, m);
-    if (b.accion === "acc-check") return json_(r ? accRespuesta_(r, m) : { error: "sesion" });
+    if (b.accion === "acc-check") { if (r && b.dev) { try { accUso_(r, m, b.dev, false); } catch (e) {} } return json_(r ? accRespuesta_(r, m) : { error: "sesion" }); }
     if (!r) return json_({ error: "sesion" });
     if (b.accion === "acc-priv") {
       const c = Number(b.cia);
@@ -176,11 +205,11 @@ function accPost_(b) {
     if (b.accion === "acc-lista") {
       const claves = {};
       for (const k in m) if (k.indexOf(P) === 0) claves[k.slice(P.length)] = m[k];
-      return json_({ ok: true, claves: claves, privs: Object.keys(m).filter(k => k.indexOf("priv/" + ACC_SES + "/") === 0 && m[k] === "1").map(k => k.split("/").pop()) });
+      return json_({ ok: true, claves: claves, privs: Object.keys(m).filter(k => k.indexOf("priv/" + ACC_SES + "/") === 0 && m[k] === "1").map(k => k.split("/").pop()), uso: accUsos_(m) });
     }
     if (b.accion === "acc-reset") {
       const rol = String(b.rol || "");
-      if (!/^(lectura|c\d{1,2})$/.test(rol)) return json_({ error: "rol" });
+      if (!/^(lectura|c\d{1,3})$/.test(rol)) return json_({ error: "rol" });
       const nueva = accNueva_(m);
       accGuardar_({ [P + rol]: nueva });
       return json_({ ok: true, pwd: nueva });
@@ -189,7 +218,7 @@ function accPost_(b) {
       const c = b.claves || {}, f = {}, final = {};
       for (const k in m) if (k.indexOf("pwd/") === 0) final[k] = accNorm_(m[k]);
       for (const k in c) {
-        if (!/^(super|lectura|c\d{1,2})$/.test(k) || !ACC_PWD.test(String(c[k]))) return json_({ error: "formato", rol: k });
+        if (!/^(super|lectura|c\d{1,3})$/.test(k) || !ACC_PWD.test(String(c[k]))) return json_({ error: "formato", rol: k });
         const fila = k === "super" ? "pwd/super" : P + k; f[fila] = String(c[k]); final[fila] = String(c[k]);
       }
       const vals = Object.keys(final).map(k => final[k]);

@@ -25,7 +25,7 @@ const SEC = {
  L_sport:{r:[[4048,4058]]}, L_games:{r:[[4223,null],[4401,4552]]}, L_karaoke:[4606],
  L_bom:[4715], L_music:[4839], L_rev:[4867], L_testi:[4899],
  L_goals5:[4996], L_pfj:[5116], L_show:[5245], L_msg:{r:[[5264,5284]]}, L_home:{r:[[5285,5367]]},
- L_lights5:{r:[[3117,null],[5465,5507]]},
+ L_lights5:{r:[[3117,null],[5465,5507]]}, L_cam:{r:[[3051,3115]]},
  // Manual para el participante
  P_couns:{p:1,r:[[322,381]]}, P_comp:{p:1,r:[[382,428]]}, P_verse:{p:1,r:[[426,428]]}, P_goals:{p:1,r:[[447,509]]},
  P_rr1:{p:1,r:[[510,544]]}, P_devo2:{p:1,r:[[609,638]]}, P_study2:{p:1,r:[[639,773]]}, P_devom2:{p:1,r:[[774,783]]},
@@ -69,6 +69,8 @@ for(const d of [2,3,4,5]){
   if(d===2||d===4) MAP[`d${d}-dinner`]="L_meal";
 }
 MAP["d5-dinner"]="L_meal"; MAP["d5-lights"]="L_lights5";
+// Reunión de coordinadores y coordinadores auxiliares (solo aparece en la vista del CA)
+for(const d of [1,2,3,4]) MAP[`d${d}-cam`]="L_cam";
 delete MAP["d3-lunch"]; delete MAP["d5-medit"]; // no existen en el horario
 
 /* ---------- Limpieza ---------- */
@@ -166,6 +168,37 @@ for(const [k, v] of Object.entries(SEC)){
   sec[k] = {b: v.p ? "p" : "l", pg, t: all};
 }
 
+/* ---------- Parte del coordinador auxiliar (vista CA) ----------
+   De cada sección del manual de líderes: su título, duración y responsable, y el bloque
+   "Coordinador Auxiliar". Solo las secciones que tienen ese bloque. Claves A_… en MSEC; MMAPCA: actividad → A_… */
+const CAH = /^\s*Coordinador(es)? [Aa]uxiliar(es)?\s*$/;
+const SIN_CA = new Set(["L_sport"]); // en el PDF va a dos columnas mezcladas con otra actividad: no sale limpio
+const INDICE = /^- (Reflexiona y Repasa|Lectura de El Libro de Mormón|Estudio de El Libro de Mormón|Apagar las luces)$/; // índice del día que se cuela
+function caLines(src, [a, b]){
+  const intro = [], ca = []; let est = "intro";
+  for(let i = a; i <= (b || src.length); i++){
+    const s = src[i-1]; if(s === undefined) break;
+    if(b == null && i > a + 2 && /^[A-ZÁÉÍÓÚÑ¿¡]/.test(s) && !END.test(s.trim()) && src.slice(i, i + 4).some(x => /^\s*Duración:/.test(x))) break;
+    const sigue = /(\sy|,)$/.test((src[i-2] || "").trim()); // "Responsable: … y" sigue en la línea siguiente
+    if(CAH.test(s) && !sigue){ est = "ca"; continue; }
+    if((ROLE.test(s) || COUNS.test(s)) && !sigue){ est = "otro"; continue; }
+    if(est === "intro") intro.push(s); else if(est === "ca") ca.push(s);
+  }
+  return {intro, ca};
+}
+const MAPCA = {};
+for(const [k, v] of Object.entries(SEC)){
+  if(!k.startsWith("L_") || SIN_CA.has(k)) continue;
+  const rs = Array.isArray(v) ? v.map(a => [a, null]) : v.r, intro = [], ca = [];
+  for(const r of rs){ const x = caLines(L, r); intro.push(...x.intro); ca.push(...x.ca); }
+  const parte = clean(ca).out.filter(l => !INDICE.test(l));
+  if(!parte.length) continue;
+  // De la introducción solo el título y la línea de duración y responsable (el texto general ya está en la vista del consejero).
+  const cab = clean(intro).out.filter((l, i) => i < 3 && (l.startsWith("## ") || l.startsWith("**")));
+  sec["A_" + k.slice(2)] = {b: "l", pg: sec[k].pg, t: cab.concat(["## Coordinador auxiliar"], parte)};
+}
+for(const [id, k] of Object.entries(MAP)) if(sec["A_" + k.slice(2)]) MAPCA[id] = "A_" + k.slice(2);
+
 /* Página del horario de cada día, para las actividades sin sección propia.
    Solo donde el número de página impreso es claro en el PDF (en el del participante faltan los
    números de varias páginas de horario, por eso los días 1 y 2 no llevan página). */
@@ -173,7 +206,7 @@ const HOR = {l:{d0:"pág. 29",d1:"págs. 41–42",d2:"págs. 83–84",d3:"págs.
              p:{d3:"pág. 48",d4:"pág. 65",d5:"pág. 99"}};
 
 const js = "/* MANUAL:INICIO */\n/* Generado por tools/extraer-manuales.js: texto original de los manuales, sin imágenes ni íconos. */\n"
- + "const MSEC = " + JSON.stringify(sec) + ";\nconst MMAP = " + JSON.stringify(MAP) + ";\nconst MHOR = " + JSON.stringify(HOR) + ";\n/* MANUAL:FIN */";
+ + "const MSEC = " + JSON.stringify(sec) + ";\nconst MMAP = " + JSON.stringify(MAP) + ";\nconst MMAPCA = " + JSON.stringify(MAPCA) + ";\nconst MHOR = " + JSON.stringify(HOR) + ";\n/* MANUAL:FIN */";
 const html = path.join(__dirname, "..", "Mi semana FSY.html");
 const page = fs.readFileSync(html, "utf8");
 if(!/\/\* MANUAL:INICIO \*\/[\s\S]*?\/\* MANUAL:FIN \*\//.test(page)) throw new Error("Faltan los marcadores MANUAL en el HTML");
