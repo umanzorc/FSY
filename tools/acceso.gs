@@ -1,5 +1,5 @@
 /**
- * Mi semana FSY — acceso con contraseña de SPS Oeste (solo esa sesión).
+ * Mi semana FSY — acceso con contraseña de SPS Oeste (solo esa sesión)..
  * Va en el MISMO proyecto de Apps Script, como archivo aparte ("acceso").
  * Lo llaman doGet/doPost de sincronizacion.gs.
  *
