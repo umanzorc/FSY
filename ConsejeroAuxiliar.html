@@ -475,7 +475,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 <body>
 <div id="regiones" hidden><div class="reg-in"><p class="reg-t">Mi semana FSY</p><p class="reg-s">Elige tu sesión</p>
 <a class="reg-b" href="?sesion=este" data-ses="este">SPS-ESTE</a><a class="reg-b" href="?sesion=centro" data-ses="centro">SPS-CENTRO</a><a class="reg-b" href="?sesion=oeste" data-ses="oeste">SPS-OESTE</a></div></div>
-<header><small class="ver" id="ver">v1.073</small><div class="tope"><h1 id="h1">Elige tu compañía</h1></div><p class="cons" id="cons" hidden></p><button class="binfo bacc" id="bAcc" hidden></button></header>
+<header><small class="ver" id="ver">v1.075</small><div class="tope"><h1 id="h1">Elige tu compañía</h1></div><p class="cons" id="cons" hidden></p><button class="binfo bacc" id="bAcc" hidden></button></header>
 <div class="bar">
   <div class="fila"><label class="comp"><span class="comp-t">CA</span> <select id="comp" aria-label="Tus compañías"><option value="">Elige</option><option value="1">1, 2, 3</option><option value="2">4, 5, 6</option><option value="3">7, 8, 9</option><option value="4">10, 11, 12</option><option value="5">13, 14, 15</option><option value="6">16, 17, 18</option><option value="7">19, 20, 21</option><option value="8">22, 23, 24</option><option value="9">25, 26, 27</option><option value="10">28, 29, 30</option><option value="11">31, 32, 33</option><option value="12">34, 35, 36</option><option value="13">Ambulantes</option></select></label>
   <div class="mode" role="group" aria-label="Vista"><button id="mC" aria-pressed="true">Consejero</button><button id="mA" aria-pressed="false" hidden>CA</button><button id="mP" aria-pressed="false">Participante</button></div><button class="bmenu" id="bMenu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
@@ -658,12 +658,7 @@ const DAYS = [
    G("ib3","Igual / diferente",["Encuentren tres cosas iguales y tres diferentes entre ustedes."])]}},
  {id:"d0-name",t:"8:05 pm",d:"incluido",title:"Nombre, pasaje y verso de la compañía",kind:"lead",
   what:["Puede venir asignado; si no, elíjanlo con tu adjunto (solo si aplica: la mayoría de los pasajes ya están decididos).","El pasaje es uno de dominio de la doctrina de Seminario (el manual del participante deja el espacio para escribirlo).",
-  "El verso cantado se termina el Día 1 en la mañana: corto, fácil y con el nombre (ej. “¡Gozo! ¡Gozo! ¡Gozo en el trayecto!”)."],
-  opts:{label:"Ideas de nombre o agrega el tuyo (solo si aplica: la mayoría de los pasajes ya están decididos)",multi:false,items:[
-   G("nm1","Anda conmigo · Moisés 6:34",["Verso: “¡Anda, anda, anda conmigo! ¡Con Cristo siempre, anda conmigo!”"]),
-   G("nm2","Firmes en la Roca · Helamán 5:12",["Verso: “¡Roca, roca, firmes en la Roca!”"]),
-   G("nm3","Sin temor · D. y C. 6:36",["Verso: “¡Mirad, mirad, mirad hacia Él! ¡Sin temor!”"]),
-   G("nm4","Luz del mundo · Mateo 5:14–16",["Verso: “¡Luz, luz, luz del mundo, brillamos juntos!”"])]}},
+  "El verso cantado se termina el Día 1 en la mañana: corto, fácil y con el nombre (ej. “¡Gozo! ¡Gozo! ¡Gozo en el trayecto!”)."]},
  {...LIGHTS("d0-lights","9:00 pm","9:30 pm"),title:"Lectura del Libro de Mormón y apagar luces",what:["Hoy todavía **no hay jóvenes**: lee tú el Libro de Mormón y prepárate para dormir.","Mañana empiezas temprano: desayuno a las 6:00 am con tu consejero adjunto."]}]},
 
 {key:"d1",name:"Día 1",dow:"Lunes",theme:"Llegada, compañía y metas",acts:[
@@ -928,25 +923,6 @@ ib2:["## Qué hacer","- Cada uno busca 3 fotos en su teléfono que lo describan 
 ib3:["## Qué hacer","- Hablen hasta encontrar 3 cosas iguales y 3 diferentes (comida, música, familia, misión, trabajo).",
  "## Qué decir","> “Busquemos tres cosas en que somos iguales y tres en que somos diferentes. Así sabemos cómo complementarnos al enseñar.”",
  "## Después","> “Con esas diferencias, ¿quién dirige mejor los juegos y quién los análisis?”"],
-
-/* Día 0 · nombres de compañía (se presentan el Día 1, 2:35 pm) */
-nm1:["## Qué decir al presentarlo (Día 1, 2:35 pm)","> “Nuestra compañía se llama Anda conmigo. Abran sus escrituras en Moisés 6:34.”",
- "- Pide a un joven que lo lea en voz alta.","> “Aquí el Señor invita a Enoc a caminar con Él. Esta semana Él nos invita lo mismo: caminar con Él en cada actividad.”",
- "> “¿Qué significa para ustedes caminar con alguien?”",
- "## Verso cantado","> “¡Anda, anda, anda conmigo! ¡Con Cristo siempre, anda conmigo!”","- Cántalo tú una vez, luego todos tres veces, más fuerte cada vez.",
- "## Para recordarlo","- Úsalo al terminar cada actividad y antes de cada comida."],
-nm2:["## Qué decir al presentarlo","> “Nuestra compañía se llama Firmes en la Roca. Abran Helamán 5:12.”",
- "- Un joven lo lee.","> “Cuando vienen tormentas, lo que importa es dónde estamos parados. Esta semana vamos a construir sobre Jesucristo.”",
- "> “¿Cuáles son las tormentas que viven los jóvenes hoy?”",
- "## Verso cantado","> “¡Roca, roca, firmes en la Roca! ¡Nada nos mueve, firmes en la Roca!”","- Pueden pisar fuerte en cada “¡roca!”."],
-nm3:["## Qué decir al presentarlo","> “Nuestra compañía se llama Sin temor. Abran Doctrina y Convenios 6:36.”",
- "- Un joven lo lee.","> “El Señor nos pide mirarle a Él en todo pensamiento. Cuando lo hacemos, el miedo se va.”",
- "> “¿Qué les da miedo de estar en FSY o de volver a casa diferentes?”",
- "## Verso cantado","> “¡Mirad, mirad, mirad hacia Él! ¡No dudéis, no temáis, sin temor!”"],
-nm4:["## Qué decir al presentarlo","> “Nuestra compañía se llama Luz del mundo. Abran Mateo 5:14–16.”",
- "- Dos jóvenes leen, uno cada parte.","> “Jesús dice que somos luz. Una luz no se esconde: se pone donde todos la vean.”",
- "> “¿Cómo puede nuestra compañía ser luz para las demás esta semana?”",
- "## Verso cantado","> “¡Luz, luz, luz del mundo! ¡Brillamos juntos, luz del mundo!”","- Al decir “luz”, levantan las manos abiertas."],
 
 /* Día 1 · devocionales asignados */
 dv2:["## Qué decirle al joven (Día 1)","> “Te toca el devocional del martes a las 5:45 am. Dura 15 minutos y puedes hacerlo con un compañero.”",
@@ -2255,7 +2231,7 @@ function fmt(lines){
 }
 /* Etiqueta para lo que no viene del manual (lo redactó la IA). */
 const IA = `<span class="ia" title="Sugerencia generada por IA: no viene del manual">IA</span>`;
-const AI_OPTS = /-study$|-rr$|^d0-name$|^d4-rev$|^d5-goals$|^d4-bom$/;
+const AI_OPTS = /-study$|-rr$|^d4-rev$|^d5-goals$|^d4-bom$/;
 /* Qué opciones son obligatorias según el manual de líderes (el resto son opcionales). */
 const REQ = {
  "d0-plan":"Obligatorio: hagan una de estas actividades (o una parecida).",
@@ -2983,13 +2959,19 @@ if(EQ && MI_CIA && !APP_CA){ const bP=$("#bPart"); bP.hidden=false;
     panel("Participantes #"+MI_CIA, j.length ? `<p class="jley">${j.length} participantes</p><ul class="jov plist">${j.map(li).join("")}</ul>` : `<p class="jvac">Todavía no hay participantes asignados a esta compañía.</p>`);
     accBloquear(); }); }
 requestAnimationFrame(()=>{ accPintar(); accRevisar(); });
-/* Sesión de CA en la versión de consejeros (o de una compañía en la de los CA): botón abajo, debajo del reloj, para volver a la suya.
-   Al tocarlo deja elegido su grupo o su compañía. */
+/* Botón abajo, debajo del reloj, para llegar a lo propio de la sesión (al tocarlo deja elegido su grupo o su compañía):
+   - sesión de CA en la versión de consejeros (o de una compañía en la de los CA): "Volver a vista CA" / "Volver a vista de consejero";
+   - sesión de su misma versión pero con otra compañía/grupo elegido o ninguno: "Ir a mi compañía" / "Ir a mis compañías" (CA).
+   Lectura, superusuario y sin sesión no lo ven. En la personal (sin selector) solo sale el de volver a vista CA. */
 function volverPintar(){ const v=$("#bVolver"); if(v) v.remove(); document.body.classList.remove("con-volver");
   if(!LOGIN || PANTALLA_SESION || ACC.rol!=="cia") return;
-  const ca = esCA(ACC.cia); if(ca===APP_CA) return;
-  const a=document.createElement("a"); a.id="bVolver"; a.className="bvolver"; a.href = ca? "ConsejeroAuxiliar.html" : "general.html?sesion=oeste";
-  a.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>${ca? "Volver a vista CA" : "Volver a vista de consejero"}</span>`;
+  const ca = esCA(ACC.cia), otraVista = ca!==APP_CA;
+  if(!otraVista && (typeof COMP==="undefined" || COMP===ACC.cia)) return;
+  const a=document.createElement("a"); a.id="bVolver"; a.className="bvolver";
+  a.href = otraVista ? (ca? "ConsejeroAuxiliar.html" : "general.html?sesion=oeste") : location.href.split("#")[0];
+  const ico = otraVista ? '<path d="M15 6l-6 6 6 6"/>' : '<path d="M4 11l8-6.5 8 6.5"/><path d="M6 9.5V19h12V9.5"/>';
+  const txt = otraVista ? (ca? "Volver a vista CA" : "Volver a vista de consejero") : (ca? "Ir a mis compañías" : "Ir a mi compañía");
+  a.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ico}</svg><span>${txt}</span>`;
   a.addEventListener("click",()=>{ try{ if(ca) localStorage.setItem("fsy-ca-grupo"+SES.suf, String(ACC.cia-70)); else localStorage.setItem("fsy-general-company"+SES.suf, String(ACC.cia)); }catch(e){} });
   document.body.appendChild(a); document.body.classList.add("con-volver"); }
 volverPintar();
