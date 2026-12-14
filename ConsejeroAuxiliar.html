@@ -475,7 +475,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 <body>
 <div id="regiones" hidden><div class="reg-in"><p class="reg-t">Mi semana FSY</p><p class="reg-s">Elige tu sesión</p>
 <a class="reg-b" href="?sesion=este" data-ses="este">SPS-ESTE</a><a class="reg-b" href="?sesion=centro" data-ses="centro">SPS-CENTRO</a><a class="reg-b" href="?sesion=oeste" data-ses="oeste">SPS-OESTE</a></div></div>
-<header><small class="ver" id="ver">v1.075</small><div class="tope"><h1 id="h1">Elige tu compañía</h1></div><p class="cons" id="cons" hidden></p><button class="binfo bacc" id="bAcc" hidden></button></header>
+<header><small class="ver" id="ver">v1.076</small><div class="tope"><h1 id="h1">Elige tu compañía</h1></div><p class="cons" id="cons" hidden></p><button class="binfo bacc" id="bAcc" hidden></button></header>
 <div class="bar">
   <div class="fila"><label class="comp"><span class="comp-t">CA</span> <select id="comp" aria-label="Tus compañías"><option value="">Elige</option><option value="1">1, 2, 3</option><option value="2">4, 5, 6</option><option value="3">7, 8, 9</option><option value="4">10, 11, 12</option><option value="5">13, 14, 15</option><option value="6">16, 17, 18</option><option value="7">19, 20, 21</option><option value="8">22, 23, 24</option><option value="9">25, 26, 27</option><option value="10">28, 29, 30</option><option value="11">31, 32, 33</option><option value="12">34, 35, 36</option><option value="13">Ambulantes</option></select></label>
   <div class="mode" role="group" aria-label="Vista"><button id="mC" aria-pressed="true">Consejero</button><button id="mA" aria-pressed="false" hidden>CA</button><button id="mP" aria-pressed="false">Participante</button></div><button class="bmenu" id="bMenu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
@@ -2491,7 +2491,19 @@ const OESTE_V1 = (()=>{ const x=JSON.parse(JSON.stringify(OESTE_V0));
    "Hanny Sofia Palma|Comayagüela|v1m40","Hermana Garcia|Comayagua|v1m41","Aglae Bet-sus Godoy Butto|Choloma|v1m42",
    "Laura Elena Rivera|La Lima|v1m43","Carmen Elizabeth Yanez|El Progreso|v1m44");
   return x; })();
-const CATALOGOS_OESTE = [OESTE_V0, OESTE_V1];   // el más nuevo, al final
+/* Catálogo del 13 dic (“Listado.pdf”): cambios respecto al del 11 dic. Las claves nuevas empiezan con "v2".
+   En las páginas de las compañías 25–27 el PDF todavía dice “Genesis Calderon y Moroni Centeno”; manda la página de los CA (Genesis e Ian),
+   porque Moroni volvió a ser consejero de la 7. En la página de ambulantes, “Eunice Mejia” sale vacía: ahora es CA de los ambulantes. */
+const OESTE_V2 = (()=>{ const x=JSON.parse(JSON.stringify(OESTE_V1));
+  x.c[6][2]  = "Moroni Alberto Centeno Zepeda|Palermo|c7b";                       // vuelve a la 7 (Carlos David Ochoa pasa a ambulante)
+  x.ca[8]  = "Genesis Calderon|Merendón;Ian Patrick Steer Montoya|La Lima|v2a9b";  // CA 25–27: entra Ian (sale Moroni)
+  x.ca[12] = "Eunice Mejia|Palermo|m31;Delmys Arely Martinez|Merendón|m32";       // CA de ambulantes: entra Eunice (sale Deseret Rosales)
+  x.m[30] = "Elsa Henriquez|El Carmen|v2m31";                                     // en el lugar de Eunice
+  x.m[33] = "Silvia Rachell Matute|El Carmen|v2m34";                              // sale Daniela Alejandra Moran
+  x.m.push("Carlos David Ochoa|Comayagua|v1c7b","Fanny Rosmery Navarro|Merendón|v2m46","Isa Jirely Tejada|Satélite|v2m47",
+   "Alison Dayanara Lopez|La Lima|v2m48","Cristhofer Salomon Velásquez|Satélite|v2m49","Isis Contreras|Satélite|v2m50");
+  return x; })();
+const CATALOGOS_OESTE = [OESTE_V0, OESTE_V1, OESTE_V2];   // el más nuevo, al final
 const COMPA_VER = (()=>{ const q=new URLSearchParams(location.search).get("companerismoversion"), n=q===null||q===""? NaN : Number(q);
   return Number.isInteger(n) && n>=0 && n<CATALOGOS_OESTE.length ? n : CATALOGOS_OESTE.length-1; })();
 const OESTE = CATALOGOS_OESTE[COMPA_VER];
