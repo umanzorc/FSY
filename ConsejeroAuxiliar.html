@@ -116,6 +116,18 @@ body:has(.fiesta) #bAhora{bottom:calc(var(--fiesta-h,160px) + 30px)}
 /* Al final, la región elegida; el botón flotante (abajo a la derecha) queda a su lado sin tapar nada. */
 .pie{margin:4px 0 0;padding:0 60px;text-align:center;font-size:13px;color:var(--mute)}
 .pie b{color:var(--ink);font-weight:700}
+/* Reportar un problema: al final de la página (antes del estado y la región, así el botón flotante no tapa “Enviar”) */
+.reporte{max-width:560px;margin:28px auto 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.reporte h3{margin:0 0 8px;font:700 17px Archivo,sans-serif}
+.reporte textarea{min-height:88px;max-height:45vh;field-sizing:content}
+.repf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px}
+.repmsg{flex:1 1 180px;margin:0;font-size:14px;color:var(--mute)}
+.repmsg.ok{color:var(--ok);font-weight:600}
+.repquien{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.repacc{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.repacc svg{width:18px;height:18px;flex:none;color:var(--coral)}
+.repacc span{flex:1 1 200px;font-weight:600}
+.reporte[hidden],.reporte [hidden]{display:none}
 body:has(.fiesta) main{padding-bottom:calc(var(--fiesta-h,160px) + 30px)}
 /* Botón “Volver a vista CA / de consejero” (sesión de la otra versión): abajo a la derecha; el reloj sube encima de él. */
 .bvolver{position:fixed;right:16px;bottom:16px;z-index:7;display:flex;align-items:center;gap:6px;min-height:46px;padding:0 18px 0 14px;border-radius:23px;background:var(--coral);color:#fff;font:700 15px "Source Sans 3",sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)}
@@ -185,14 +197,17 @@ body:has(.menu.abierto){overflow:hidden}
 .bar{padding-top:calc(env(safe-area-inset-top,0px) + 12px);gap:0}
 .bar .fila{width:100%;max-width:100%;margin:0 0 12px;gap:10px;align-items:center}
 .tbar{margin:0;color:#fff;font:800 clamp(22px,6.4vw,28px)/1.15 Archivo,sans-serif;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar .tcomp{display:flex;align-items:center;gap:.28em;margin:0;min-width:0;color:#fff;font:800 clamp(22px,6.4vw,28px)/1.15 Archivo,sans-serif;white-space:nowrap}
-.bar .tcomp .comp-t{display:inline}
-.bar .tcomp select{appearance:none;-webkit-appearance:none;width:auto;min-width:0;min-height:0;margin:0;padding:2px 24px 2px 8px;border:0;border-radius:10px;
- background:rgba(255,255,255,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 5px center/15px no-repeat;
- color:#fff;font:inherit;cursor:pointer}
-.bar .tcomp select:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.bar .tcomp{display:flex;align-items:center;gap:.28em;margin:0;min-width:0;flex:0 1 auto;color:#fff;font:800 clamp(22px,6.4vw,28px)/1.15 Archivo,sans-serif;white-space:nowrap}
+.bar .tcomp .comp-t{display:inline;flex:none}
+.bar .tcomp .comp-t[hidden]{display:none}
+/* Selector “36 - Nombre de la compañía ▾”: se ve la etiqueta (.tsel-v, que se corta con “…” si no cabe) y encima va el
+   select real, transparente, que abre la lista del teléfono. */
+.bar .tcomp .tsel{position:relative;display:block;min-width:0;flex:0 1 auto}
+.bar .tcomp .tsel-v{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 26px 2px 8px;border-radius:10px;
+ background:rgba(255,255,255,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 6px center/15px no-repeat}
+.bar .tcomp select{appearance:none;-webkit-appearance:none;position:absolute;inset:0;width:100%;height:100%;min-width:0;min-height:0;margin:0;padding:0;border:0;opacity:0;font-size:16px;cursor:pointer}
+.bar .tcomp .tsel:focus-within .tsel-v{outline:3px solid var(--coral);outline-offset:2px}
 .bar .tcomp select option{color:#142033;background:#fff;font:600 16px "Source Sans 3",sans-serif}
-.tcomp-medir{position:absolute;visibility:hidden;white-space:pre;font:inherit;pointer-events:none}
 .bar .bmenu{width:44px;height:44px}
 /* Debajo de los días: tarjeta de consejeros y Consejero/Participante */
 .cabecera{display:grid;gap:12px;margin:2px 0 22px}
@@ -386,6 +401,20 @@ body:has(.menu.abierto){overflow:hidden}
 .foto .veren{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:none;color:#fff;cursor:pointer}
 .foto .veren svg{width:20px;height:20px}
 .foto .veren:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+/* Bandera del visor (reportar teléfono, nombre o foto equivocado): pequeña y discreta; al tocarla abre la caja debajo. */
+.foto .frepb{display:inline-grid;place-items:center;width:40px;height:44px;padding:0;border:0;background:none;color:#8fa1bd;cursor:pointer}
+.foto .frepb svg{width:17px;height:17px}
+.foto .frepb[aria-expanded=true]{color:var(--coral)}
+.foto .frepb:focus-visible{outline:3px solid var(--coral);outline-offset:2px;border-radius:50%}
+.foto .frep{text-align:left;background:#1a2434;border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:12px}
+.foto .frep[hidden]{display:none}
+.foto .frep label,.foto .frep p.frept{display:block;margin:0 0 8px;font-weight:700;font-size:15px;color:#fff}
+.foto .frep textarea{min-height:76px;max-height:30vh;field-sizing:content;background:#0e1520;border-color:rgba(255,255,255,.3);color:#fff}
+.foto .frep textarea::placeholder{color:#8fa1bd}
+.foto .frep .sbtn{min-height:44px;margin-top:10px}
+.foto .frep p{margin:8px 0 0;font-size:14px;color:#c9d6ec}
+.foto .frep p:empty{display:none}
+.foto .frep p.ok{color:#5fd3a2}
 .pr.foco,.tile.foco,.grp.foco,.jov li.foco,.dirf.foco{animation:foco 2.4s ease-out;border-radius:12px}
 @media (prefers-reduced-motion:reduce){.pr.foco,.tile.foco,.grp.foco,.jov li.foco,.dirf.foco{animation:none;outline:3px solid var(--coral)}}
 .pjc{display:flex;align-items:center;gap:10px}
@@ -475,7 +504,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 <body>
 <div id="regiones" hidden><div class="reg-in"><p class="reg-t">Mi semana FSY</p><p class="reg-s">Elige tu sesión</p>
 <a class="reg-b" href="?sesion=este" data-ses="este">SPS-ESTE</a><a class="reg-b" href="?sesion=centro" data-ses="centro">SPS-CENTRO</a><a class="reg-b" href="?sesion=oeste" data-ses="oeste">SPS-OESTE</a></div></div>
-<header><small class="ver" id="ver">v1.076</small><div class="tope"><h1 id="h1">Elige tu compañía</h1></div><p class="cons" id="cons" hidden></p><button class="binfo bacc" id="bAcc" hidden></button></header>
+<header><small class="ver" id="ver">v1.079</small><div class="tope"><h1 id="h1">Elige tu compañía</h1></div><p class="cons" id="cons" hidden></p><button class="binfo bacc" id="bAcc" hidden></button></header>
 <div class="bar">
   <div class="fila"><label class="comp"><span class="comp-t">CA</span> <select id="comp" aria-label="Tus compañías"><option value="">Elige</option><option value="1">1, 2, 3</option><option value="2">4, 5, 6</option><option value="3">7, 8, 9</option><option value="4">10, 11, 12</option><option value="5">13, 14, 15</option><option value="6">16, 17, 18</option><option value="7">19, 20, 21</option><option value="8">22, 23, 24</option><option value="9">25, 26, 27</option><option value="10">28, 29, 30</option><option value="11">31, 32, 33</option><option value="12">34, 35, 36</option><option value="13">Ambulantes</option></select></label>
   <div class="mode" role="group" aria-label="Vista"><button id="mC" aria-pressed="true">Consejero</button><button id="mA" aria-pressed="false" hidden>CA</button><button id="mP" aria-pressed="false">Participante</button></div><button class="bmenu" id="bMenu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
@@ -504,6 +533,15 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
     <button class="btn" id="bData" hidden>Exportar / importar datos</button>
     <button class="btn" id="bSync" hidden>Sincronizar</button>
   </div>
+  <section class="reporte" id="reporte" aria-labelledby="repT" hidden>
+    <h3 id="repT">Reportar un problema</h3>
+    <div class="repacc" id="repLock" hidden></div>
+    <div id="repForm" hidden>
+      <textarea id="repTxt" maxlength="1500" rows="3" placeholder="Un teléfono o nombre o foto equivocado, un bug, sugerencias, etc." aria-labelledby="repT"></textarea>
+      <p class="repquien" id="repQuien"></p>
+      <div class="repf"><button class="btn pri" id="repEnviar" type="button">Enviar</button><p class="repmsg" id="repMsg" role="status"></p></div>
+    </div>
+  </section>
   <p class="status" id="status">Cargando tus datos…</p>
 <p class="pie" id="pie"></p>
 </main>
@@ -1995,8 +2033,9 @@ const esCA = n => n>70 && n<=83; // contraseñas de CA: c71 … c83
 const accNombre = r => r.rol==="super" ? "Superusuario" : r.rol==="lectura" ? "Lectura general" : r.rol==="cia" ? (esCA(r.cia)? "CA de "+(r.cia===83? "los ambulantes" : "las compañías "+grupoTxt(r.cia-70)) : "Compañía "+r.cia+(r.cia===99?" (pruebas)":"")) : "Sin sesión";
 /* Para el freno de intentos del servidor: un identificador al azar guardado en este teléfono (dev) y una huella
    de rasgos que no cambian en incógnito (hue). No se usan para nada más. */
+function dispId(){ let dev=""; try{ dev=localStorage.getItem("fsy-disp")||""; if(!dev){ dev=Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,"0")).join(""); localStorage.setItem("fsy-disp",dev); } }catch(e){} return dev; }
 async function accHuellas(){
-  let dev=""; try{ dev=localStorage.getItem("fsy-disp")||""; if(!dev){ dev=Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,"0")).join(""); localStorage.setItem("fsy-disp",dev); } }catch(e){}
+  const dev=dispId();
   let hue="";
   try{ const n=navigator, s=screen; let modelo="";
     try{ if(n.userAgentData&&n.userAgentData.getHighEntropyValues){ const v=await n.userAgentData.getHighEntropyValues(["model","platformVersion"]); modelo=(v.model||"")+"|"+(v.platformVersion||""); } }catch(e){}
@@ -2014,7 +2053,7 @@ function accPerdida(){ ACC={}; accGuardar(); accLimpiarNotas(); render(); accPin
 function accLeer(j){ if(!NOTAS_LOGIN) return;
   if(ACC.rol==="cia" && ACC.cia===MI_CIA && "priv" in j){ ACC.priv=!!j.priv; accGuardar(); }
   const oc = j.leer===false; if(oc!==NOTAS_OCULTAS){ NOTAS_OCULTAS=oc; if(oc){ accLimpiarNotas(); render(); } } }
-function accPintar(){ const b=$("#bAcc"); if(!b) return; if(!LOGIN||PANTALLA_SESION){ b.hidden=true; return; }
+function accPintar(){ repPintar(); const b=$("#bAcc"); if(!b) return; if(!LOGIN||PANTALLA_SESION){ b.hidden=true; return; }
   const sup=accSuper();
   b.innerHTML = (ACC.rol? ICO_OK : ICO_CANDADO) + esc(ACC.rol? (ACC.rol!=="super"&&sup? "Viendo como: " : "Sesión: ")+accNombre(ACC) : sup? "Viendo como: sin sesión" : "Iniciar sesión");
   b.classList.toggle("on",!!ACC.rol); b.hidden=false; }
@@ -2133,6 +2172,63 @@ $("#modal").addEventListener("click",e=>{ if(!e.target.closest(".ro")) return;
   accToast(); }, true);
 document.addEventListener("click",e=>{ const b=e.target.closest("#accToast [data-acc]"); if(!b) return; $("#accToast").classList.remove("on"); accPanel(); });
 $("#bAcc").addEventListener("click",()=>accPanel());
+
+/* ---------- Reportar un problema (caja al final de la página y bandera del visor de fotos) ----------
+   Servidor: acc-reporte de tools/acceso.gs → pestaña "reportes" de la hoja. Solo con sesión (por eso solo en SPS Oeste, la única
+   con contraseñas): el servidor anota quién lo hizo (compañía N, CA del grupo, lectura general o superusuario) y rechaza
+   ("sesion") si la contraseña no sirve. Cada reporte se guarda primero en el teléfono (fsy-reportes-pend), con la contraseña
+   de quien lo escribió, y sale de ahí cuando el servidor lo recibe: sin internet, con el freno del servidor o si el script
+   publicado todavía no conoce acc-reporte, se vuelve a intentar al abrir la app, al reconectarse, al volver a ella y al mandar
+   otro. Si esa contraseña se reinició y en el teléfono ya hay otra sesión, sale con la nueva. Lleva un id (rid) para no duplicarse. */
+function repPintar(){ const s=$("#reporte"); if(!s) return; s.hidden=!LOGIN; if(!LOGIN) return;
+  const con=!!ACC.rol; $("#repForm").hidden=!con; $("#repLock").hidden=con;
+  $("#repQuien").textContent = con ? "Se envía a nombre de: "+accNombre(ACC)+"." : "";
+  if(!con) $("#repLock").innerHTML = `${ICO_CANDADO}<span>Inicia sesión para reportar un problema.</span><button class="btn pri" id="repIn" type="button">Iniciar sesión</button>`; }
+$("#reporte").addEventListener("click",e=>{ if(e.target.closest("#repIn")) accPanel(); });
+const REPK = "fsy-reportes-pend";
+const repPend = () => { try{ return JSON.parse(localStorage.getItem(REPK))||[]; }catch(e){ return []; } };
+const repGuardar = l => { try{ if(l.length) localStorage.setItem(REPK,JSON.stringify(l)); else localStorage.removeItem(REPK); }catch(e){} };
+function repItem(texto, persona, hue){
+  const dia = (DAYS.find(d=>d.key===cur)||{}).name || "", vista = mode==="p" ? "Participante" : mode==="a" ? "CA" : "Consejero";
+  const ver = ((/v\d+\.\d+/.exec(($("#ver")||{}).textContent||"")||[])[0]) || "";
+  return {accion:"acc-reporte", rid:Date.now().toString(36)+Math.random().toString(36).slice(2,8), texto:texto.slice(0,1500), persona:persona||"",
+    ses:SES.nombre, pag:[APP_CA? "ConsejeroAuxiliar" : PFX? "general" : "personal", dia, vista].filter(Boolean).join(" · "),
+    cia: APP_CA ? (grupoCA()? "CA "+grupoTxt(grupoCA()) : "sin grupo") : MI_CIA ? String(MI_CIA) : "sin elegir",
+    pwd:ACC.pwd||"", dev:dispId(), hue:hue||"", ver}; }
+/* Manda los pendientes en orden. "ok" = no queda ninguno; "red" = sin conexión; "espera" = freno del servidor;
+   "sesion" = la contraseña del reporte ya no sirve (y no hay otra sesión en el teléfono); "pend" = otro error. */
+let repEnviando = null;
+function repEnviarPend(){
+  if(!repEnviando) repEnviando = (async()=>{
+    for(;;){ const l=repPend(); if(!l.length) return "ok"; const x=l[0];
+      let j; try{ j=await accPost(x); }catch(e){ return "red"; }
+      if(j && j.error==="sesion"){
+        if(ACC.pwd && ACC.pwd!==x.pwd){ x.pwd=ACC.pwd; repGuardar(repPend().map(y=>y.rid===x.rid? x : y)); continue; } // sale con la sesión de ahora
+        accRevisado=0; accRevisar(); return "sesion"; } // si la sesión de este teléfono ya no sirve, la app la cierra
+      if(!j || !(j.ok || j.error==="formato")) return j && j.error==="espera" ? "espera" : "pend"; // "formato" = vacío: se descarta
+      repGuardar(repPend().filter(y=>y.rid!==x.rid)); }
+  })().finally(()=>{ repEnviando=null; });
+  return repEnviando; }
+async function repMandar(ta, msg, btn, persona){
+  const t=ta.value.trim(); msg.classList.remove("ok");
+  if(!ACC.rol){ msg.textContent="Inicia sesión para reportar un problema."; return; }
+  if(!t){ msg.textContent="Escribe primero el problema."; ta.focus(); return; }
+  btn.disabled=true; msg.textContent="Enviando…";
+  const {hue}=await accHuellas();
+  repGuardar(repPend().concat(repItem(t, persona, hue))); ta.value="";
+  if(repEnviando) await repEnviando; // si ya estaba mandando otros, espera y vuelve a pasar (así sale también este)
+  const r=await repEnviarPend(); btn.disabled=false;
+  msg.classList.toggle("ok", r==="ok");
+  msg.textContent = r==="ok" ? "¡Gracias! Recibimos tu reporte."
+    : r==="red" ? "Sin conexión: se guardó en este teléfono y se enviará al reconectarse."
+    : r==="espera" ? "Se guardó en este teléfono: se enviará en un rato."
+    : r==="sesion" ? "Tu sesión ya no sirve: vuelve a iniciar sesión y se enviará."
+    : "Se guardó en este teléfono y se enviará más tarde."; }
+$("#repEnviar").addEventListener("click",()=>repMandar($("#repTxt"), $("#repMsg"), $("#repEnviar"), ""));
+if(!PANTALLA_SESION){
+  const reintentar = () => { if(repPend().length) repEnviarPend(); };
+  setTimeout(reintentar, 4000); window.addEventListener("online", reintentar);
+  document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") reintentar(); }); }
 
 /* ---------- Render ---------- */
 function renderP(){
@@ -2595,7 +2691,7 @@ let identCargado = 0;
 async function identCargar(forzar){ if(!IDENT_ON || PANTALLA_SESION || (!forzar && Date.now()-identCargado<15000)) return; identCargado=Date.now();
   await identEnviar();
   try{ const j=await accPost({accion:"acc-ident-lista"}); if(!j.ok || !j.ident) return; IDENT=j.ident; identGuardarLocal(); identRepintar(); }catch(e){} }
-function identRepintar(){ const act=document.activeElement;
+function identRepintar(){ const act=document.activeElement; compPintar();
   if(!(act && act.closest && act.closest("#cons"))) mostrarConsejeros();
   document.querySelectorAll(".identbox[data-c]").forEach(b=>{ b.innerHTML=identDet(+b.dataset.c); }); }
 /* En el directorio, debajo de la escritura asignada. */
@@ -2606,7 +2702,7 @@ if(IDENT_ON){
   $("#cons").addEventListener("input",e=>{ const t=e.target.closest(".idf"); if(!t) return;
     const n=+t.dataset.cia, c=t.dataset.ident; let v=t.value;
     if(c==="nombre" && /[\r\n]/.test(v)){ v=v.replace(/[\r\n]+/g," "); t.value=v; }
-    IDPEND[n+"/"+c]=v; identGuardarLocal(); identAjustar(); identSt("Guardando…");
+    IDPEND[n+"/"+c]=v; identGuardarLocal(); identAjustar(); identSt("Guardando…"); if(c==="nombre") compPintar();
     clearTimeout(identT); identT=setTimeout(identEnviar,1000); });
   $("#cons").addEventListener("keydown",e=>{ const t=e.target.closest(".idf"); if(t && e.key==="Enter" && t.dataset.ident==="nombre"){ e.preventDefault(); t.blur(); } });
   $("#cons").addEventListener("focusout",e=>{ if(e.target.closest(".idf") && Object.keys(IDPEND).length){ clearTimeout(identT); identEnviar(); } });
@@ -2683,6 +2779,7 @@ const ICO_MUJER = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" c
 const ICO_HOMBRE = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6.2" r="3.6" fill="currentColor"/><path d="M5.5 21v-4.6a5.2 5.2 0 0 1 5.2-5.2h2.6a5.2 5.2 0 0 1 5.2 5.2V21z" fill="currentColor"/></svg>`;
 const ICO_IR = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const ICO_CHEV = `<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ICO_BANDERA = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 21V4.5M5.5 4.5h11.5l-2.3 4.3 2.3 4.3H5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 /* Calidad de las fotos. Por defecto ALTA: la máxima que da el PDF (img/oeste/hq/, ~66 KB grande, ~15 KB miniatura).
    ?quality=low: ligeras (img/oeste/, ~19 KB grande, ~2 KB miniatura). Se recuerda mientras la pestaña siga abierta;
    ?quality=high (también "hight") vuelve a la alta. */
@@ -2815,13 +2912,21 @@ function eqFicha(n){ const x=eqCia(n); if(!x) return; openId=null; identCargar()
 function eqFoto(id){ const jv = id[0]==="j";
   let p = id==="dir" ? {n:EQ.dir.join(" y "), rol:"Matrimonio director de sesión", e:"", t:""} : jv ? eqJovTodos().find(x=>x.id===id) : eqTodos().find(x=>x.id===id); if(!p) return;
   if(jv) p = {n:p.n, rol:`Compañía ${p.c} · ${p.edad} años`, e:"", lugar:[p.b&&"Barrio "+p.b, p.e&&"Estaca "+p.e].filter(Boolean).join(" · "), s:p.s, get t(){ return (ACC.rol && ACC.tels && ACC.tels[id]) || ""; }};
-  const ir = `<button class="veren" data-veren="${id}" aria-label="Ver a ${esc(p.n)} en el directorio" title="Ver en el directorio">${ICO_IR}</button>`;
+  /* Flecha al directorio + bandera pequeña para reportar teléfono, nombre o foto equivocado (abre la caja de abajo). */
+  const ir = `<button class="veren" data-veren="${id}" aria-label="Ver a ${esc(p.n)} en el directorio" title="Ver en el directorio">${ICO_IR}</button>`
+    + `<button class="frepb" data-rep aria-expanded="false" aria-controls="frep" aria-label="Reportar teléfono, nombre o foto equivocado de ${esc(p.n)}" title="Reportar un error">${ICO_BANDERA}</button>`;
+  /* Lo que se manda con el reporte para saber de quién es (y su clave de foto y teléfono en la hoja). */
+  FOTO_REP = [p.n, p.rol, p.e && "Estaca "+p.e, jv? id : eqClave(id), p.t && "tel. mostrado "+telFmt(p.t)].filter(Boolean).join(" · ");
   const v=document.createElement("div"); v.className="foto"; v.id="foto"; v.setAttribute("role","dialog"); v.setAttribute("aria-modal","true"); v.setAttribute("aria-label","Foto de "+p.n);
   v.innerHTML = `<button class="x" id="fotoX" aria-label="Cerrar foto">×</button><figure>${jv ? `<span class="fico ${p.s==="F"?"jf":"jm"}" role="img" aria-label="${p.s==="F"?"Señorita":"Joven"}">${p.s==="F"?ICO_MUJER:ICO_HOMBRE}</span>` : `<img src="${FOTO(id)}" alt="${esc(p.n)}" decoding="async" width="${id==="dir"?760:480}" height="${id==="dir"?598:565}" style="aspect-ratio:${id==="dir"?"760/598":"480/565"}">`}<figcaption><b>${esc(p.n)}</b><small>${esc(p.rol)}${p.e?" · Estaca "+esc(p.e):""}${p.lugar?"<br>"+esc(p.lugar):""}</small>
     ${p.t?`<div class="acc">${eqWa(p)}<a class="call" href="tel:+504${p.t}">${ICO_TEL}Llamar</a>${ir}</div>`
       : id!=="dir" && !ACC.rol ? `<div class="acc"><button class="wa lock" data-acc>${ICO_CANDADO}<span>Inicia sesión para ver el teléfono</span></button>${ir}</div>`
-      : id!=="dir" ? `<p class="sub" style="color:#c9d6ec">Sin teléfono en la lista.</p><div class="acc">${ir}</div>` : `<div class="acc">${ir}</div>`}</figcaption></figure>`;
+      : id!=="dir" ? `<p class="sub" style="color:#c9d6ec">Sin teléfono en la lista.</p><div class="acc">${ir}</div>` : `<div class="acc">${ir}</div>`}
+    <div class="frep" id="frep" hidden>${ACC.rol
+      ? `<label for="frepTxt">¿Teléfono, nombre o foto equivocado? Dinos el problema.</label><textarea id="frepTxt" maxlength="1500" rows="3" placeholder="Ej.: el número correcto es…"></textarea><button class="sbtn" id="frepEnviar" type="button">Enviar</button><p id="frepMsg" role="status"></p>`
+      : `<p class="frept">¿Teléfono, nombre o foto equivocado?</p><p>Inicia sesión para reportar el problema.</p><button class="sbtn" data-acc type="button">Iniciar sesión</button>`}</div></figcaption></figure>`;
   document.body.appendChild(v); history.pushState({modal:1,foto:1},""); $("#fotoX").focus(); }
+let FOTO_REP = "";
 const eqFotoCerrar = () => { const v=$("#foto"); if(v){ v.remove(); return true; } return false; };
 let accTrasFoto = false, irTrasFoto = null;
 /* Flecha del visor: lleva a la persona a su sección del directorio y la resalta.
@@ -2836,6 +2941,10 @@ function eqVerEn(id){ if(!$("#eqB")) dirOeste(); EQ_MARCA=[]; let t=null;
   if(!t) return;
   requestAnimationFrame(()=>{ t.scrollIntoView({block:"center",behavior:sinMov()?"auto":"smooth"}); eqFlash(t); }); }
 document.addEventListener("click",e=>{ const v=$("#foto"); if(!v) return;
+  const rb=e.target.closest("[data-rep]");
+  if(rb){ const f=$("#frep"); f.hidden=!f.hidden; rb.setAttribute("aria-expanded",String(!f.hidden));
+    if(!f.hidden){ const c=f.querySelector("textarea,button"); if(c) c.focus(); requestAnimationFrame(()=>f.scrollIntoView({block:"nearest",behavior:sinMov()?"auto":"smooth"})); } return; }
+  if(e.target.closest("#frepEnviar")){ repMandar($("#frepTxt"), $("#frepMsg"), $("#frepEnviar"), FOTO_REP); return; }
   if(e.target.closest("[data-acc]")){ accTrasFoto=true; history.back(); return; }
   const vr=e.target.closest("[data-veren]"); if(vr){ irTrasFoto=vr.dataset.veren; history.back(); return; }
   if(e.target===v || e.target.closest("#fotoX")) history.back(); });
@@ -2925,13 +3034,31 @@ requestAnimationFrame(mostrarConsejeros);
   zona.append($("#cons"), $(".fila .mode"));
   $("main").insertBefore(zona, $("main .top"));
   $("header").hidden=true;
-  /* El selector mide lo que su texto (“13”, “Elige”), para que se lea como parte del título. */
-  if(sel){ const medir=document.createElement("span"); medir.className="tcomp-medir"; medir.setAttribute("aria-hidden","true"); sel.closest(".comp").appendChild(medir);
+  /* El selector se lee como parte del título: “Compañía 13 ▾”, o “13 - Nombre ▾” si la compañía ya puso nombre (compPintar). */
+  if(sel){ const caja=document.createElement("span"), vis=document.createElement("span");
+    caja.className="tsel"; vis.className="tsel-v"; vis.id="tselV"; vis.setAttribute("aria-hidden","true");
+    sel.parentNode.insertBefore(caja, sel); caja.append(vis, sel);
     if(sel.options[0] && !sel.options[0].value) sel.options[0].text = APP_CA ? "Elige tus compañías" : "Elige tu compañía";
-    const ajustar=()=>{ const t=sel.closest(".comp").querySelector(".comp-t"); if(t) t.hidden=!sel.value;
-      medir.textContent=(sel.options[sel.selectedIndex]||{}).text||""; sel.style.width=Math.ceil(medir.getBoundingClientRect().width+38)+"px"; };
-    ajustar(); sel.addEventListener("change",ajustar); if(document.fonts) document.fonts.ready.then(ajustar); }
+    [...sel.options].forEach(o=>{ o.dataset.base=o.text; });
+    compPintar(); sel.addEventListener("change",compPintar); }
 })();
+/* Opciones del selector de compañía (versión general, SPS Oeste): “36 - La luz de la verdad” si la compañía ya puso nombre
+   (Nombre de la compañía, IDENT); si no, solo el número. Se vuelve a pintar al cargar los nombres y mientras la compañía escribe el suyo.
+   Si no cabe, la etiqueta se corta con “…” (CSS); en la lista del teléfono sale completo. */
+function compPintar(){ const sel=$("#comp"), vis=$("#tselV"); if(!sel || !vis) return;
+  [...sel.options].forEach(o=>{ const base=o.dataset.base||o.text, nom = IDENT_ON && !APP_CA && o.value ? identVal(+o.value,"nombre").replace(/\s+/g," ").trim() : "";
+    const t = nom ? o.value+" - "+nom : base; if(o.text!==t) o.text=t; });
+  const o=sel.options[sel.selectedIndex], conNombre = !!(o && o.value && o.text!==(o.dataset.base||o.text));
+  const t=sel.closest(".comp").querySelector(".comp-t"); if(t) t.hidden = !sel.value || conNombre;
+  vis.textContent = o ? o.text : ""; vis.dataset.nombre = conNombre ? "1" : ""; sel.closest(".comp").title = conNombre ? "Compañía "+o.text : "";
+  compAjustar(); }
+/* Con nombre: primero achica la letra (hasta 18 px) para que quepa; si aun así no cabe, se corta con “…”. */
+function compAjustar(){ const vis=$("#tselV"); if(!vis) return; vis.style.fontSize="";
+  if(vis.dataset.nombre!=="1") return;
+  let px=Math.floor(parseFloat(getComputedStyle(vis).fontSize));
+  while(vis.scrollWidth>vis.clientWidth+1 && px>18){ px-=1; vis.style.fontSize=px+"px"; } }
+{ let rq=0; window.addEventListener("resize",()=>{ cancelAnimationFrame(rq); rq=requestAnimationFrame(compAjustar); });
+  if(document.fonts) document.fonts.ready.then(compAjustar); }
 /* ---------- Menú lateral (☰, se abre de derecha a izquierda): sesión, cambiar región, recursos, alertas y la versión ----------
    Los botones se mueven aquí al cargar (conservan sus funciones). Usa un paso del historial: el “atrás” del teléfono lo cierra;
    si un botón abre una ventana, esa ventana reutiliza el mismo paso. */

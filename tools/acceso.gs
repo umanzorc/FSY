@@ -17,6 +17,8 @@
  *   ident/oeste/c<N>/nombre|verso|versos   nombre, verso cantado y versos cantados de la compañía N:
  *                        los ve cualquiera (acc-ident-lista, sin contraseña; no se ocultan); los escriben la compañía N y el superusuario
  * Las notas siguen en la pestaña "datos", con claves "c<N>/oeste/…".
+ * Pestaña "reportes" (se crea sola): una fila por cada “Reportar un problema” de la app (solo con sesión; “Reportó” dice
+ *   con qué contraseña). La columna “Revisado” queda vacía para que Carlos marque lo que ya vio.
  * Las contraseñas son de 6 dígitos (la app solo deja escribir números). Se comparan sin espacios.
  * Al reiniciar una contraseña, el teléfono que usaba la vieja pierde la sesión en su siguiente consulta.
  */
@@ -144,6 +146,58 @@ function accUsos_(m) {
   }
   return o;
 }
+/* Reportar un problema (caja al final de la app y bandera del visor de fotos). Solo con sesión: la columna “Reportó” dice
+   con qué contraseña (compañía N, CA del grupo, lectura general o superusuario); la contraseña no se guarda.
+   Una contraseña equivocada cuenta en el mismo freno que el inicio de sesión (así no sirve para adivinar).
+   Freno propio: ACC_REP_DEV reportes por teléfono y ACC_REP_TODOS entre todos; el contador se borra ACC_REP_VENT segundos
+   después del último reporte. El teléfono reintenta lo que no llegó con el mismo id (rid): si ya se había guardado,
+   responde ok sin repetir la fila. */
+const ACC_REP_MAX = 1500, ACC_REP_DEV = 10, ACC_REP_TODOS = 300, ACC_REP_VENT = 3600;
+function accRepHoja_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName("reportes");
+  if (!sh) {
+    sh = ss.insertSheet("reportes");
+    sh.appendRow(["Fecha", "Reportó", "Problema", "Persona", "Región", "Página", "Compañía vista", "Teléfono (id)", "Versión", "Revisado"]);
+    sh.setFrozenRows(1); sh.getRange("A1:J1").setFontWeight("bold");
+    sh.setColumnWidth(2, 190); sh.setColumnWidth(3, 420); sh.setColumnWidth(4, 280); sh.getRange("C:D").setWrap(true);
+  }
+  return sh;
+}
+/* Texto limpio para una celda: sin caracteres de control, recortado y sin “=”, “+”, “-” ni “@” al inicio que la hoja
+   tomaría como fórmula (se le pone un apóstrofo, que la hoja no muestra). linea: todo en una línea. */
+function accCelda_(v, max, linea) {
+  let s = String(v == null ? "" : v).replace(/\r\n?/g, "\n").replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, "");
+  if (linea) s = s.replace(/\n+/g, " ");
+  s = s.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim().slice(0, max);
+  return /^[=+\-@]/.test(s) ? "'" + s : s;
+}
+/* Quién reportó, como lo dice la app: “Compañía 13”, “CA de las compañías 1, 2 y 3”, “CA de los ambulantes”, “Lectura general”… */
+function accRolTxt_(r) {
+  if (r.rol === "super") return "Superusuario";
+  if (r.rol === "lectura") return "Lectura general";
+  const g = r.cia - 70;
+  if (g >= 1 && g <= 12) return "CA de las compañías " + (3 * g - 2) + ", " + (3 * g - 1) + " y " + 3 * g;
+  if (g === 13) return "CA de los ambulantes";
+  return "Compañía " + r.cia + (r.cia === 99 ? " (pruebas)" : "");
+}
+function accReporte_(b, m) {
+  const texto = accCelda_(b.texto, ACC_REP_MAX);
+  if (!texto) return { error: "formato" };
+  if (accFrenado_(b)) return { error: "espera" };
+  const r = accRol_(b.pwd, m);
+  if (!r) { accFallo_(b); return { error: "sesion" }; }
+  const c = accCache_(), rid = accLlave_("rep-id", b.rid), d = accLlave_("rep-dev", b.dev);
+  if (rid && c.get(rid)) return { ok: true, ya: true };
+  const v = c.getAll(d ? ["rep-todos", d] : ["rep-todos"]);
+  if (Number(v["rep-todos"] || 0) >= ACC_REP_TODOS || (d && Number(v[d] || 0) >= ACC_REP_DEV)) return { error: "espera" };
+  accRepHoja_().appendRow([new Date(), accRolTxt_(r), texto, accCelda_(b.persona, 300, 1), accCelda_(b.ses, 40, 1), accCelda_(b.pag, 100, 1),
+    accCelda_(b.cia, 40, 1), accCelda_(b.dev, 32, 1), accCelda_(b.ver, 20, 1), ""]);
+  c.put("rep-todos", String(Number(v["rep-todos"] || 0) + 1), ACC_REP_VENT);
+  if (d) c.put(d, String(Number(v[d] || 0) + 1), ACC_REP_VENT);
+  if (rid) c.put(rid, "1", 21600); // 6 h, lo más que guarda CacheService
+  return { ok: true };
+}
 function accRespuesta_(r, m) {
   return { ok: true, rol: r.rol, cia: r.cia || 0, tels: accTels_(m), priv: r.rol === "cia" ? m["priv/" + ACC_SES + "/c" + r.cia] === "1" : false };
 }
@@ -153,6 +207,8 @@ function accRespuesta_(r, m) {
    POST {accion:"acc-priv", pwd, cia, priv:true|false}    → la compañía (o el superusuario) oculta o muestra sus notas
    POST {accion:"acc-ident-lista"}                        → {ok, ident:{"13":{nombre, verso, versos}}} (sin contraseña)
    POST {accion:"acc-ident", pwd, cia, campo, valor}      → la compañía (o el superusuario) cambia su nombre, verso o versos
+   POST {accion:"acc-reporte", pwd, rid, texto, persona?, ses, pag, cia, dev, hue, ver} → {ok} | {error:"sesion"|"formato"|"espera"}
+                                                          (solo con sesión; la fila dice con qué contraseña: compañía, CA, lectura o super)
    POST {accion:"acc-lista", pwd:super}                   → {claves:{lectura, c1…c36, c71…c83, c99}, privs, uso:{clave:{l, p, u}}}
    POST {accion:"acc-reset", pwd:super, rol:"lectura"|"c<N>"} → {ok, pwd} (contraseña nueva; la vieja deja de servir)
    POST {accion:"acc-tels", pwd:super, tels:{id:"99998888"}} → actualiza teléfonos
@@ -181,6 +237,7 @@ function accPost_(b) {
       return json_(accRespuesta_(r0, m));
     }
     if (b.accion === "acc-ident-lista") return json_({ ok: true, ident: accIdent_(m) });
+    if (b.accion === "acc-reporte") return json_(accReporte_(b, m));
     const r = accRol_(b.pwd, m);
     if (b.accion === "acc-check") { if (r && b.dev) { try { accUso_(r, m, b.dev, false); } catch (e) {} } return json_(r ? accRespuesta_(r, m) : { error: "sesion" }); }
     if (!r) return json_({ error: "sesion" });
