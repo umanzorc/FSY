@@ -385,13 +385,20 @@ body:has(.menu.abierto){overflow:hidden}
 .jf{background:light-dark(#fde8f0,#40232f)}
 .jm{background:light-dark(#e3eefc,#1c3050)}
 .jn{flex:1;min-width:0}.jn b{display:block;line-height:1.25}.jn small{color:var(--mute);font-size:13px}
-.jov .wa{flex:none}
+/* Etiquetas pequeñas a la derecha: “Foráneo” (de otra estaca, amarillo como en el listado oficial) y “Se retiró” (gris, va al final). */
+.jtags{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.jtag{font:700 12px/1 "Source Sans 3",sans-serif;padding:4px 8px;border-radius:999px;white-space:nowrap}
+.jtag.for{background:light-dark(#ffdf7e,#5c4600);color:light-dark(#4a3600,#ffe6a0)}
+.jtag.ret{background:light-dark(#dfe3e9,#3b4452);color:light-dark(#414a57,#d5dbe5)}
+.jov li.ret .jn b{color:var(--mute);font-weight:600}
+.foto .jtags{flex-direction:row;justify-content:center;margin-top:8px}
+.jov-sin{margin-top:8px}
 /* Notas generales y Listado de participantes, uno a la par del otro (en teléfono angosto, en dos renglones). */
 .tools:has(#bPart:not([hidden])) #bGen,.tools #bPart{flex:1 1 0;max-width:260px;min-width:0;white-space:normal;line-height:1.2;padding-inline:10px}
 /* Versión personal: “Ver mi plan completo” y “Exportar” en su propia fila, así Notas generales y Listado de participantes caben juntos. */
 .tools:has(#bPart:not([hidden])) :is(#bSum,#bData):not([hidden]){flex:1 1 100%;max-width:528px}
 .plist li{display:block;padding:10px 12px}
-.plist .pjn,.plist .wa{position:relative;z-index:1}
+.plist .pjn{position:relative;z-index:1}
 .av.jico{--av:36px;display:grid;place-items:center;background:light-dark(#fff,rgba(255,255,255,.08));box-shadow:none}
 .av.jico svg{width:22px;height:22px}
 .jf .jico,.fico.jf{color:light-dark(#c0426f,#f29bbd)}
@@ -506,7 +513,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 <body>
 <div id="regiones" hidden><div class="reg-in"><p class="reg-t">Mi semana FSY</p><p class="reg-s">Elige tu sesión</p>
 <a class="reg-b" href="?sesion=este" data-ses="este">SPS-ESTE</a><a class="reg-b" href="?sesion=centro" data-ses="centro">SPS-CENTRO</a><a class="reg-b" href="?sesion=oeste" data-ses="oeste">SPS-OESTE</a></div></div>
-<header><small class="ver" id="ver">v1.080</small><div class="tope"><h1 id="h1">Elige tu compañía</h1></div><p class="cons" id="cons" hidden></p><button class="binfo bacc" id="bAcc" hidden></button><a class="reg-cambiar" id="bRegion" href="general.html">Cambiar región</a></header>
+<header><small class="ver" id="ver">v1.081</small><div class="tope"><h1 id="h1">Elige tu compañía</h1></div><p class="cons" id="cons" hidden></p><button class="binfo bacc" id="bAcc" hidden></button><a class="reg-cambiar" id="bRegion" href="general.html">Cambiar región</a></header>
 <div class="bar">
   <div class="fila"><label class="comp"><span class="comp-t">Compañía</span> <select id="comp" aria-label="Tu compañía"><option value="">Elige</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option><option value="99">99 prueba</option></select></label>
   <div class="mode" role="group" aria-label="Vista"><button id="mC" aria-pressed="true">Consejero</button><button id="mA" aria-pressed="false" hidden>CA</button><button id="mP" aria-pressed="false">Participante</button></div><button class="bmenu" id="bMenu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
@@ -2017,7 +2024,7 @@ const LOGIN = SES.id==="oeste", ACCK = "fsy-acceso"+SES.suf, ACCSK = "fsy-acceso
 const NOTAS_LOGIN = LOGIN && !!PFX; // la versión personal guarda el plan propio de Carlos: no lo bloquea
 let ACC = (()=>{ try{ return LOGIN && JSON.parse(localStorage.getItem(ACCK)) || {}; }catch(e){ return {}; } })(); // {pwd, rol, cia, tels, priv}
 let NOTAS_OCULTAS = false; // la compañía que se está viendo ocultó sus notas y esta sesión no puede leerlas
-const accGuardar = () => { try{ if(ACC.rol) localStorage.setItem(ACCK,JSON.stringify(ACC)); else localStorage.removeItem(ACCK); }catch(e){} };
+const accGuardar = () => { try{ if(ACC.rol) localStorage.setItem(ACCK,JSON.stringify(ACC)); else localStorage.removeItem(ACCK); }catch(e){} if(!ACC.rol) jovBorrar(); };
 const accSuper = () => { try{ return localStorage.getItem(ACCSK)||""; }catch(e){ return ""; } };
 const accP = () => NOTAS_LOGIN && ACC.pwd ? "&p="+encodeURIComponent(ACC.pwd) : "";
 const notasVisibles = () => !NOTAS_LOGIN || (!!ACC.rol && !NOTAS_OCULTAS);
@@ -2073,7 +2080,7 @@ async function accRevisar(){ if(!LOGIN || PANTALLA_SESION || Date.now()-accRevis
   let dev=""; try{ dev=localStorage.getItem("fsy-disp")||""; }catch(e){}
   try{ const j=await accPost({accion:"acc-check",pwd:ACC.pwd,dev});
     if(j.error==="sesion"){ accPerdida(); return; }
-    if(j.ok){ ACC.rol=j.rol; ACC.cia=j.cia; ACC.tels=j.tels||{}; ACC.priv=!!j.priv; accGuardar(); accPintar(); }
+    if(j.ok){ ACC.rol=j.rol; ACC.cia=j.cia; ACC.tels=j.tels||{}; ACC.priv=!!j.priv; accGuardar(); accPintar(); jovCargar(); }
   }catch(e){} }
 let ACC_LISTA = null;
 function accPanel(msg){
@@ -2797,29 +2804,58 @@ const eqWa = p => p.t ? `<a class="wa" href="https://wa.me/504${p.t}" target="_b
 /* Toda la tarjeta (foto, nombre, estaca y el espacio alrededor) abre el visor: el nombre es un botón cuya área (::after) cubre la tarjeta;
    el botón de WhatsApp queda encima y abre WhatsApp directo. */
 const eqAv = (p,big) => `<span class="av${big?" big":""}"><img src="${FOTO(p.id,1)}" alt="" loading="lazy" decoding="async" width="112" height="112"></span>`;
-const eqNom = p => `<button class="prb" data-foto="${p.id}" aria-label="${esc(p.n)}: ver foto y contacto"><b>${esc(p.n)}</b></button>`;
+const eqNom = p => `<button class="prb" data-foto="${p.id}" aria-label="${esc(p.n)}: ver ${p.joven?"sus datos":"foto y contacto"}"><b>${esc(p.n)}</b></button>`;
 const eqPr = (p,rol) => `<div class="pr" data-pid="${p.id}">${eqAv(p)}<div class="prn">${eqNom(p)}<small>${rol?esc(p.rol)+" · ":""}${esc(p.e)}</small></div>${eqWa(p)}</div>`;
 const eqTile = p => `<div class="tile" data-pid="${p.id}">${eqAv(p,1)}${eqNom(p)}<small>${esc(p.e)}</small>${eqWa(p)}</div>`;
 const eqStk = ps => `<span class="stk">${ps.map(p=>`<img src="${FOTO(p.id,1)}" alt="" loading="lazy" decoding="async" width="32" height="32">`).join("")}</span>`;
-/* ---------- Jóvenes por compañía: [nombre completo, edad, "F" | "M", estaca, barrio] ----------
-   Su teléfono NO va aquí: lo da el servidor con la sesión (ids j<N>n<i>, en el orden de esta lista).
-   Jóvenes reales: todavía no hay. Solo la 99 (pruebas) tiene 15 inventados de 18 años, con estaca y barrio. */
-const JOVENES = {99:[
- ["Valeria Sofía Mejía Castro",18,"F","Palermo","Palmeras"],["José David Andino Mejía",18,"M","Merendón","Las Brisas"],["Daniela Alejandra Reyes Paz",18,"F","Villanueva","Dos Caminos"],
- ["Carlos Eduardo Pineda Lara",18,"M","La Lima","Cobb"],["Ana Lucía Hernández Funes",18,"F","Palermo","Los Álamos"],["Daniel Alejandro Zelaya Ruiz",18,"M","Choloma","López Arellano"],
- ["Camila Fernanda Rivera Soto",18,"F","Potrerillos","Pimienta"],["Luis Fernando Castillo Banegas",18,"M","Merendón","Cerro Verde"],["Isabella Nicole Martínez Cruz",18,"F","Palermo","Río Blanco"],
- ["Josué Isaac Murillo Turcios",18,"M","Villanueva","Villa Florencia"],["Gabriela María Flores Ortiz",18,"F","La Lima","Planeta"],["Moroni Abiel Sánchez Romero",18,"M","Choloma","Las Colinas"],
- ["Sofía Valentina López Ramos",18,"F","Merendón","El Merendón"],["Ángel Gabriel Varela Núñez",18,"M","Potrerillos","Potrerillos"],["Mariana Elizabeth Ponce Aguilar",18,"F","Palermo","Palmeras"]]};
-/* Primero las señoritas y luego los jóvenes; cada grupo por nombre. */
-const eqJov = n => (JOVENES[n]||[]).map(([nom,edad,s,e,b],i)=>({n:nom, edad, s, e:e||"", b:b||"", c:n, id:"j"+n+"n"+(i+1), get t(){ return (ACC.rol && ACC.tels && ACC.tels[this.id]) || ""; }}))
-  .sort((a,b)=> a.s===b.s ? a.n.localeCompare(b.n,"es") : a.s==="F" ? -1 : 1);
-const eqJovIco = j => `<span class="av jico">${j.s==="F"?ICO_MUJER:ICO_HOMBRE}</span>`;
-/* Línea pequeña de cada joven: edad y “barrio, estaca” sin títulos para que quepa (en su perfil van con título). */
-const eqJovSub = (j,cia) => `${cia?"Compañía "+j.c+" · ":""}${j.edad} años${j.b||j.e? " · "+esc([j.b,j.e].filter(Boolean).join(", ")) : ""}<span class="sr"> · ${j.s==="F"?"señorita":"joven"}</span>`;
-const eqJovHTML = j => `<li class="${j.s==="F"?"jf":"jm"}" data-pid="${j.id}"><span class="jn">${eqNom(j)}<small>${eqJovSub(j)}</small></span>${eqWa(j)}</li>`;
-const eqJovLista = n => { const j=eqJov(n);
-  return j.length ? `<ul class="jov">${j.map(eqJovHTML).join("")}</ul>` : `<p class="jvac">Todavía no hay jóvenes asignados.</p>`; };
-const eqJovTodos = () => Object.keys(JOVENES).flatMap(n=>eqJov(+n));
+/* ---------- Jóvenes por compañía (solo SPS Oeste) ----------
+   Son menores: sus datos NO van en este archivo (el repositorio es público). Están en la pestaña "jovenes" de la hoja y los da el
+   servidor solo con sesión (acc-jovenes, tools/acceso.gs); se guardan en el teléfono (JOVK) y se borran al cerrar la sesión.
+   Cada uno: [id, compañía, nombre, "F"|"M", edad, estaca, barrio o rama, foráneo 1|0, se retiró 1|0, confirmación (no se muestra)].
+   No se muestran teléfonos de jóvenes. Solo la 99 (pruebas) va aquí, con 15 inventados. */
+const JOV_99 = [
+ ["j99n1",99,"Valeria Sofía Mejía Castro","F",18,"Palermo","Barrio Palmeras",0,0],["j99n2",99,"José David Andino Mejía","M",18,"Merendón","Barrio Las Brisas",0,0],
+ ["j99n3",99,"Daniela Alejandra Reyes Paz","F",18,"Villanueva","Barrio Dos Caminos",0,0],["j99n4",99,"Carlos Eduardo Pineda Lara","M",18,"","",1,0],
+ ["j99n5",99,"Ana Lucía Hernández Funes","F",18,"Palermo","Barrio Los Álamos",1,0],["j99n6",99,"Daniel Alejandro Zelaya Ruiz","M",18,"Choloma","Barrio López Arellano",0,1],
+ ["j99n7",99,"Camila Fernanda Rivera Soto","F",18,"Potrerillos","Barrio Pimienta",0,0],["j99n8",99,"Luis Fernando Castillo Banegas","M",18,"Merendón","Barrio Cerro Verde",0,0],
+ ["j99n9",99,"Isabella Nicole Martínez Cruz","F",18,"Palermo","Barrio Río Blanco",0,0],["j99n10",99,"Josué Isaac Murillo Turcios","M",18,"Villanueva","Barrio Villa Florencia",0,0],
+ ["j99n11",99,"Gabriela María Flores Ortiz","F",18,"La Lima","Barrio Planeta",0,0],["j99n12",99,"Moroni Abiel Sánchez Romero","M",18,"Choloma","Barrio Las Colinas",0,0],
+ ["j99n13",99,"Sofía Valentina López Ramos","F",18,"Merendón","Barrio El Merendón",0,0],["j99n14",99,"Ángel Gabriel Varela Núñez","M",18,"Potrerillos","Barrio Potrerillos",0,0],
+ ["j99n15",99,"Mariana Elizabeth Ponce Aguilar","F",18,"Palermo","Barrio Palmeras",0,0]];
+const JOVK = "fsy-jovenes"+SES.suf;
+let JOV = (()=>{ try{ return LOGIN && ACC.rol && JSON.parse(localStorage.getItem(JOVK)) || {}; }catch(e){ return {}; } })(); // {v: versión, l: lista}
+let jovEstado = "", jovVisto = 0;
+function jovBorrar(){ JOV={}; jovVisto=0; try{ localStorage.removeItem(JOVK); }catch(e){} }
+/* Pide la lista al abrir la app, el directorio o el listado; si ya la tiene, como mucho cada 10 min y solo baja si cambió. */
+async function jovCargar(){
+  if(!LOGIN || PANTALLA_SESION || !ACC.pwd || jovEstado==="cargando" || (JOV.l && JOV.l.length && Date.now()-jovVisto<600000)) return;
+  jovEstado="cargando"; const pwd=ACC.pwd; let ok=false, nueva=false;
+  try{ const j=await accPost(Object.assign({accion:"acc-jovenes",pwd,v:JOV.l?JOV.v:""}, await accHuellas()));
+    if(ACC.pwd===pwd && j.ok){ ok=true; jovVisto=Date.now();
+      if(!j.igual && Array.isArray(j.l)){ JOV={v:j.v,l:j.l}; nueva=true; try{ localStorage.setItem(JOVK,JSON.stringify(JOV)); }catch(e){} } }
+  }catch(e){}
+  jovEstado = ok? "" : "error"; if(nueva || !JOV.l) jovRepintar(); }
+/* Primero las señoritas y luego los jóvenes, por nombre; los que se retiraron, al final. */
+const eqJov = n => (n===99 ? JOV_99 : ACC.rol && JOV.l ? JOV.l.filter(r=>r[1]===n) : [])
+  .map(([id,c,nom,s,edad,e,b,f,r])=>({id, c, n:nom, s, edad, e:e||"", b:b||"", f:!!f, r:!!r, joven:1}))
+  .sort((a,b)=> a.r!==b.r ? a.r-b.r : a.s===b.s ? a.n.localeCompare(b.n,"es") : a.s==="F" ? -1 : 1);
+/* En las listas: edad y estaca (el barrio sale al tocar al joven). */
+const eqJovSub = (j,cia) => [cia&&"Compañía "+j.c, j.edad&&j.edad+" años", j.e&&esc(j.e)].filter(Boolean).join(" · ")+`<span class="sr"> · ${j.s==="F"?"señorita":"joven"}</span>`;
+const eqJovTags = j => j.f||j.r ? `<span class="jtags">${j.f?`<span class="jtag for">${j.s==="F"?"Foránea":"Foráneo"}</span>`:""}${j.r?`<span class="jtag ret">Se retiró</span>`:""}</span>` : "";
+const eqJovCls = j => (j.s==="F"?"jf":"jm")+(j.r?" ret":"");
+const eqJovHTML = (j,cia) => `<li class="${eqJovCls(j)}" data-pid="${j.id}"><span class="jn">${eqNom(j)}<small>${eqJovSub(j,cia)}</small></span>${eqJovTags(j)}</li>`;
+/* "15 · 1 se retiró": los que se retiraron no cuentan. */
+const jovCuenta = (j,uno,varios) => { const r=j.filter(x=>x.r).length, a=j.length-r; return a+(uno? " "+(a===1?uno:varios) : "")+(r? " · "+r+(r===1?" se retiró":" se retiraron") : ""); };
+/* Por qué no hay lista: sin sesión, todavía cargando, sin conexión o compañía sin jóvenes. */
+const jovVacio = n => n!==99 && !ACC.rol ? `<div class="repacc jov-sin">${ICO_CANDADO}<span>Inicia sesión para ver a los jóvenes.</span><button class="btn pri" data-acc type="button">Iniciar sesión</button></div>`
+  : `<p class="jvac">${n===99 || JOV.l ? "Todavía no hay jóvenes asignados." : jovEstado==="error" ? "No se pudo cargar la lista de jóvenes. Inténtalo en un rato." : "Cargando la lista de jóvenes…"}</p>`;
+const eqJovBloque = n => { const j=eqJov(n);
+  return `<div class="jovbox" data-c="${n}"><p class="sect">Jóvenes${j.length? " ("+jovCuenta(j)+")" : ""}</p>${j.length? `<ul class="jov">${j.map(x=>eqJovHTML(x)).join("")}</ul>` : jovVacio(n)}</div>`; };
+const eqJovTodos = () => JOV_99.concat(ACC.rol && JOV.l || []).map(r=>r[1]).filter((c,i,a)=>a.indexOf(c)===i).flatMap(eqJov);
+/* Llegó la lista con una ventana abierta: se llena lo que se está viendo (sin tocar el listado si ya se estaba usando). */
+function jovRepintar(){ const q=$("#eqQ"); if(q && q.value) eqPintar();
+  document.querySelectorAll("#modal .jovbox").forEach(d=>{ d.outerHTML=eqJovBloque(+d.dataset.c); });
+  const p=$("#pjBox"); if(p && !p.querySelector(".plist")) pjPintar(); }
 /* La 99 (pruebas) solo aparece para quien la usa o para el superusuario. */
 const ver99 = () => MI_CIA===99 || ACC.rol==="super" || (ACC.rol==="cia" && ACC.cia===99);
 const eqCiasLista = () => EQ.c.map((_,i)=>i+1).concat(ver99()? [99] : []);
@@ -2830,7 +2866,7 @@ function eqCiaDet(x){ const otras = x.g ? [3*x.g-2,3*x.g-1,3*x.g].filter(n=>n!==
     + (IDENT_ON? `<div class="identbox" data-c="${x.n}">${identDet(x.n)}</div>` : "")
     + (x.p.length? `<p class="sect">Consejeros</p>${x.p.map(p=>eqPr(p)).join("")}` : "")
     + (x.ca.length? `<div class="cabox"><p>Consejeros auxiliares</p>${x.ca.map(p=>eqPr(p)).join("")}<p class="comp">También atienden las compañías ${otras.join(" y ")}.</p></div>` : "")
-    + `<p class="sect">Jóvenes${eqJov(x.n).length? " ("+eqJov(x.n).length+")" : ""}</p>${eqJovLista(x.n)}`; }
+    + eqJovBloque(x.n); }
 let EQ_MARCA = []; // compañías sombreadas al venir de “Ver las compañías” de un CA
 const eqCiaSum = x => `<details class="grp ciad${x.n===MI_CIA?" mia":""}${EQ_MARCA.includes(x.n)?" marca":""}" data-c="${x.n}" id="cia-${x.n}"><summary><span class="rng">${x.n}</span><span class="gsum">${x.prueba
     ? `<small>Pruebas</small>Compañía de pruebas`
@@ -2850,10 +2886,11 @@ function eqPintar(){ const B=$("#eqB"); if(!B) return; const q=eqNorm($("#eqQ").
       B.innerHTML = x ? `<div class="cia sola${n===MI_CIA?" mia":""}"><div class="ch"><span class="num">${n}</span><div><b>Compañía ${n}</b><small>${x.prueba?"Pruebas":esc(x.p[0].n)+" y "+esc(x.p[1].n)}</small></div>${n===MI_CIA?`<span class="tu">Tu compañía</span>`:""}</div>${eqCiaDet(x)}</div>`
         : `<p class="empty">No hay compañía ${n}: son de la 1 a la ${EQ.c.length}.</p>`; return; }
     const r = eqTodos().filter(p=>eqNorm(p.n+" "+p.e).includes(q));
-    const jv = eqCiasLista().flatMap(eqJov).filter(j=>eqNorm(j.n+" "+j.e+" "+j.b).includes(q));
+    const jv = eqCiasLista().flatMap(eqJov).filter(j=>eqNorm(j.n+" "+j.e+" "+j.b+(j.f?" foraneo foranea":"")+(j.r?" se retiro":"")).includes(q));
     B.innerHTML = (r.length? `<p class="eqn">${r.length} ${r.length===1?"persona":"personas"}</p><div class="lst">${r.map(p=>eqPr(p,1)).join("")}</div>` : "")
-      + (jv.length? `<p class="eqn">${jv.length} ${jv.length===1?"joven":"jóvenes"}</p><ul class="jov">${jv.map(j=>`<li class="${j.s==="F"?"jf":"jm"}" data-pid="${j.id}"><span class="jn">${eqNom(j)}<small>${eqJovSub(j,1)}</small></span>${eqWa(j)}</li>`).join("")}</ul>` : "")
-      || `<p class="empty">Nadie con “${esc(q)}”.</p>`; return; }
+      + (jv.length? `<p class="eqn">${jv.length} ${jv.length===1?"joven":"jóvenes"}</p><ul class="jov">${jv.map(j=>eqJovHTML(j,1)).join("")}</ul>` : "")
+      || `<p class="empty">Nadie con “${esc(q)}”.</p>`;
+    if(!ACC.rol) B.insertAdjacentHTML("beforeend",`<p class="jvac" style="margin-top:12px">Para buscar jóvenes, inicia sesión.</p>`); return; }
   if(EQT==="l") B.innerHTML = `<h4>Matrimonio director de sesión</h4>
     <figure class="dirf"><button data-foto="dir" aria-label="Ver foto del matrimonio director en grande"><img src="${FOTO("dir")}" alt="${esc(EQ.dir.join(" y "))}" loading="lazy" decoding="async" width="760" height="598"></button><figcaption>${esc(EQ.dir[0])}<span>y</span>${esc(EQ.dir[1])}</figcaption></figure>
     <h4>Coordinadores de sesión</h4><div class="tiles">${eqTodos().slice(0,4).map(eqTile).join("")}</div>
@@ -2866,7 +2903,7 @@ function eqPintar(){ const B=$("#eqB"); if(!B) return; const q=eqNorm($("#eqQ").
 }
 const eqTab = t => { EQT=t; $("#eqQ").value=""; $("#modal").querySelectorAll("[data-eqtab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.eqtab===t)); eqPintar(); };
 function dirOeste(tab, ir){
-  openId=null; if(tab) EQT=tab; EQ_MARCA=[]; identCargar();
+  openId=null; if(tab) EQT=tab; EQ_MARCA=[]; identCargar(); jovCargar();
   $("#modal").innerHTML = `<div class="mh"><h3 id="mT">Directorio de consejeros</h3><p>${esc(SES.nombre)}</p><button class="x" id="close" aria-label="Cerrar">×</button>
     <div class="eqtabs" role="tablist" aria-label="Secciones">${[["l","Líderes"],["c","Compañías"],["m","Ambulantes"]].map(([k,t])=>`<button role="tab" data-eqtab="${k}" aria-selected="${k===EQT}">${t}</button>`).join("")}</div></div>
     <div class="mb eq"><label class="eqq">${ICO_BUS}<input id="eqQ" type="search" enterkeyhint="search" placeholder="Buscar nombre, estaca o número" autocomplete="off" aria-label="Buscar en el directorio"></label><div id="eqB"></div></div>`;
@@ -2912,20 +2949,20 @@ function eqFicha(n){ const x=eqCia(n); if(!x) return; openId=null; identCargar()
    La caja de la foto tiene su tamaño desde el inicio, así el nombre y los botones no se mueven cuando termina de cargar. */
 function eqFoto(id){ const jv = id[0]==="j";
   let p = id==="dir" ? {n:EQ.dir.join(" y "), rol:"Matrimonio director de sesión", e:"", t:""} : jv ? eqJovTodos().find(x=>x.id===id) : eqTodos().find(x=>x.id===id); if(!p) return;
-  if(jv) p = {n:p.n, rol:`Compañía ${p.c} · ${p.edad} años`, e:"", lugar:[p.b&&"Barrio "+p.b, p.e&&"Estaca "+p.e].filter(Boolean).join(" · "), s:p.s, get t(){ return (ACC.rol && ACC.tels && ACC.tels[id]) || ""; }};
+  if(jv) p = {n:p.n, rol:"Compañía "+p.c+(p.edad?" · "+p.edad+" años":""), e:"", lugar:[p.b, p.e&&"Estaca "+p.e].filter(Boolean).join(" · "), s:p.s, tags:eqJovTags(p), t:""};
   /* Flecha al directorio + bandera pequeña para reportar teléfono, nombre o foto equivocado (abre la caja de abajo). */
   const ir = `<button class="veren" data-veren="${id}" aria-label="Ver a ${esc(p.n)} en el directorio" title="Ver en el directorio">${ICO_IR}</button>`
-    + `<button class="frepb" data-rep aria-expanded="false" aria-controls="frep" aria-label="Reportar teléfono, nombre o foto equivocado de ${esc(p.n)}" title="Reportar un error">${ICO_BANDERA}</button>`;
+    + `<button class="frepb" data-rep aria-expanded="false" aria-controls="frep" aria-label="Reportar ${jv?"un dato":"teléfono, nombre o foto"} equivocado de ${esc(p.n)}" title="Reportar un error">${ICO_BANDERA}</button>`;
   /* Lo que se manda con el reporte para saber de quién es (y su clave de foto y teléfono en la hoja). */
-  FOTO_REP = [p.n, p.rol, p.e && "Estaca "+p.e, jv? id : eqClave(id), p.t && "tel. mostrado "+telFmt(p.t)].filter(Boolean).join(" · ");
-  const v=document.createElement("div"); v.className="foto"; v.id="foto"; v.setAttribute("role","dialog"); v.setAttribute("aria-modal","true"); v.setAttribute("aria-label","Foto de "+p.n);
-  v.innerHTML = `<button class="x" id="fotoX" aria-label="Cerrar foto">×</button><figure>${jv ? `<span class="fico ${p.s==="F"?"jf":"jm"}" role="img" aria-label="${p.s==="F"?"Señorita":"Joven"}">${p.s==="F"?ICO_MUJER:ICO_HOMBRE}</span>` : `<img src="${FOTO(id)}" alt="${esc(p.n)}" decoding="async" width="${id==="dir"?760:480}" height="${id==="dir"?598:565}" style="aspect-ratio:${id==="dir"?"760/598":"480/565"}">`}<figcaption><b>${esc(p.n)}</b><small>${esc(p.rol)}${p.e?" · Estaca "+esc(p.e):""}${p.lugar?"<br>"+esc(p.lugar):""}</small>
-    ${p.t?`<div class="acc">${eqWa(p)}<a class="call" href="tel:+504${p.t}">${ICO_TEL}Llamar</a>${ir}</div>`
+  FOTO_REP = [p.n, p.rol, p.e && "Estaca "+p.e, p.lugar, jv? id : eqClave(id), p.t && "tel. mostrado "+telFmt(p.t)].filter(Boolean).join(" · ");
+  const v=document.createElement("div"); v.className="foto"; v.id="foto"; v.setAttribute("role","dialog"); v.setAttribute("aria-modal","true"); v.setAttribute("aria-label",(jv?"Datos de ":"Foto de ")+p.n);
+  v.innerHTML = `<button class="x" id="fotoX" aria-label="Cerrar foto">×</button><figure>${jv ? `<span class="fico ${p.s==="F"?"jf":"jm"}" role="img" aria-label="${p.s==="F"?"Señorita":"Joven"}">${p.s==="F"?ICO_MUJER:ICO_HOMBRE}</span>` : `<img src="${FOTO(id)}" alt="${esc(p.n)}" decoding="async" width="${id==="dir"?760:480}" height="${id==="dir"?598:565}" style="aspect-ratio:${id==="dir"?"760/598":"480/565"}">`}<figcaption><b>${esc(p.n)}</b><small>${esc(p.rol)}${p.e?" · Estaca "+esc(p.e):""}${p.lugar?"<br>"+esc(p.lugar):""}</small>${p.tags||""}
+    ${jv?`<div class="acc">${ir}</div>` : p.t?`<div class="acc">${eqWa(p)}<a class="call" href="tel:+504${p.t}">${ICO_TEL}Llamar</a>${ir}</div>`
       : id!=="dir" && !ACC.rol ? `<div class="acc"><button class="wa lock" data-acc>${ICO_CANDADO}<span>Inicia sesión para ver el teléfono</span></button>${ir}</div>`
       : id!=="dir" ? `<p class="sub" style="color:#c9d6ec">Sin teléfono en la lista.</p><div class="acc">${ir}</div>` : `<div class="acc">${ir}</div>`}
     <div class="frep" id="frep" hidden>${ACC.rol
-      ? `<label for="frepTxt">¿Teléfono, nombre o foto equivocado? Dinos el problema.</label><textarea id="frepTxt" maxlength="1500" rows="3" placeholder="Ej.: el número correcto es…"></textarea><button class="sbtn" id="frepEnviar" type="button">Enviar</button><p id="frepMsg" role="status"></p>`
-      : `<p class="frept">¿Teléfono, nombre o foto equivocado?</p><p>Inicia sesión para reportar el problema.</p><button class="sbtn" data-acc type="button">Iniciar sesión</button>`}</div></figcaption></figure>`;
+      ? `<label for="frepTxt">${jv?"¿Algún dato equivocado?":"¿Teléfono, nombre o foto equivocado?"} Dinos el problema.</label><textarea id="frepTxt" maxlength="1500" rows="3" placeholder="Ej.: el ${jv?"nombre":"número"} correcto es…"></textarea><button class="sbtn" id="frepEnviar" type="button">Enviar</button><p id="frepMsg" role="status"></p>`
+      : `<p class="frept">${jv?"¿Algún dato equivocado?":"¿Teléfono, nombre o foto equivocado?"}</p><p>Inicia sesión para reportar el problema.</p><button class="sbtn" data-acc type="button">Iniciar sesión</button>`}</div></figcaption></figure>`;
   document.body.appendChild(v); history.pushState({modal:1,foto:1},""); $("#fotoX").focus(); }
 let FOTO_REP = "";
 const eqFotoCerrar = () => { const v=$("#foto"); if(v){ v.remove(); return true; } return false; };
@@ -2937,7 +2974,7 @@ function eqVerEn(id){ if(!$("#eqB")) dirOeste(); EQ_MARCA=[]; let t=null;
   if(id==="dir"){ eqTab("l"); t=$("#eqB .dirf"); }
   else if(id[0]==="k"){ eqTab("l"); t=sel($("#eqB")); }
   else if(id[0]==="a"){ eqTab("l"); const d=$('#eqB details[data-g="'+parseInt(id.slice(1))+'"]'); if(d){ eqLlenar(d); d.open=true; t=sel(d); } }
-  else if(id[0]==="c"||id[0]==="j"){ eqTab("c"); const d=$("#cia-"+parseInt(id.slice(1))); if(d){ eqLlenar(d); d.open=true; t=sel(d); } }
+  else if(id[0]==="c"||id[0]==="j"){ eqTab("c"); const jo=id[0]==="j" && eqJovTodos().find(x=>x.id===id), d=$("#cia-"+(jo? jo.c : parseInt(id.slice(1)))); if(d){ eqLlenar(d); d.open=true; t=sel(d); } }
   else if(id[0]==="m"){ eqTab("m"); t=sel($("#eqB")); }
   if(!t) return;
   requestAnimationFrame(()=>{ t.scrollIntoView({block:"center",behavior:sinMov()?"auto":"smooth"}); eqFlash(t); }); }
@@ -3094,10 +3131,11 @@ function compAjustar(){ const vis=$("#tselV"); if(!vis) return; vis.style.fontSi
 if(MI_CIA) $("#bGen").textContent = APP_CA ? "Notas generales" : "Notas generales #"+MI_CIA;
 /* Listado de participantes (SPS Oeste): los jóvenes de la compañía, cada uno con su notita (S.fields["pj-<id>"], se sincroniza como las demás notas). */
 if(EQ && MI_CIA && !APP_CA){ const bP=$("#bPart"); bP.hidden=false;
-  bP.addEventListener("click",()=>{ const j=eqJov(MI_CIA);
-    const li=p=>`<li class="${p.s==="F"?"jf":"jm"}" data-pid="${p.id}"><div class="pjc"><span class="jn">${eqNom(p)}<small>${eqJovSub(p)}</small></span>${eqWa(p)}</div><textarea class="pjn" data-field="pj-${p.id}" rows="2" aria-label="Notas de ${esc(p.n)}" placeholder="Cumpleaños, alergias, gustos">${esc(S.fields["pj-"+p.id]||"")}</textarea></li>`;
-    panel("Participantes #"+MI_CIA, j.length ? `<p class="jley">${j.length} participantes</p><ul class="jov plist">${j.map(li).join("")}</ul>` : `<p class="jvac">Todavía no hay participantes asignados a esta compañía.</p>`);
-    accBloquear(); }); }
+  bP.addEventListener("click",()=>{ panel("Participantes #"+MI_CIA,`<div id="pjBox"></div>`); pjPintar(); jovCargar(); }); }
+function pjPintar(){ const j=eqJov(MI_CIA), B=$("#pjBox"); if(!B) return;
+  const li=p=>`<li class="${eqJovCls(p)}" data-pid="${p.id}"><div class="pjc"><span class="jn">${eqNom(p)}<small>${eqJovSub(p)}</small></span>${eqJovTags(p)}</div><textarea class="pjn" data-field="pj-${p.id}" rows="2" aria-label="Notas de ${esc(p.n)}" placeholder="Cumpleaños, alergias, gustos">${esc(S.fields["pj-"+p.id]||"")}</textarea></li>`;
+  B.innerHTML = j.length ? `<p class="jley">${jovCuenta(j,"participante","participantes")}</p><ul class="jov plist">${j.map(li).join("")}</ul>` : jovVacio(MI_CIA);
+  if(j.length) accBloquear(); }
 requestAnimationFrame(()=>{ accPintar(); accRevisar(); });
 /* Botón abajo, debajo del reloj, para llegar a lo propio de la sesión (al tocarlo deja elegido su grupo o su compañía):
    - sesión de CA en la versión de consejeros (o de una compañía en la de los CA): "Volver a vista CA" / "Volver a vista de consejero";

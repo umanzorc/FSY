@@ -19,6 +19,10 @@
  * Las notas siguen en la pestaña "datos", con claves "c<N>/oeste/…".
  * Pestaña "reportes" (se crea sola): una fila por cada “Reportar un problema” de la app (solo con sesión; “Reportó” dice
  *   con qué contraseña). La columna “Revisado” queda vacía para que Carlos marque lo que ya vio.
+ * Pestaña "jovenes" (la crea acc-jov-cargar): una fila por joven. Son menores: sus datos NUNCA van en el HTML ni en el repositorio;
+ *   la app los recibe solo con sesión (acc-jovenes). Se puede corregir a mano en la hoja (la app la revisa cada 10 min):
+ *   Foráneo y Se retiró = "Sí" o vacío. Una fila nueva puede ir sin Id: se le pone solo. No cambiar los Id: las notitas de los
+ *   consejeros se guardan con él.
  * Las contraseñas son de 6 dígitos (la app solo deja escribir números). Se comparan sin espacios.
  * Al reiniciar una contraseña, el teléfono que usaba la vieja pierde la sesión en su siguiente consulta.
  */
@@ -198,6 +202,47 @@ function accReporte_(b, m) {
   if (rid) c.put(rid, "1", 21600); // 6 h, lo más que guarda CacheService
   return { ok: true };
 }
+/* Jóvenes (pestaña "jovenes"). Cada uno: [id, compañía, nombre, "F"|"M", edad, estaca, barrio, foráneo 1|0, se retiró 1|0, confirmación]. */
+const ACC_JOV_COLS = ["Id", "Compañía", "Nombre", "Sexo", "Edad", "Estaca", "Barrio", "Foráneo", "Se retiró", "Confirmación"];
+function accJovLeer_() {
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("jovenes"), n = sh ? sh.getLastRow() : 0;
+  if (n < 2) return [];
+  const s = v => String(v == null ? "" : v).trim(), si = v => /^s[ií]$/i.test(s(v)) ? 1 : 0;
+  const filas = sh.getRange(2, 1, n - 1, ACC_JOV_COLS.length).getValues(), ult = {}, vistos = {}, l = [];
+  filas.forEach(r => { const x = /^j(\d+)n(\d+)$/.exec(s(r[0])); if (x) ult[x[1]] = Math.max(ult[x[1]] || 0, Number(x[2])); });
+  filas.forEach((r, i) => {
+    const cia = Number(r[1]), nombre = s(r[2]); let id = s(r[0]);
+    if (!(cia >= 1 && cia <= 99) || !nombre) return;
+    if (!/^j\d+n\d+$/.test(id) || vistos[id]) { // fila agregada (o copiada) a mano: Id nuevo
+      id = "j" + cia + "n" + (ult[cia] = (ult[cia] || 0) + 1); sh.getRange(i + 2, 1).setValue(id);
+    }
+    vistos[id] = 1;
+    l.push([id, cia, nombre, /^mu/i.test(s(r[3])) ? "F" : "M", Number(r[4]) || 0, s(r[5]), s(r[6]), si(r[7]), si(r[8]), s(r[9])]);
+  });
+  return l;
+}
+/* Solo con sesión (cualquier contraseña). v: versión que ya tiene el teléfono; si no cambió, no se manda la lista otra vez.
+   Una contraseña equivocada cuenta en el freno del inicio de sesión (no sirve para adivinar). */
+function accJovenes_(b) {
+  if (!b.pwd) return { error: "falta" };
+  if (accFrenado_(b)) return { error: "espera" };
+  if (!accRol_(b.pwd)) { accFallo_(b); return { error: "sesion" }; }
+  const l = accJovLeer_();
+  const v = Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, JSON.stringify(l), Utilities.Charset.UTF_8).map(x => (x & 255).toString(16).padStart(2, "0")).join("");
+  return b.v === v ? { ok: true, v: v, igual: true } : { ok: true, v: v, l: l };
+}
+/* Carga la pestaña completa (tools/sembrar-jovenes.js). Si ya tiene jóvenes, no la toca salvo con reemplazar:true. */
+function accJovCargar_(filas, reemplazar) {
+  const n = ACC_JOV_COLS.length, ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (!Array.isArray(filas) || !filas.length || filas.some(r => !Array.isArray(r) || r.length !== n)) return { error: "formato" };
+  let sh = ss.getSheetByName("jovenes");
+  if (sh && sh.getLastRow() > 1 && reemplazar !== true) return { error: "ya", filas: sh.getLastRow() - 1 };
+  if (sh) sh.clearContents(); else sh = ss.insertSheet("jovenes");
+  sh.getRange(1, 1, filas.length + 1, n).setNumberFormat("@").setValues([ACC_JOV_COLS].concat(filas.map(r => r.map(v => accCelda_(v, 120, 1)))));
+  sh.setFrozenRows(1); sh.getRange("A1:J1").setFontWeight("bold");
+  sh.setColumnWidth(3, 280); sh.setColumnWidth(6, 170); sh.setColumnWidth(7, 190);
+  return { ok: true, filas: filas.length };
+}
 function accRespuesta_(r, m) {
   return { ok: true, rol: r.rol, cia: r.cia || 0, tels: accTels_(m), priv: r.rol === "cia" ? m["priv/" + ACC_SES + "/c" + r.cia] === "1" : false };
 }
@@ -209,12 +254,16 @@ function accRespuesta_(r, m) {
    POST {accion:"acc-ident", pwd, cia, campo, valor}      → la compañía (o el superusuario) cambia su nombre, verso o versos
    POST {accion:"acc-reporte", pwd, rid, texto, persona?, ses, pag, cia, dev, hue, ver} → {ok} | {error:"sesion"|"formato"|"espera"}
                                                           (solo con sesión; la fila dice con qué contraseña: compañía, CA, lectura o super)
+   POST {accion:"acc-jovenes", pwd, v?, dev, hue}         → {ok, v, l:[[id, cía, nombre, sexo, edad, estaca, barrio, foráneo, se retiró, confirmación]]}
+                                                          | {ok, v, igual:true} | {error:"sesion"|"espera"|"falta"}
+   POST {accion:"acc-jov-cargar", pwd:super, filas, reemplazar?} → {ok, filas} | {error:"ya"|"formato"}
    POST {accion:"acc-lista", pwd:super}                   → {claves:{lectura, c1…c36, c71…c83, c99}, privs, uso:{clave:{l, p, u}}}
    POST {accion:"acc-reset", pwd:super, rol:"lectura"|"c<N>"} → {ok, pwd} (contraseña nueva; la vieja deja de servir)
    POST {accion:"acc-tels", pwd:super, tels:{id:"99998888"}} → actualiza teléfonos
    POST {accion:"acc-set", pwd:super, claves:{super?, lectura?, c<N>?}} → fija contraseñas de 6 dígitos (todas distintas)
    POST {accion:"acc-seed", k:CLAVE, filas:{…}}           → carga inicial; solo si todavía no hay superusuario */
 function accPost_(b) {
+  if (b.accion === "acc-jovenes") return json_(accJovenes_(b)); // solo lee: no hace fila con los que escriben
   const lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
     const m = accMapa_();
@@ -259,6 +308,7 @@ function accPost_(b) {
     }
     if (r.rol !== "super") return json_({ error: "permiso" });
     const P = "pwd/" + ACC_SES + "/";
+    if (b.accion === "acc-jov-cargar") return json_(accJovCargar_(b.filas, b.reemplazar));
     if (b.accion === "acc-lista") {
       const claves = {};
       for (const k in m) if (k.indexOf(P) === 0) claves[k.slice(P.length)] = m[k];
